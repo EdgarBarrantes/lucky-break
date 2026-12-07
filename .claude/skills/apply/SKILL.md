@@ -1,0 +1,40 @@
+---
+name: apply
+description: Handle a job opening end to end for the lucky-break kit. Reads the posting, checks eligibility, gives an honest fit verdict, adds it to the tracker, and prepares the application (tailored CV, form answers, optional cover letter), filling the form in the browser if possible and stopping before Submit. Use when the person shares a job link or posting, or says they want to apply somewhere.
+---
+
+# Apply: a job link arrives
+
+Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you haven't this session. Rules for forms, letters, salary and recruiters: `kit/playbook/applying.md`.
+
+## 1. Read the posting
+- WebFetch first. Pages that need JavaScript or a sign-in (LinkedIn, some Ashby or Workday pages) need a browser tool; if none is available, ask them to paste the text.
+- Save it to `jobs/postings/<company>-<role-slug>.md` (link, date, full text). Drafts go in the same file later.
+
+## 2. Eligibility and fit (keep it short)
+- Check against `me/profile.md`: location and right to work, work setup, employment type, pay floor, deal-breakers. Note time-zone overlap demands.
+- Run `python3 kit/scripts/facts.py --file jobs/postings/<file>.md` to see what evidence exists.
+- Give a verdict in a few lines: why it fits, real gaps (be honest), pay if listed, the hiring process if stated, and a recommendation (apply now, apply with caveats, skip).
+- Add it to the tracker as a prospect if they're not applying right away: `python3 kit/scripts/tracker.py prospect add ...` (`--added-by "me (chat)"` for links they brought). If the profile names a Google Sheet, update that instead.
+
+## 3. Prepare the application (when they want to apply)
+1. **CV**: run the `cv` skill to make `jobs/cv/<company>.json` and the PDF. Never skip tailoring; generic CVs lose at the first screen.
+2. **Company**: skim their site, blog or careers page for one specific detail worth mentioning (a product decision, an engineering post, a value they act on). Note it in `jobs/companies/<company>.md`.
+3. **Form answers**: draft every question in their voice, from facts only. 3 or 4 sentences each, leading with strengths. Standing answers come from `me/profile.md`. Salary: follow the rule in `me/profile.md`; if it says to research, use the listed band's middle, else a quick look at company size, location and published ranges, and propose a number with one line of reasoning.
+4. **Cover letter** (only if asked for or clearly helpful): under about 150 words. Why this company specifically, one proof story, one line on logistics.
+5. Save all drafts in the posting file.
+
+## 4. Fill the form (if a browser tool is available)
+- Open the application in a new tab, fill fields, upload the CV to the resume input (not the cover-letter input) and check it took.
+- Never overwrite a field they already edited. Save answers to the posting file as you go; browser drafts are lost if the tab closes.
+- Stop before Submit. Leave CAPTCHAs, consent and attestation boxes to them. Tell them what's left and which answers to double-check (especially opinions and anything from a `check` fact).
+- No browser tool: give them the answers in a copy-ready block, and the CV file.
+
+## 5. After they submit
+- `python3 kit/scripts/tracker.py add --company ... --role ... --link ... --cv <variant> --status Applied --next "..." --next-date YYYY-MM-DD --note "<process, key answers, salary given>"`.
+- Next step: with a named contact, a follow-up about 2 weeks out if there's something new to say; for job forms and general inboxes, "Mark No reply if nothing by <about 4 weeks out>".
+- Update `jobs/STATUS.md`, commit and push.
+
+## Later stages
+- A reply comes in: update the status (`First call`, `Interviewing`, `Offer`; endings in `kit/playbook/applying.md`), draft the reply in their voice, and offer the `prep` skill for any call.
+- A rejection: mark it, then write two or three lines in `me/lessons.md` on the likely reason and what changes. One rejection says little; patterns say a lot.

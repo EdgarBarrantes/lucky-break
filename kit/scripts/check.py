@@ -1,0 +1,118 @@
+"""Check a built CV the way an applicant tracking system (ATS) and an AI screener read it.
+
+Usage:
+    python3 kit/scripts/check.py                         # base CV
+    python3 kit/scripts/check.py jobs/cv/acme.json       # a variant (build it first with cv.py)
+    python3 kit/scripts/check.py --base examples/maya/me/cv.json examples/maya/jobs/cv/northwind.json
+
+Extracts the PDF's text (pdftotext if installed, else pypdf) and reports:
+  - page count, and a mostly empty last page
+  - standard headings present, in order
+  - characters some parsers mangle (em/en dashes, curly quotes)
+  - contact details present as text
+  - the variant's "keywords" (the posting's must-have terms): present, and in the top third?
+  - the variant's "criteria" (requirements as a screener would phrase them, each with
+    CV phrases that evidence it): is there quotable evidence for each?
+Exit code 0 = pass, 1 = fix the flagged items.
+"""
+import argparse
+import os
+import re
+import subprocess
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from cv import DEFAULT_BASE, DEFAULT_HEADINGS, DEFAULT_ORDER, contact_lines, out_dir_for, resolve  # noqa: E402
+
+BAD_CHARS = {"—": "em dash", "–": "en dash", "“": "curly quote", "”": "curly quote",
+             "‘": "curly apostrophe", "’": "curly apostrophe"}
+
+
+def pdf_text(path):
+    try:
+        return subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True, check=True).stdout
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        from pypdf import PdfReader
+        return "\f".join(p.extract_text() or "" for p in PdfReader(path).pages)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("variant", nargs="?")
+    ap.add_argument("--base", default=DEFAULT_BASE)
+    a = ap.parse_args()
+    cv, variant = resolve(a.base, a.variant)
+    stem = os.path.splitext(cv.get("output") or re.sub(r"\W+", "_", cv["name"]) + "_CV")[0]
+    pdf = os.path.join(out_dir_for(a.base), stem + ".pdf")
+    if not os.path.exists(pdf):
+        sys.exit(f"{pdf} not found: build it first with kit/scripts/cv.py")
+    text = pdf_text(pdf)
+    flat = re.sub(r"\s+", " ", text).lower()
+    ok = True
+
+    pages = len([p for p in text.split("\f") if p.strip()]) or 1
+    print(f"File: {os.path.basename(pdf)}")
+    print(f"Pages: {pages}" + ("  <-- over 2" if pages > 2 else ""))
+    ok &= pages <= 2
+    if pages > 1:
+        last = [l for l in text.split("\f")[pages - 1].splitlines() if l.strip()]
+        if len(last) < 20:
+            print(f"  Last page has only {len(last)} lines: tighten to one page, or fill two")
+            ok = False
+
+    heads = {**DEFAULT_HEADINGS, **cv.get("headings", {})}
+    expected = []
+    for key in cv.get("section_order", DEFAULT_ORDER):
+        if key in ("experience", "projects") and not (cv.get(key) or {}).get("order"):
+            continue
+        if key == "extra":
+            expected += [ex["heading"].upper() for ex in cv.get("extra", [])]
+        elif cv.get(key):
+            expected.append(heads[key].upper())
+    pos = {}
+    for h in expected:
+        mt = re.search(rf"^\s*{re.escape(h)}\s*$", text, re.M)
+        if mt:
+            pos[h] = mt.start()
+    found = sorted(pos, key=pos.get)
+    order_ok = found == expected
+    print(f"Headings: {' > '.join(found)}" + ("" if order_ok else f"  <-- expected {' > '.join(expected)}"))
+    ok &= order_ok
+
+    bad = sorted({name for ch, name in BAD_CHARS.items() if ch in text})
+    print("Risky characters: " + (", ".join(bad) if bad else "none"))
+    ok &= not bad
+
+    contacts = [re.sub(r"^https?://(www\.)?", "", x).rstrip("/").lower() for line in contact_lines(cv) for x in line
+                if "@" in x or "." in x]
+    missing_contact = [c for c in contacts if c not in flat]
+    print("Contact in text: " + ("yes" if not missing_contact else "MISSING " + ", ".join(missing_contact)))
+    ok &= not missing_contact
+
+    keywords = variant.get("keywords", [])
+    if keywords:
+        top = flat[: len(flat) // 3]
+        missing = [k for k in keywords if k.lower() not in flat]
+        low = [k for k in keywords if k.lower() in flat and k.lower() not in top]
+        print(f"Keywords: {len(keywords) - len(missing)}/{len(keywords)} present")
+        if missing:
+            print("  Missing (add only where true, or accept as a gap): " + ", ".join(missing))
+        if low:
+            print("  Present but not in the top third: " + ", ".join(low))
+    elif a.variant:
+        print('Keywords: none listed (add the posting\'s must-haves as "keywords")')
+
+    criteria = variant.get("criteria", [])
+    if criteria:
+        print("Criteria (is there quotable evidence?):")
+        for c in criteria:
+            hits = [e for e in c.get("evidence", []) if e.lower() in flat]
+            print(f"  [{'meets' if hits else 'NO EVIDENCE'}] {c['criterion']}" + (f'  <- "{hits[0]}"' if hits else ""))
+            ok &= bool(hits)
+
+    print("RESULT: " + ("pass" if ok else "fix the flagged items"))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

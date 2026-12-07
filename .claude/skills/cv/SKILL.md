@@ -1,0 +1,32 @@
+---
+name: cv
+description: Build or tailor a CV with the lucky-break kit. Pulls true evidence from the fact bank, writes a per-application variant, renders a one-page ATS-friendly PDF and checks it against the posting's keywords and screening criteria. Use when the person asks for a CV or resume, a tailored version for a role, or changes to their base CV.
+---
+
+# CV: tailored, true, one page
+
+Paths are relative to the person's lucky-break repository. Read `kit/playbook/cv.md` first (how CVs are screened, the rules, the self-review checklist).
+
+## Base CV (no specific job)
+Edit `me/cv.json`, then `python3 kit/scripts/cv.py` and `python3 kit/scripts/check.py`. Every change to a claim must also be true in `me/facts.md`.
+
+## Tailored CV (one per application)
+1. Save the posting text if it isn't saved (`jobs/postings/<file>.md`) and pull evidence: `python3 kit/scripts/facts.py --file jobs/postings/<file>.md -k 15`.
+2. Create `jobs/cv/<company>.json` with only the overrides (see `examples/maya/jobs/cv/tidewater.json`):
+   - `output`: `<Name>_CV_<Company>`.
+   - `headline`: mirrors the posting's job title, where true.
+   - `summary`: the posting's must-haves in its own words, where true, plus the strongest proof.
+   - `experience.items.<role>.bullets`: lead each role with its most relevant bullet; reword with the posting's terms; drop noise. Use `library` and `use` to pick from a role's stock bullets.
+   - `experience.order`, `experience.compact`, `projects.order`, `skills`: reorder for this role.
+   - `keywords`: the posting's must-have terms (tools, skills, domain words).
+   - `criteria`: the requirements as a screener would phrase them, each with CV phrases that evidence it (`{"criterion": "...", "evidence": ["phrase in CV", ...]}`).
+3. `python3 kit/scripts/cv.py jobs/cv/<company>.json` then `python3 kit/scripts/check.py jobs/cv/<company>.json`.
+4. Fix everything flagged. A missing keyword or criterion is either missing evidence (search the facts again, or ask the person, then add a true fact and bullet) or a real gap (leave it out of the CV; address it in the form only if asked).
+5. Be the critic before showing it: read the PDF as a recruiter skimming for ten seconds and as an AI screener checking each criterion. Look at the rendered page, not just the check output. Fix what's weak.
+6. Share the PDF. Commit and push.
+
+## Never
+- Add a skill, tool, number or duty that isn't in the facts.
+- Use a `check` fact without a yes, or name a `private` one.
+- Let the CV disagree with LinkedIn or their site.
+- Shrink fonts or margins to cram; cut words instead.

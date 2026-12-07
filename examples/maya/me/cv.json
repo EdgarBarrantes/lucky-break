@@ -1,0 +1,52 @@
+{
+  "name": "Maya Ortiz",
+  "output": "Maya_Ortiz_CV",
+  "headline": "Senior Backend Engineer: Python, PostgreSQL, event-driven systems",
+  "contact": [
+    ["Lisbon, Portugal (WET)", "maya@example.com", "linkedin.com/in/maya-ortiz-example"]
+  ],
+  "summary": "Backend engineer with ten years building APIs and data systems, the last five on logistics and healthcare platforms. Most at home in Python and PostgreSQL, designing services other teams depend on, and moving them from fragile to boring. I like working close to the people who use what I build, and I mentor juniors.",
+  "experience": {
+    "order": ["parcelwise", "kestrel", "brightcode"],
+    "compact": ["brightcode"],
+    "items": {
+      "parcelwise": {
+        "title": "Senior Backend Engineer, Parcelwise",
+        "when": "Mar 2021 to Present, Lisbon",
+        "bullets": [
+          "Led the move of parcel tracking from nightly batches to a Kafka event pipeline (Python, PostgreSQL), cutting update delay from up to a day to under a minute at about 2 million events a day.",
+          "Built and own the route-pricing API (FastAPI, Redis) used by sales and partner integrations; brought p95 response time from about 2 s to 300 ms.",
+          "Mentored two junior engineers through their first year and wrote the team's incident runbook template."
+        ]
+      },
+      "kestrel": {
+        "title": "Backend Engineer, Kestrel Health",
+        "when": "Jan 2018 to Feb 2021, Porto",
+        "bullets": [
+          "Built the clinic appointment booking API (Django, PostgreSQL) and its HL7 FHIR integrations with two hospital systems, with GDPR-compliant access logging."
+        ]
+      },
+      "brightcode": {
+        "title": "Web Developer, Brightcode",
+        "years": "2015 to 2018",
+        "summary": "client websites and small web apps in PHP and JavaScript."
+      }
+    }
+  },
+  "projects": {
+    "order": ["pgbackfill"],
+    "items": {
+      "pgbackfill": {
+        "title": "pg-backfill (open source)",
+        "bullets": ["Python tool for batched, pausable PostgreSQL backfills, written after a migration incident taught me why they matter."]
+      }
+    }
+  },
+  "skills": [
+    ["Backend", "Python, FastAPI, Django, REST APIs, PostgreSQL, Redis"],
+    ["Data and infrastructure", "Kafka, event-driven architecture, Docker, AWS, on-call and incident response"],
+    ["Languages", "Portuguese (native), English (fluent), Spanish (conversational)"]
+  ],
+  "education": ["BSc Computer Science, University of Porto"],
+  "page": "A4"
+}

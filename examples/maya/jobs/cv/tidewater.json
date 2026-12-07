@@ -1,0 +1,30 @@
+{
+  "output": "Maya_Ortiz_CV_Tidewater",
+  "headline": "Senior Data Platform Engineer: Python, Kafka streaming, PostgreSQL",
+  "summary": "Backend and data engineer with ten years in Python and PostgreSQL. At Parcelwise I led the move from nightly batch jobs to a Kafka event pipeline handling about 2 million events a day, and I run it in production with on-call. I care about safe migrations and boring, observable pipelines, and I mentor juniors.",
+  "experience": {
+    "items": {
+      "parcelwise": {
+        "bullets": [
+          "Led the move of parcel tracking from nightly batches to a Kafka event pipeline (Python, PostgreSQL), cutting update delay from up to a day to under a minute at about 2 million events a day.",
+          "Ran old and new pipelines side by side for six weeks with daily output comparisons, catching edge cases before customers did.",
+          "In the platform on-call rotation; after a migration incident, introduced batched online migrations and a migration checklist in code review.",
+          "Mentored two junior engineers through their first year."
+        ]
+      }
+    }
+  },
+  "skills": [
+    ["Data and streaming", "Kafka, event-driven architecture, PostgreSQL, Redis, batched backfills"],
+    ["Backend", "Python, FastAPI, Django, REST APIs"],
+    ["Operations", "Docker, AWS, on-call and incident response, postmortems"],
+    ["Languages", "Portuguese (native), English (fluent), Spanish (conversational)"]
+  ],
+  "keywords": ["Python", "Kafka", "PostgreSQL", "data platform", "streaming", "on-call", "migrations", "AWS"],
+  "criteria": [
+    {"criterion": "Built and operated production streaming pipelines", "evidence": ["kafka event pipeline"]},
+    {"criterion": "Strong PostgreSQL, including safe schema changes", "evidence": ["batched online migrations", "postgresql"]},
+    {"criterion": "Operational ownership (on-call, incidents)", "evidence": ["on-call"]},
+    {"criterion": "Mentoring", "evidence": ["mentored"]}
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "lucky-break",
+  "description": "lucky-break: a job-search kit run by Claude",
+  "owner": { "name": "Edgar Barrantes", "url": "https://edgar.barrantes.dev" },
+  "plugins": [
+    {
+      "name": "lucky-break",
+      "source": "./",
+      "description": "Onboarding interview, fact bank, tailored CVs, applications, tracker, scouting and interview prep."
+    }
+  ]
+}

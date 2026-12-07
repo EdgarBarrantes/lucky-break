@@ -1,0 +1,22 @@
+{
+  "name": "TODO: your name",
+  "output": "Your_Name_CV",
+  "headline": "",
+  "contact": [
+    ["City, Country (time zone)", "you@example.com", "linkedin.com/in/you"]
+  ],
+  "summary": "",
+  "experience": {
+    "order": [],
+    "compact": [],
+    "items": {}
+  },
+  "projects": {
+    "order": [],
+    "items": {}
+  },
+  "skills": [],
+  "education": [],
+  "extra": [],
+  "page": "A4"
+}
