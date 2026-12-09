@@ -4,7 +4,7 @@
 
 Ein Bewerbungs-Kit, mit dem Claude deine Jobsuche übernimmt. Du sprichst; Claude befragt dich zu deiner Arbeit, führt eine Faktensammlung mit allem, was du getan hast, und erstellt daraus maßgeschneiderte Lebensläufe, Antworten für Formulare und Anschreiben, verfolgt deine Bewerbungen, findet Stellen und hilft dir bei der Vorbereitung auf Vorstellungsgespräche. Jede Aussage geht auf etwas zurück, das du gesagt hast, also ist in deinem Lebenslauf nichts erfunden.
 
-Ich habe das während meiner eigenen Jobsuche 2026 gebaut, und es hat mir geholfen, ein Angebot zu bekommen. Ich teile das Glück. (Edgar)
+Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, in weniger als drei Wochen ein Angebot zu bekommen, und das im aktuellen Markt. Ich hoffe, es bringt auch dir Glück. (Edgar)
 
 ## Was du brauchst
 

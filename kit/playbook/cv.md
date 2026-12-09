@@ -7,7 +7,7 @@
 4. **Human skim.** Seconds per CV. The title, the current role and the top third decide it.
 
 ## Rules
-- One tailored variant per application. The headline mirrors the posting's title where true.
+- One tailored variant per application. The headline and summary use only titles the person has actually held (exactly as held, for example "Assistant store manager" stays that, not "Store manager"), or a plain description of what they do. A target title they have not held appears only as a clearly marked aim where the local convention has one (French "Objectif : ...", or a summary sentence "seeking a store manager role"), never as their title. Never coin a title.
 - Order: Summary, Experience, (Projects), Skills, Education, then extras (certifications, languages, publications) as the field expects. Career changers or new graduates can put Projects or Education higher. For fields that differ a lot, see "Other fields" below.
 - The summary and first role carry the posting's must-haves. Check with `keywords` in the variant.
 - Each bullet: action + what it was for + how (tools, methods), in the posting's words. Lead each role with its most relevant bullet for this posting.

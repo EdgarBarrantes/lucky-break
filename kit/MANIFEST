@@ -7,6 +7,10 @@
 .claude/skills/scout/SKILL.md
 .claude/skills/setup/SKILL.md
 .gitattributes
+.github/CONTRIBUTING.md
+.github/ISSUE_TEMPLATE/bug.yml
+.github/ISSUE_TEMPLATE/config.yml
+.github/ISSUE_TEMPLATE/idea.yml
 .github/workflows/ci.yml
 .gitignore
 AGENTS.md

@@ -4,7 +4,7 @@ English | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](READM
 
 A job-search kit that Claude runs for you. You talk; Claude interviews you about your work, keeps a fact bank of everything you have done, and from it makes tailored CVs, form answers and cover letters, tracks your applications, finds openings and helps you prepare for interviews. Every claim traces back to something you said, so nothing on your CV is invented.
 
-I built this during my own job search in 2026 and it helped me land an offer. Sharing the luck. (Edgar)
+I built this during my own job search in 2026. It helped me land an offer in less than three weeks, in the current market. I hope it brings you luck too. (Edgar)
 
 ## What you need
 

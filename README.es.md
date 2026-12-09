@@ -4,7 +4,7 @@
 
 Un kit de búsqueda de empleo que Claude gestiona por ti. Tú conversas; Claude te entrevista sobre tu trabajo, guarda un banco de logros con todo lo que has hecho y, a partir de él, prepara CVs a medida, respuestas de formularios y cartas de presentación, lleva el seguimiento de tus candidaturas, busca ofertas y te ayuda a preparar las entrevistas. Cada afirmación se apoya en algo que tú dijiste, así que nada de tu CV es inventado.
 
-Lo construí durante mi propia búsqueda de empleo en 2026 y me ayudó a conseguir una oferta. Comparto la suerte. (Edgar)
+Lo creé durante mi propia búsqueda de empleo en 2026. Me ayudó a conseguir una oferta en menos de tres semanas, con el mercado como está. Ojalá te traiga suerte a ti también. (Edgar)
 
 ## Qué necesitas
 

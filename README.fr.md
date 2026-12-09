@@ -4,7 +4,7 @@
 
 Un kit de recherche d'emploi piloté par Claude pour vous. Vous discutez ; Claude vous interroge sur votre travail, tient une banque de faits avec tout ce que vous avez fait et, à partir d'elle, prépare des CV sur mesure, des réponses de formulaires et des lettres de motivation, suit vos candidatures, trouve des offres et vous aide à préparer vos entretiens. Chaque affirmation repose sur quelque chose que vous avez dit : rien dans votre CV n'est inventé.
 
-J'ai créé ce kit pendant ma propre recherche d'emploi en 2026, et il m'a aidé à décrocher une offre. Je partage la chance. (Edgar)
+J'ai créé ce kit pendant ma propre recherche d'emploi en 2026. Il m'a aidé à décrocher une offre en moins de trois semaines, dans le marché actuel. J'espère qu'il vous portera chance aussi. (Edgar)
 
 ## Ce qu'il vous faut
 

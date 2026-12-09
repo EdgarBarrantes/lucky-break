@@ -1,0 +1,24 @@
+# Contributing to lucky-break
+
+Thank you for helping. A few rules keep the kit safe and simple.
+
+## Never share personal data here
+Issues and pull requests are public. Do not paste a real CV, profile or fact bank. Use made-up details or the people in `examples/`.
+
+## What goes where
+- `me/` and `jobs/` hold a person's own data. In this repository they contain only empty templates. Keep them that way.
+- Everything else is the kit: `CLAUDE.md` (what Claude follows), `.claude/skills/`, `kit/playbook/`, `kit/scripts/`, `examples/`.
+- Every example person is fictional: invented employers, `example.com` addresses, phone numbers that cannot exist.
+
+## Before you open a pull request
+1. `pip install -r requirements.txt`
+2. `python3 kit/tests/run.py` must end with `0 failed`.
+3. If you added or removed a kit file, run `python3 kit/tests/run.py --write-manifest`. The updater uses `kit/MANIFEST` to know which files belong to the kit.
+4. No em dashes or en dashes in any file (CV parsers mangle them, and a check enforces it).
+5. Scripts stay small: Python 3.9 or newer, the standard library plus `reportlab` and `pypdf`.
+
+## Adding a CV language
+Add one entry to the `LANGS` table in `kit/scripts/cv.py` with the headings a recruiter in that language expects, add a test next to the existing language tests, and if you can, an example person under `examples/` and a section in `kit/playbook/languages.md`.
+
+## Changing what Claude does
+Instructions in `CLAUDE.md` are read in every session, so keep them short. Details belong in the skill or the playbook file for that step. If you change behaviour, say in the pull request how you tried it (which fictional person, what you said, what Claude did).

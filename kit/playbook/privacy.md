@@ -14,8 +14,8 @@ The person's repository holds personal data. Nothing may be pushed to it until i
 
 ## Cloud and web sessions
 - The checkout is a temporary cloud sandbox. Work that is committed but not pushed is lost when the session ends, so a long interview can vanish. Settle visibility in setup phase 0, before the interview, and push as soon as it is confirmed private.
-- If it cannot be confirmed, keep working, tell the person plainly what is at stake, and ask them to check their repository page before the session ends.
+- If it cannot be confirmed, keep working, tell the person plainly (in everyday words) what is at stake, and ask them to check their page on GitHub before the session ends.
 - In some environments, such as Claude Code on the web, your work is pushed to a session branch (for example `claude/...`), not the default branch. At the end of the session say so, and ask the person to merge it (or open and merge the pull request), so the next chat starts from it.
 
 ## No remote
-Commit locally and tell the person once, ever, that nothing is backed up yet (record it in `jobs/STATUS.md` under Decisions, with what they chose). Do not repeat it or offer to connect GitHub unless they ask.
+Commit locally and say nothing in the first hello, after the CV or mid-session. At the end of the first session say once, in one calm sentence, that the files are saved on this computer only and a copy elsewhere (a USB stick) protects them if it breaks; record under Decisions in `jobs/STATUS.md` that you told them, with the date. Later, if they ask whether things are saved, answer yes without repeating the warning. Do not offer GitHub or a "private repository" unless they ask.

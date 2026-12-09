@@ -1,0 +1,19 @@
+name: Idea or new language
+description: Suggest an improvement, a country note to correct, or CV headings for another language.
+labels: [idea]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues here are public. Please leave out anything personal.
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help, and who is it for?
+    validations:
+      required: true
+  - type: textarea
+    id: language
+    attributes:
+      label: For a new CV language
+      description: The usual words for these headings on a CV in that language: Summary, Experience, Projects, Skills, Education, Earlier roles.

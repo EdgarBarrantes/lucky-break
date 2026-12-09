@@ -1,0 +1,29 @@
+name: Something went wrong
+description: A script failed, a CV came out wrong, or Claude did something the kit says it should not.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Issues here are public. Please do not paste your CV, your profile, your fact bank or anything else personal.
+        Describe the problem with made-up details, or use one of the people in `examples/`.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we see it too?
+      description: What you said to Claude or the command you ran, and any error message (remove personal details).
+  - type: input
+    id: where
+    attributes:
+      label: Where you run it
+      description: For example Claude Code on the web, the desktop app on Windows, or a terminal on macOS. Add your Python version if a script failed.
+  - type: input
+    id: language
+    attributes:
+      label: Language you use with Claude

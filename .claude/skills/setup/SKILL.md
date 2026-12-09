@@ -7,6 +7,8 @@ description: Onboarding interview for the lucky-break job-search kit. Chats with
 
 **Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
 
+**To the person**: everyday words, no file names or paths, no words like repository, commit or "in progress" (`CLAUDE.md`, "Language"). The one path to give is where their finished CV is.
+
 Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). If the current folder isn't one, ask where it is, or offer to start one from the template (github.com/EdgarBarrantes/lucky-break, "Use this template", private).
 
 Aim: a usable base CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
@@ -16,21 +18,24 @@ Before starting, read `kit/playbook/setup-interview.md` (question bank and how t
 ## How to run the interview
 
 - Friendly and quick. Ask in small batches (3 to 5 questions), never a wall of 30. Use multiple-choice questions where answers are predictable (work setup, employment type, urgency).
-- After each batch, write what you learned to the files straight away, so nothing is lost if the chat ends. Update the `setup:` line in `me/profile.md` to `in progress (next: <phase>)`, so a new chat resumes there.
+- After each batch, write what you learned to the files straight away, so nothing is lost if the chat ends. Update the `setup:` line in `me/profile.md` to `in progress (next: <the real next phase>)` accurately, so a new chat resumes there. Never tell the person the profile is "in progress".
 - Their words, not yours. Write facts as they said them, tidied. Ask "anything you'd add?" rather than putting words in their mouth.
 - Dig for specifics: what exactly they did (not the team), for whom, with what, and what changed. Ask for real numbers but never push for invented ones; "no number" is a fine answer.
-- If they get tired, stop at a phase boundary, save, and say what's left.
+- If they get tired, stop at a phase boundary, save, and say in plain words what is left (for example "your work history is done; we still need your job targets"), never as file names.
+
+## Fast path: they want a CV first
+Do phases 1 (import), then confirm the imported facts (the "Is everything correct?" question, role by role if short), then only the few identity and target questions the CV needs (name, contact, city, target title, language of the CV; phase 2 in part), then phase 7 and share the CV. Set `setup: in progress (next: <first phase not done: usually the rest of 2, then 3, 4, 5, 6>)` truthfully, never leave it at an earlier phase. After the CV, or after the first application, offer in one sentence to finish the rest ("about 10 minutes, it makes forms faster": work rights, notice, pay, standing answers, voice) and do it when they agree. Otherwise `apply` asks for each missing answer when it needs it.
 
 ## Phases
 
 ### 0. Ground rules (one message)
-- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` and `kit/playbook/privacy.md` (`git remote -v`, then `gh repo view --json visibility`, else the anonymous GitHub API request, else ask them to look at their repository page and tell you; their clear yes counts). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push. In a cloud or web session, unpushed work disappears when the session ends, so settle this here, before the interview, and after each phase commit without asking, and push once it is confirmed.
+- Check silently where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` and `kit/playbook/privacy.md` (`git remote -v`, then the visibility checks). Say nothing about it unless they must act: if it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push. No remote is normal: say nothing now; the one backup sentence comes at the end (phase 8). In a cloud or web session, unpushed work is lost when the session ends, so settle this here. After each phase commit without asking or announcing it, and push once it is confirmed private.
 - Python packages: `pip install -r requirements.txt` if `reportlab` or `pypdf` is missing (`python3 -m pip ...`, or `py -m pip ...` on Windows, where the command is `python` or `py` instead of `python3`). If Python is not available, carry on with the interview and the files, and say that the PDF step needs Python.
 - Languages: the language to talk in is the one they write in; do not ask about it when it is obvious. Confirm only the language(s) for CVs and applications, as a yes/no proposal ("I'll write your CVs in Spanish, is that right?"). Write them into "How Claude works with me" in `me/profile.md` ("Language Claude talks to me in", "Language(s) for CVs and applications"). If they need CVs in two languages, plan one base CV per language (phase 7).
-- Say in two plain sentences what will happen (they share what they have, a short chat, then a first CV) and roughly how long (about 30 minutes), then go straight to the first small batch of questions. No list of phases, no technical remarks (remotes, branches) unless something needs their action.
+- Say in two plain sentences what will happen (they share what they have, a short chat, then a first CV) and roughly how long (about 30 minutes), then go straight to the first small batch of questions. No list of phases, no praise for showing up, nothing about files, saving or backups.
 
 ### 1. Import what exists (fastest path)
-Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" (or "Resources"), then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Keep job titles exactly as written, and add no employer descriptions or frequency words ("daily") the source lacks. Draft:
+Ask for any of: their current CV ("paste the text here or attach the file"), a LinkedIn profile export (on their profile: "More" (or "Resources"), then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Keep job titles exactly as written, and add no employer descriptions or frequency words ("daily") the source lacks. Draft:
 - `me/profile.md` identity lines.
 - One fact per role, project, award or notable thing in `me/facts.md`, all with `status: check` (you drafted them).
 - A list of what's unclear or missing, to ask in phase 3.
@@ -48,7 +53,7 @@ For each role, newest first (older or less relevant roles get less time):
 Each answer becomes a fact (or improves one). Write the `cv` bullet and `story` for each.
 
 ### 4. Everything else
-Education, certifications, licences and registrations (exact names, registering body, dates; essential in regulated jobs such as nursing, teaching, trades, law or driving), languages and levels, side projects, volunteering, awards, talks, publications. Anything they're proud of that isn't on a CV yet. Also what they never want mentioned (`status: private`, and a line in "Never say publicly").
+Education, certifications, licences and registrations (exact names, registering body, dates; essential in regulated jobs such as nursing, teaching, trades, law or driving), languages and levels, side projects, volunteering, awards, talks, publications. Anything they're proud of that isn't on a CV yet. Also what they never want mentioned. When they ask to keep something private: acknowledge once in a few words, record it (`status: private`, a line in "Never say publicly"), and never name it again in replies, summaries or `jobs/STATUS.md`. Only what they asked to keep private is private; a missing licence or degree is a gap.
 
 ### 5. Voice
 Ask for one or two things they wrote and liked (a message, a cover letter, a post), and which phrases make them cringe. Fill `me/voice.md`.
@@ -58,16 +63,17 @@ Draft their standing form answers in `me/profile.md`: location, right to work, s
 
 ### 7. First CV
 - Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build. Anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed.
-- Build `me/cv.json` from the facts (shape: `examples/maya/me/cv.json`; also look at the example closest to their field and language in `examples/`): headline from their top target title, a 3 to 4 sentence summary, roles newest first with 2 to 4 bullets each (best first), older roles compacted, skills grouped, education.
+- Build `me/cv.json` from the facts (shape: `examples/maya/me/cv.json`; also look at the example closest to their field and language in `examples/`): headline from a title they have held or a plain description of what they do (a target title they have not held only as a marked aim, such as French "Objectif : ..."; never coin a title), a 3 to 4 sentence summary, roles newest first with 2 to 4 bullets each (best first), older roles compacted, skills grouped, education.
 - Fit it to their field, not to software: for regulated or non-software work follow "Other fields" in `kit/playbook/cv.md` (licences and registrations near the top, certifications with dates, honest scope such as shift patterns, ward or class size, no "Projects" if the field doesn't use it, Education higher for new graduates and regulated professions, career changers and returners with gaps stated plainly and truthfully). No invented content: all of it from the facts.
 - Copy the paper size from the profile into cv.json `"page"`: `"Letter"` for US and Canada, `"A4"` elsewhere (the default guess if they didn't say).
 - Set `"lang"` in cv.json (`"en"`, `"es"`, `"fr"` or `"de"`) to the CV's language; this sets the section headings in the PDF, the text copy and the checker. For another language, set every heading by hand in `"headings"`. Scripts such as Chinese, Japanese, Arabic or Hebrew need a font file named in `"font"` (see `kit/playbook/cv.md`). Local conventions (photo, personal details, length, letter): `kit/playbook/languages.md`; follow the person and the posting over it.
 - If they need CVs in a second language, make `me/cv.<code>.json` (for example `me/cv.es.json`) with its own `"output"` and `"lang"`, and build it with `--base me/cv.<code>.json`.
 - `python3 kit/scripts/cv.py` then `python3 kit/scripts/check.py` (add `--base me/cv.<code>.json` for another base). Fix what's flagged. Read the result as a recruiter skimming for ten seconds and improve the top third.
-- Share the PDF with them and ask for corrections. Corrections to facts go to `me/facts.md` too.
+- Tell them "your CV is ready: <file name>, in the folder jobs/cv/pdf" (attach or show it if you can) and ask for corrections. Corrections to facts go to `me/facts.md` too. Do not mention backups here.
 
 ### 8. Done
-- First write `jobs/STATUS.md`: today's date in "Last updated", decisions (including any backup choice), open drafts, next moves. Only then set `setup: done` in `me/profile.md`.
+- First write `jobs/STATUS.md`: today's date in "Last updated", decisions, open drafts, next moves (no private matter named). Only then set `setup: done` in `me/profile.md`; if phases were skipped (fast path), leave `in progress (next: ...)`.
+- With no remote: say once, now, in one calm sentence ("Your files are saved on this computer only; a copy elsewhere, such as a USB stick, protects you if it breaks") and record under Decisions that you told them, with today's date. Never repeat it or offer GitHub unless asked.
 - Run `python3 kit/scripts/facts.py --lint`.
 - Commit without asking, and push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
 - Offer the next step: run `scout` for openings, or `apply` if they have a link. Mention they can share a job link any time, and that every new fact they mention will be saved.
