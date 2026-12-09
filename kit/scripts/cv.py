@@ -544,15 +544,34 @@ def report_open(path):
 
 
 def profile_note(base_path):
-    """A line when me/profile.md next to the base still says setup: not started (never an error)."""
+    """Reminders for Claude about the notes next to the base CV (never an error).
+
+    Only for a person's folder (a jobs/ folder with the tracker next to me/), not the examples.
+    """
+    me = os.path.dirname(os.path.abspath(base_path))
+    jobs = os.path.join(os.path.dirname(me), "jobs")
+    notes = []
     try:
-        with open(os.path.join(os.path.dirname(os.path.abspath(base_path)), "profile.md"), encoding="utf-8") as f:
-            for line in f:
-                if line.strip().lower() == "setup: not started":
-                    return 'note: me/profile.md still says "setup: not started": update it now'
+        with open(os.path.join(me, "profile.md"), encoding="utf-8") as f:
+            lines = [line.strip() for line in f]
     except OSError:
-        pass
-    return None
+        return None
+    setup = next((x.lower() for x in lines if x.lower().startswith("setup:")), "")
+    blank = [x for x in lines if x.startswith("- ") and x.endswith(":")]
+    if setup == "setup: not started":
+        notes.append('note: me/profile.md still says "setup: not started": update it now')
+    elif setup == "setup: done" and len(blank) > 6:
+        notes.append('note: me/profile.md says "setup: done" but %d of its lines are still empty: '
+                     'make it "setup: in progress (next: ...)"' % len(blank))
+    if os.path.isfile(os.path.join(jobs, "applications.csv")):
+        try:
+            with open(os.path.join(jobs, "STATUS.md"), encoding="utf-8") as f:
+                body = [x for x in f.read().splitlines() if x.strip() and not x.startswith("#")]
+        except OSError:
+            body = []
+        if not body:
+            notes.append("note: jobs/STATUS.md is empty: write it before you reply")
+    return "\n".join(notes) or None
 
 
 def main():
