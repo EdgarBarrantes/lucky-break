@@ -40,7 +40,7 @@ En la web, y en algunos otros entornos, el trabajo de Claude puede guardarse en 
 
 ## Idiomas
 
-Claude te habla en el idioma en el que le escribes. Redacta tu CV, tus cartas y las respuestas de formularios en el idioma de cada oferta, salvo que le digas otra cosa, y puede mantener un CV base por idioma. Los títulos de las secciones del CV vienen listos en inglés, español, francés y alemán; para cualquier otro idioma se pueden fijar a mano. El kit incluye además notas sobre las costumbres de cada país al preparar un CV (foto, datos personales, extensión, cartas), que Claude trata como orientación y no como normas.
+Claude te habla en el idioma en el que le escribes. Redacta tu CV, tus cartas y las respuestas de formularios en el idioma de cada oferta, salvo que le digas otra cosa, y puede mantener un CV base por idioma. Los títulos de las secciones del CV vienen listos en inglés, español, francés, alemán, italiano, portugués y neerlandés; para cualquier otro idioma se pueden fijar a mano. El kit incluye además notas sobre las costumbres de cada país al preparar un CV (foto, datos personales, extensión, cartas), que Claude trata como orientación y no como normas.
 
 ## Qué le puedes pedir
 
@@ -90,7 +90,7 @@ De vez en cuando se publican versiones nuevas del kit (consulta `CHANGELOG.md`).
 - Necesita un plan de pago de Claude que incluya Claude Code.
 - Claude puede equivocarse. Lee todo lo que redacte antes de enviarlo.
 - No se presenta a las ofertas por ti ni pulsa el botón de enviar. Eso lo haces tú.
-- Los títulos del CV vienen listos en cuatro idiomas (inglés, español, francés, alemán); para otros idiomas se pueden fijar a mano.
+- Los títulos del CV vienen listos en siete idiomas (inglés, español, francés, alemán, italiano, portugués, neerlandés); para otros idiomas se pueden fijar a mano.
 
 ## Preguntas, problemas, ideas
 

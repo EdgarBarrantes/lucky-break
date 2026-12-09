@@ -6,7 +6,8 @@ Usage:
     python3 kit/scripts/tracker.py due                          # next steps due, and silent ones to close
     python3 kit/scripts/tracker.py add --company Acme --role "Senior Engineer" --link URL \\
         [--source LinkedIn] [--contact "Jo (recruiter)"] [--location "Remote EU"] [--comp "EUR 70k"] \\
-        [--cv Acme] [--status Applied] [--next "No reply after 2027-01-10"] [--next-date 2027-01-10] [--note ...]
+        [--cv Acme] [--status Applied] [--next "No reply after 2027-01-10"] [--next-date 2027-01-10] [--note ...] \
+        [--applied 2027-01-03]   # the day they sent it, when it was not today
     python3 kit/scripts/tracker.py update --company Acme [--role ...] [--status "First call"] \\
         [--next ...] [--next-date ...] [--note "Call booked with Jo, Tue 10:00"] \\
         [--link ...] [--source ...] [--contact ...] [--location ...] [--comp ...] [--cv ...]
@@ -151,7 +152,7 @@ def build_parser():
     cmd(sub, "due")
     cmd(sub, "list").add_argument("--all", action="store_true")
     cmd(sub, "add", ["company", "role"], ["link", "source", "contact", "location", "comp", "cv", "status", "next",
-                                           "next-date", "note"])
+                                           "next-date", "note", "applied"])
     cmd(sub, "update", ["company"], ["role", "link", "source", "contact", "location", "comp", "cv", "status", "next",
                                      "next-date", "note"])
     pro = sub.add_parser("prospect", help="prospect add | list | set").add_subparsers(dest="sub", required=True,
@@ -162,7 +163,7 @@ def build_parser():
     return ap
 
 
-OPT_TYPES = {"next-date": date_arg}
+OPT_TYPES = {"next-date": date_arg, "applied": date_arg}
 
 
 def main():
@@ -212,7 +213,7 @@ def main():
         if dup and dup[0] in apps:
             sys.exit(f"Already in applications: {a.company} / {a.role}")
         pro = dup[0] if dup else {}
-        row = dict(date_applied=today(), company=a.company, role=a.role, link=a.link or pro.get("link", ""),
+        row = dict(date_applied=a.applied or today(), company=a.company, role=a.role, link=a.link or pro.get("link", ""),
                    source=a.source, contact=a.contact, location=a.location or pro.get("location", ""), comp_asked=a.comp,
                    cv_used=a.cv, status=a.status or "Applied", last_update=today(), next_step=a.next,
                    next_step_date=a.next_date, notes="")

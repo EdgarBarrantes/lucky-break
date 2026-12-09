@@ -41,7 +41,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 
 ## Latin America
 - It varies a lot by country, industry and company; do not treat it as one place. Say so to the person and check local examples.
-- Words: "currículum" or "CV" in most countries; "hoja de vida" is the usual term in some (for example Colombia). In Brazil the language is Portuguese ("currículo"); these notes do not cover it, so check local examples.
+- Words: "currículum" or "CV" in most countries; "hoja de vida" is the usual term in some (for example Colombia). Brazil is covered under Portugal and Brazil below.
 - Traditional local CVs often include a photo, date of birth, marital status and a national ID number. Multinationals and tech companies usually do without. Default to leaving them out, and follow the posting.
 - One to two pages. Cover letter is less standard than in Europe; a short message in the application form often does the job.
 - "Tú" or "usted" (and "vos", which is normal in writing too in Argentina and Uruguay, including job postings such as "Sumate al equipo") depends on country and company. In writing to a company, match the posting; if it is neutral and formal, "usted" is the safe choice.
@@ -70,6 +70,26 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Pay: usually gross per year ("Jahresbruttogehalt"); a "Gehaltsvorstellung" (expected salary) is often asked in forms.
 - Job boards: StepStone, the Bundesagentur für Arbeit job board, XING (Germany, Austria, Switzerland); for Switzerland also local boards.
 - Language levels: use CEFR (see below). Phrases such as "verhandlungssicher" or "fließend" are used in German CVs but mean different things to different people; pair them with a level.
+
+## Italy
+- Word: "CV" or "curriculum vitae". One to two pages, reverse chronological. A photo is optional and less common; leave it out unless the person wants it or the posting asks.
+- The CV often ends with a privacy line authorising the processing of personal data ("Autorizzo il trattamento dei dati personali ai sensi del GDPR"); employers expect it, so add it when the person agrees. Date of birth, marital status and nationality: leave out by default.
+- Cover letter: "lettera di presentazione", short, often optional. Address "Lei" in writing; match the posting's register.
+- Dates: "marzo 2021 - oggi", months in lower case. Numbers: decimal comma, point for thousands (45.000 EUR). Paper: A4.
+- Typical headings: Profilo, Esperienza professionale, Istruzione e formazione, Competenze, Lingue. Titles and qualifications (Laurea, Diploma, qualifica professionale) stay as they are.
+- Pay: "RAL" (gross yearly salary) is the usual term. Job boards: InfoJobs.it, Indeed, LinkedIn, Subito Lavoro, and the regional employment centres.
+
+## Portugal and Brazil
+- Portugal: "CV" or "curriculum vitae"; one to two pages. Photo optional, leave out by default. Typical headings: Perfil, Experiência profissional, Formação (académica), Competências, Línguas. Dates "março de 2021 - atual", months in lower case. Paper A4. Decimal comma, space or point for thousands. Cover letter: "carta de apresentação", short. Pay is usually gross monthly (14 payments are common) or yearly: ask which.
+- Brazil: "currículo". One to two pages; a photo and personal details are not needed and best left out. Same headings as Portugal but spelling differs ("Projetos", "atual", "Idiomas"); keep to Brazilian spelling for Brazilian postings. Dates "março de 2021 - atual". Paper A4. Pay is monthly gross ("salário bruto") and often asked as "pretensão salarial". Job boards: Catho, Vagas.com, Gupy, LinkedIn.
+- `"lang": "pt"` serves both; set `"headings"` where the spelling differs. Qualifications keep their names (Licenciatura, Mestrado, Ensino Médio, Graduação).
+
+## Netherlands
+- Word: "CV". One to two pages, reverse chronological, direct and factual. Photo is optional and many leave it out; no date of birth, marital status or nationality by default.
+- Cover letter: "motivatiebrief", short, often asked for; address "u" in formal letters, "je" if the posting uses it first.
+- Dates: "maart 2021 - heden", months in lower case. Numbers: decimal comma, point for thousands (45.000 EUR). Paper: A4.
+- Typical headings: Profiel, Werkervaring, Opleiding, Vaardigheden, Talen. Dutch qualification names (MBO, HBO, WO) stay; a gloss for a foreign reader is fine.
+- Pay: gross, per month or year ("bruto per maand"); a holiday allowance of 8% is usually on top, so say whether the number includes it. Job boards: Nationale Vacaturebank, Indeed, LinkedIn.
 
 ## Language levels (CEFR)
 Europe widely uses the CEFR scale: A1, A2 (basic), B1, B2 (independent), C1, C2 (proficient), plus "native" (mother tongue). Use it on a CV with the person's own honest estimate, and name a certificate and year if they have one (DELE, DELF or DALF, Goethe-Zertifikat, IELTS, TOEFL, Cambridge). In US CVs, "native", "fluent", "professional working proficiency" and "conversational" are more usual. A language claim is a claim: it must trace to the facts.

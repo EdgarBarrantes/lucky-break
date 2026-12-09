@@ -40,7 +40,7 @@ Im Web und in manchen anderen Umgebungen kann Claudes Arbeit auf einem separaten
 
 ## Sprachen
 
-Claude spricht mit dir in der Sprache, in der du schreibst. Lebenslauf, Anschreiben und Formularantworten schreibt es in der Sprache der jeweiligen Stellenanzeige, sofern du nichts anderes sagst, und es kann pro Sprache einen eigenen Basis-Lebenslauf führen. Die Abschnittsüberschriften des Lebenslaufs gibt es fertig auf Englisch, Spanisch, Französisch und Deutsch; für jede andere Sprache lassen sie sich von Hand festlegen. Das Kit enthält außerdem Hinweise zu den Gepflogenheiten einzelner Länder bei Lebenslauf und Bewerbung (Foto, persönliche Angaben, Länge, Anschreiben). Claude behandelt sie als Anhaltspunkte, nicht als Regeln.
+Claude spricht mit dir in der Sprache, in der du schreibst. Lebenslauf, Anschreiben und Formularantworten schreibt es in der Sprache der jeweiligen Stellenanzeige, sofern du nichts anderes sagst, und es kann pro Sprache einen eigenen Basis-Lebenslauf führen. Die Abschnittsüberschriften des Lebenslaufs gibt es fertig auf Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Niederländisch; für jede andere Sprache lassen sie sich von Hand festlegen. Das Kit enthält außerdem Hinweise zu den Gepflogenheiten einzelner Länder bei Lebenslauf und Bewerbung (Foto, persönliche Angaben, Länge, Anschreiben). Claude behandelt sie als Anhaltspunkte, nicht als Regeln.
 
 ## Was du fragen kannst
 
@@ -90,7 +90,7 @@ Von Zeit zu Zeit erscheinen neue Versionen des Kits (siehe `CHANGELOG.md`).
 - Du brauchst einen bezahlten Claude-Tarif, der Claude Code enthält.
 - Claude kann sich irren. Lies alles, was es entwirft, bevor du es abschickst.
 - Es bewirbt sich nicht für dich und klickt nicht auf Absenden. Das machst du selbst.
-- Die Überschriften des Lebenslaufs gibt es fertig in vier Sprachen (Englisch, Spanisch, Französisch, Deutsch); für andere Sprachen lassen sie sich von Hand festlegen.
+- Die Überschriften des Lebenslaufs gibt es fertig in sieben Sprachen (Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch, Niederländisch); für andere Sprachen lassen sie sich von Hand festlegen.
 
 ## Fragen, Probleme, Ideen
 

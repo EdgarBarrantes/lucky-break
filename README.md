@@ -40,7 +40,7 @@ On the web, and in some other environments, Claude's work may be saved to a sepa
 
 ## Languages
 
-Claude talks to you in the language you write in. It writes your CV, letters and form answers in the language of each job posting, unless you say otherwise, and it can keep one base CV per language. CV section headings come ready in English, Spanish, French and German; for any other language the headings can be set by hand. The kit also has notes on CV conventions by country (photo, personal details, length, letters), which Claude treats as hints and not as rules.
+Claude talks to you in the language you write in. It writes your CV, letters and form answers in the language of each job posting, unless you say otherwise, and it can keep one base CV per language. CV section headings come ready in English, Spanish, French, German, Italian, Portuguese and Dutch; for any other language the headings can be set by hand. The kit also has notes on CV conventions by country (photo, personal details, length, letters), which Claude treats as hints and not as rules.
 
 ## What you can ask
 
@@ -90,7 +90,7 @@ New versions of the kit are released from time to time (see `CHANGELOG.md`).
 - It needs a paid Claude plan that includes Claude Code.
 - Claude can be wrong. Read everything it drafts before you send it.
 - It does not apply for you or press Submit. You do that.
-- CV headings come ready in four languages (English, Spanish, French, German); for other languages they can be set by hand.
+- CV headings come ready in seven languages (English, Spanish, French, German, Italian, Portuguese, Dutch); for other languages they can be set by hand.
 
 ## Questions, problems, ideas
 

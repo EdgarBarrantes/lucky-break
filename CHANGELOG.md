@@ -7,6 +7,11 @@
 - `kit/VERSION` holds the kit version. `kit/update.sh` now says so and does nothing in a plugin copy.
 - Folders that are not git repositories: Claude starts git quietly if it is installed and skips commits if not; the files are saved either way.
 - Tests for `install.py` and the skills' "Folder first" paragraph.
+- Changes from the tester round: a folder with other files now gets a `job-search` subfolder automatically (no question; `NOT_EMPTY` only if `job-search` itself is taken); `cv.py --open` shows the finished PDF on screen and the person is told where it is in plain steps; the letter is also saved as plain text next to the CV; `tracker.py add --applied` takes the day it was sent.
+- Setup: a stricter first reply (greeting, two sentences, at most 3 questions), a ready answer about data and cost, and a setup skill that also triggers on a first message about looking for work or about privacy.
+- Conversation rules: at most 3 questions per message, stop when they are tired, each reminder or offer once (recorded in the status file), a longer never-say list (script, tool, program, "the kit"...), status words spoken in the person's language, no weekday or date without `date`.
+- Records: hedged facts are `check`, no coined job titles, private matters carry no detail (not even a year), later answers update gap notes, status and the `setup:` line, a saved posting is not an application and nothing is "sent" before the person says so.
+- CV languages: Italian, Portuguese and Dutch headings (`"lang"`: `it`, `pt`, `nl`) with notes for Italy, Portugal and Brazil, and the Netherlands; two CV formatting rules (no nested brackets in date lines, lower-case months). Interview practice gives feedback after each answer.
 
 ## 0.2.0 (2026-12-09)
 

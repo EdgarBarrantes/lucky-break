@@ -35,7 +35,7 @@ setup: not started
 - Urgency (how soon income matters, runway):
 
 ## Never say publicly
-<!-- Things that must stay off CVs, LinkedIn and public pages: a home city, a project name, a reason for leaving, a health matter... -->
+<!-- Things that must stay off CVs, LinkedIn and public pages: a home city, a project name, a reason for leaving, a health matter... Write no detail of a private matter here (no year, no category): the fact itself stays in `me/facts.md` with `status: private`. -->
 -
 
 ## Standing answers (Claude uses these in forms without asking)

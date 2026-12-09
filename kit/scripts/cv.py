@@ -11,11 +11,12 @@ Usage:
     python3 kit/scripts/cv.py                              # base CV
     python3 kit/scripts/cv.py jobs/cv/acme.json            # tailored CV
     python3 kit/scripts/cv.py --base examples/maya/me/cv.json examples/maya/jobs/cv/tidewater.json
+    python3 kit/scripts/cv.py --open                       # also show the PDF on screen (best effort)
 
 Output goes to jobs/cv/pdf/ next to the base file's me/ folder: <output>.pdf and <output>.txt.
 Needs: pip install -r requirements.txt
 
-Language: "lang" in cv.json ("en", "es", "fr", "de") sets the default section headings.
+Language: "lang" in cv.json ("en", "es", "fr", "de", "it", "pt", "nl") sets the default section headings.
 "headings" overrides single ones. Fonts: Helvetica when every character fits it; otherwise
 the bundled DejaVu Sans (kit/fonts/). "font" in cv.json names your own .ttf files for
 scripts DejaVu lacks (Chinese, Japanese, Arabic, Hebrew...).
@@ -28,6 +29,8 @@ import importlib
 import json
 import os
 import re
+import shutil
+import subprocess
 import sys
 import unicodedata
 import zlib
@@ -48,6 +51,12 @@ LANGS = {
            "skills": "Compétences", "education": "Formation", "compact": "Expériences antérieures", "colon": " :"},
     "de": {"summary": "Profil", "experience": "Berufserfahrung", "projects": "Projekte",
            "skills": "Kenntnisse", "education": "Ausbildung", "compact": "Frühere Stationen", "colon": ":"},
+    "it": {"summary": "Profilo", "experience": "Esperienza professionale", "projects": "Progetti",
+           "skills": "Competenze", "education": "Istruzione e formazione", "compact": "Esperienze precedenti", "colon": ":"},
+    "pt": {"summary": "Perfil", "experience": "Experiência profissional", "projects": "Projetos",
+           "skills": "Competências", "education": "Formação", "compact": "Experiências anteriores", "colon": ":"},
+    "nl": {"summary": "Profiel", "experience": "Werkervaring", "projects": "Projecten",
+           "skills": "Vaardigheden", "education": "Opleiding", "compact": "Eerdere functies", "colon": ":"},
 }
 DEFAULT_HEADINGS = LANGS["en"]
 DEFAULT_ORDER = ["summary", "experience", "projects", "skills", "education", "extra"]
@@ -474,11 +483,27 @@ def build_txt(cv):
     return "\n".join(L).replace("&nbsp;", " ") + "\n"
 
 
+def open_pdf(path):
+    """Show the PDF in the system viewer. Best effort: never an error, nothing when LUCKY_BREAK_NO_OPEN is set."""
+    if os.environ.get("LUCKY_BREAK_NO_OPEN"):
+        return
+    try:
+        if os.name == "nt":
+            os.startfile(path)  # noqa: S606
+        elif sys.platform == "darwin":
+            subprocess.Popen(["open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        elif shutil.which("xdg-open") and (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
+            subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main():
     console_safe()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("variant", nargs="?", help="variant JSON with overrides for one application")
     ap.add_argument("--base", default=DEFAULT_BASE, help="base CV JSON (default: me/cv.json)")
+    ap.add_argument("--open", action="store_true", help="after building, open the PDF on screen (best effort)")
     a = ap.parse_args()
     cv, _ = resolve(a.base, a.variant)
     out_dir = out_dir_for(a.base)
@@ -493,6 +518,8 @@ def main():
         f.write(build_txt(cv))
     print(pdf)
     print(f"pages: {pages}" + ("  (aim for one full page, two at most)" if pages > 1 else ""))
+    if a.open:
+        open_pdf(pdf)
 
 
 if __name__ == "__main__":

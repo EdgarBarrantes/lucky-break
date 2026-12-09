@@ -54,7 +54,7 @@ class Skip(Exception):
 
 def run(script, *args, cwd=None, env=None):
     """Run one of the scripts like a user would. Returns (exit code, stdout, stderr)."""
-    e = dict(os.environ, PYTHONIOENCODING="utf-8", SOURCE_DATE_EPOCH=EPOCH)
+    e = dict(os.environ, PYTHONIOENCODING="utf-8", SOURCE_DATE_EPOCH=EPOCH, LUCKY_BREAK_NO_OPEN="1")
     e.update(env or {})
     e = {k: v for k, v in e.items() if v is not None}  # env={"X": None} removes X
     p = subprocess.run([sys.executable, os.path.join(SCRIPTS, script)] + [str(a) for a in args], cwd=cwd, env=e,
@@ -264,7 +264,7 @@ def language_headings():
             ok(rc == 0, f"{lang}: check failed: {out}")
         finally:
             w.done()
-    ok(set(cv.LANGS) >= {"en", "es", "fr", "de"}, "en, es, fr, de must exist")
+    ok(set(cv.LANGS) >= {"en", "es", "fr", "de", "it", "pt", "nl"}, "en, es, fr, de, it, pt, nl must exist")
 
 
 @test
@@ -295,6 +295,31 @@ def french_labels_get_a_space_before_the_colon():
     w = built(base_cv(skills=[["Tools", "Python"]]))
     try:
         ok("Tools: Python" in words(w.text()) and "Tools: Python" in w.txt(), "English keeps the colon tight")
+    finally:
+        w.done()
+
+
+@test
+def new_languages_have_their_conventional_headings():
+    want = {"it": ("PROFILO", "ESPERIENZA PROFESSIONALE", "ISTRUZIONE E FORMAZIONE"),
+            "pt": ("PERFIL", "EXPERIÊNCIA PROFISSIONAL", "FORMAÇÃO"),
+            "nl": ("PROFIEL", "WERKERVARING", "OPLEIDING")}
+    for lang, heads in want.items():
+        ok(set(cv.LANGS[lang]) == set(cv.LANGS["en"]), f"{lang}: key set differs from English")
+        w = built(base_cv(lang=lang))
+        try:
+            for h in heads:
+                ok(h in w.text() and h in w.txt(), f"{lang}: {h} missing")
+        finally:
+            w.done()
+
+
+@test
+def open_flag_builds_and_exits_cleanly():
+    w = Work(base_cv())
+    try:
+        rc, out, err = run("cv.py", "--base", w.base, "--open", env={"LUCKY_BREAK_NO_OPEN": "1"})
+        ok(rc == 0 and os.path.exists(w.stem() + ".pdf"), (rc, out, err))
     finally:
         w.done()
 
@@ -835,6 +860,18 @@ def tracker_application_flow():
 
 
 @test
+def tracker_add_takes_the_day_it_was_sent():
+    t = Tracker()
+    try:
+        rc, out, err = t("add", "--company", "Bix", "--role", "Cook", "--applied", "2026-12-08")
+        ok(rc == 0 and t.rows()[0]["date_applied"] == "2026-12-08", out + err)
+        rc, out, err = t("add", "--company", "Bax", "--role", "Cook", "--applied", "yesterday")
+        ok(rc != 0 and "YYYY-MM-DD" in err, err)
+    finally:
+        shutil.rmtree(t.dir, ignore_errors=True)
+
+
+@test
 def tracker_dates_and_header_checks():
     t = Tracker()
     try:
@@ -1257,14 +1294,39 @@ def install_is_idempotent():
 
 
 @test
-def install_not_empty_changes_nothing():
+def install_not_empty_uses_a_job_search_subfolder():
     tmp = tempfile.mkdtemp(prefix="lb-inst-")
     try:
         write_file(tmp, "notes/todo.txt", "buy milk\n")
+        write_file(tmp, "My CV.pdf", "x")
         before = snapshot(tmp)
         code, out, _ = install(tmp)
-        ok(code == 3 and out.startswith("NOT_EMPTY:"), (code, out))
-        ok(snapshot(tmp) == before, "files changed or added")
+        lines = out.splitlines()
+        ok(code == 0 and "NOT_EMPTY" not in out and lines[-1].startswith("USE_SUBFOLDER: job-search"), (code, out))
+        ok("found documents: My CV.pdf" in out, out)
+        snap = snapshot(tmp)
+        for rel, data in before.items():
+            ok(snap.get(rel) == data, f"{rel} was touched")
+        for rel in ("job-search/CLAUDE.md", "job-search/me/profile.md", "job-search/kit/VERSION"):
+            ok(rel in snap, f"{rel} missing")
+        ok(not any(r in snap for r in ("CLAUDE.md", "me/profile.md")), "kit leaked into the opened folder")
+        code, out, _ = install(tmp)
+        ok(code == 0 and out.splitlines()[-1].startswith("USE_SUBFOLDER"), "second run")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_not_empty_stops_only_when_job_search_is_taken():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "job-search/holiday.xyz", "x\n")
+        before = snapshot(tmp)
+        code, out, _ = install(tmp)
+        ok(code == 3 and out.startswith("NOT_EMPTY:") and snapshot(tmp) == before, (code, out))
+        os.remove(os.path.join(tmp, "job-search", "holiday.xyz"))
+        code, out, _ = install(tmp)
+        ok(code == 0 and "USE_SUBFOLDER" in out, (code, out))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1300,7 +1362,7 @@ def install_refuses_a_folder_with_its_own_claude_md():
             ok(code == 4 and out.startswith("HAS_CLAUDE_MD:"), (code, out))
             ok(snapshot(folder) == before, "files changed")
             code, out, _ = install(folder)
-            ok(code == 3, "without --here it is NOT_EMPTY")
+            ok(code == 0 and "USE_SUBFOLDER" in out and read_file(folder, name) == "their rules\n", "without --here: subfolder")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1426,14 +1488,14 @@ def install_sets_up_around_a_cv_and_claude_settings():
 
 
 @test
-def install_folder_with_a_subfolder_is_not_empty():
+def install_folder_with_a_subfolder_gets_the_job_search_subfolder():
     tmp = tempfile.mkdtemp(prefix="lb-inst-")
     try:
         write_file(tmp, "cv.pdf", "x")
         os.makedirs(os.path.join(tmp, "Old"))
         before = snapshot(tmp)
         code, out, _ = install(tmp)
-        ok(code == 3 and out.startswith("NOT_EMPTY:") and snapshot(tmp) == before, (code, out))
+        ok(code == 0 and "USE_SUBFOLDER" in out and snapshot(tmp).items() >= before.items(), (code, out))
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1623,6 +1685,21 @@ def skills_share_the_folder_first_paragraph():
         found.add(para)
     ok(len(found) == 1, "the Folder first paragraph differs between skills")
     ok(len(next(iter(found)).split()) <= 200, "Folder first is too long")
+
+
+@test
+def instructions_stay_short_and_consistent():
+    ok(len(read_file(ROOT, "CLAUDE.md").split()) < 2000, "CLAUDE.md must stay under 2000 words")
+    lines = set()
+    for name in ("setup", "apply", "cv", "scout", "prep"):
+        text = read_file(ROOT, f".claude/skills/{name}/SKILL.md")
+        desc = [ln for ln in text.splitlines() if ln.startswith("description:")][0]
+        ok(len(desc.split()) <= 62, f"{name}: description too long")
+        ok("3 to 5 questions" not in text, f"{name}: old question count")
+        lines.add(tuple(ln for ln in text.splitlines() if ln.startswith(("**Core rules**", "**To the person**"))))
+    ok(len(lines) == 1, "Core rules and To the person lines differ between skills")
+    setup = read_file(ROOT, ".claude/skills/setup/SKILL.md")
+    ok(setup.index("**First reply.**") < setup.index("**Folder first.**"), "the first-reply rule must come first")
 
 
 @test

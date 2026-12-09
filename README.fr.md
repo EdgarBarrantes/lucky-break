@@ -40,7 +40,7 @@ Sur le web, et dans certains autres environnements, le travail de Claude peut ê
 
 ## Langues
 
-Claude vous parle dans la langue dans laquelle vous lui écrivez. Il rédige votre CV, vos lettres et vos réponses de formulaires dans la langue de chaque offre, sauf indication contraire, et peut tenir un CV de base par langue. Les titres de rubriques du CV existent déjà en anglais, espagnol, français et allemand ; pour toute autre langue, ils peuvent être définis à la main. Le kit contient aussi des notes sur les usages de chaque pays pour le CV (photo, données personnelles, longueur, lettres) ; Claude les prend comme des indications, pas comme des règles.
+Claude vous parle dans la langue dans laquelle vous lui écrivez. Il rédige votre CV, vos lettres et vos réponses de formulaires dans la langue de chaque offre, sauf indication contraire, et peut tenir un CV de base par langue. Les titres de rubriques du CV existent déjà en anglais, espagnol, français, allemand, italien, portugais et néerlandais ; pour toute autre langue, ils peuvent être définis à la main. Le kit contient aussi des notes sur les usages de chaque pays pour le CV (photo, données personnelles, longueur, lettres) ; Claude les prend comme des indications, pas comme des règles.
 
 ## Ce que vous pouvez demander
 
@@ -90,7 +90,7 @@ De nouvelles versions du kit sont publiées de temps en temps (voir `CHANGELOG.m
 - Il faut un abonnement payant à Claude qui inclut Claude Code.
 - Claude peut se tromper. Relisez tout ce qu'il rédige avant de l'envoyer.
 - Il ne postule pas à votre place et ne clique pas sur le bouton d'envoi. Cela, c'est à vous de le faire.
-- Les titres de rubriques du CV existent déjà en quatre langues (anglais, espagnol, français, allemand) ; pour les autres langues, ils peuvent être fixés à la main.
+- Les titres de rubriques du CV existent déjà en sept langues (anglais, espagnol, français, allemand, italien, portugais, néerlandais) ; pour les autres langues, ils peuvent être fixés à la main.
 
 ## Questions, problèmes, idées
 

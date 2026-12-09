@@ -16,6 +16,7 @@
 - Under about 150 words, three short paragraphs: why this company specifically; one true story showing the skill the role needs, with its outcome; logistics (availability, location, right to work) in a line.
 - Don't restate the requirements with enthusiasm in front. No "great communicator" without proof. No formal flourishes for informal companies.
 - Every claim must match the CV and LinkedIn.
+- Save the letter or cover email also as plain text next to the CV: `jobs/cv/pdf/<Name>_Letter_<Company>.txt`, holding only the letter. The "draft, not sent yet" label goes in the reply and the posting notes, so it never gets pasted into the letter. Tell the person where it is as for the CV.
 
 ## Salary
 - Use the rule in `me/profile.md`. Default: the middle of the listed band. No band: check company size and funding, where the team is based, published ranges (Levels.fyi, Glassdoor, government or union scales where they exist), then propose a number with one line of reasoning. Lower for small or low-paying companies, higher for well-funded ones.

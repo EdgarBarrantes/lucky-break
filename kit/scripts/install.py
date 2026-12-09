@@ -3,10 +3,13 @@
 
 Usage: python3 install.py [TARGET] [--here]
 
+A non-empty TARGET that is not a kit is never refused: the kit is set up in TARGET/job-search (created) and
+USE_SUBFOLDER is printed, with the loose documents found in TARGET. --here uses TARGET itself.
+
 TARGET defaults to the current folder. The kit is the folder two levels above this script (a template
 copy, or the plugin's install folder). Output is one terse line meant for Claude, not for the person.
 
-Exit codes: 0 done or nothing to do (also USE_SUBFOLDER), 2 a problem (message on stderr), 3 NOT_EMPTY, 4 HAS_CLAUDE_MD.
+Exit codes: 0 done or nothing to do (also USE_SUBFOLDER), 2 a problem (message on stderr), 3 NOT_EMPTY (job-search exists, has other files and is not a kit), 4 HAS_CLAUDE_MD (--here only).
 """
 import os
 import shutil
@@ -108,6 +111,11 @@ def scan(target):
             continue
         return False, []
     return True, docs
+
+
+def loose_docs(target):
+    """Names of loose documents (old CV and the like) sitting directly in target."""
+    return sorted(p.name for p in target.iterdir() if p.is_file() and p.suffix.lower().lstrip(".") in DOC_EXT)
 
 
 def copy_kit(target, overwrite):
@@ -235,20 +243,28 @@ def main(argv):
         setup(target, here=False, docs=docs)
         return 0
     sub = target / "job-search"
-    if not here and (sub / "me" / "profile.md").is_file():
-        existing(sub)
-        print("USE_SUBFOLDER: job-search (the job search lives there: work in that folder and read its CLAUDE.md)")
-        return 0
-    if (target / "CLAUDE.md").exists() or (target / "AGENTS.md").exists():
-        if here:
+    if here:
+        if (target / "CLAUDE.md").exists() or (target / "AGENTS.md").exists():
             print("HAS_CLAUDE_MD: this folder already has its own CLAUDE.md or AGENTS.md, which the kit cannot share; "
                   "use a new subfolder")
             return 4
-    if not here:
-        print("NOT_EMPTY: this folder has other files and is not a lucky-break folder; nothing was changed. "
-              "Ask the person: a new subfolder, an empty folder, or --here if this folder is meant for it")
-        return 3
-    setup(target, here=True)
+        setup(target, here=True)
+        return 0
+    if (sub / "me" / "profile.md").is_file():
+        existing(sub)
+    else:
+        sub_empty = sub.is_dir() and scan(sub)[0]
+        if sub.exists() and not sub_empty:
+            print("NOT_EMPTY: this folder has other files, and its job-search folder is not a lucky-break folder; "
+                  "nothing was changed. Ask the person to open an empty folder")
+            return 3
+        sub.mkdir(exist_ok=True)
+        setup(sub, here=False)
+        docs = loose_docs(target)
+        if docs:
+            print("found documents: " + ", ".join(docs))
+    print("USE_SUBFOLDER: job-search (the job search lives there: work in that folder and read its CLAUDE.md; "
+          "do not ask the person)")
     return 0
 
 
