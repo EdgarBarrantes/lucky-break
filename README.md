@@ -58,7 +58,7 @@ me/          your data: profile, fact bank, voice, base CV (cv.json), lessons, s
 jobs/        STATUS.md (notes between chats), tracker CSVs, CV variants and PDFs, postings, company notes, prep
 kit/         scripts (cv, check, facts search, tracker) and the playbook Claude follows
 .claude/     the skills: setup, apply, cv, scout, prep
-examples/    complete fictional examples
+examples/    complete fictional examples: Maya (backend engineer, English), Lucía (nurse, Spanish), Claire (executive assistant, French), Jonas (industrial mechanic, German)
 ```
 
 The scripts are plain Python (`pip install -r requirements.txt`; Claude does this for you): `kit/scripts/cv.py` builds a one-column, ATS-friendly PDF plus a text copy; `check.py` checks it the way an applicant tracking system and an AI screener would; `facts.py` searches your fact bank against a posting; `tracker.py` keeps the applications and prospects CSVs. Prefer Google Sheets for the tracker? Say so during setup.

@@ -58,7 +58,7 @@ me/          deine Daten: Profil, Faktensammlung, Stimme, Basis-Lebenslauf (cv.j
 jobs/        STATUS.md (Notizen zwischen den Gesprächen), Tracker-CSVs, Lebenslauf-Varianten und PDFs, Anzeigen, Firmennotizen, Vorbereitung
 kit/         die Skripte (cv, check, Faktensuche, Tracker) und das Regelwerk, dem Claude folgt
 .claude/     die Skills: setup, apply, cv, scout, prep
-examples/    vollständige, erfundene Beispiele
+examples/    vollständige, erfundene Beispiele: Maya (Backend-Entwicklerin, Englisch), Lucía (Krankenpflegerin, Spanisch), Claire (Assistentin der Geschäftsleitung, Französisch), Jonas (Industriemechaniker, Deutsch)
 ```
 
 Die Skripte sind schlichtes Python (`pip install -r requirements.txt`; Claude erledigt das für dich): `kit/scripts/cv.py` erzeugt ein einspaltiges, ATS-taugliches PDF plus eine Textkopie; `check.py` prüft es so, wie es ein Bewerbermanagementsystem und ein KI-Filter tun würden; `facts.py` durchsucht deine Faktensammlung nach dem, was eine Anzeige verlangt; `tracker.py` führt die CSV-Dateien für Bewerbungen und vorgemerkte Stellen. Du möchtest Google Sheets für den Tracker? Sag es bei der Einrichtung.

@@ -14,7 +14,7 @@ Edit `me/cv.json` (or the base for the language they want), then `python3 kit/sc
 
 ## Tailored CV (one per application)
 1. Save the posting text if it isn't saved (`jobs/postings/<file>.md`) and pull evidence: `python3 kit/scripts/facts.py --file jobs/postings/<file>.md -k 15`.
-2. Create `jobs/cv/<company>.json` with only the overrides (see `examples/maya/jobs/cv/tidewater.json`, or the example closest to their field and language in `examples/`):
+2. Create `jobs/cv/<company>.json` with only the overrides (see `examples/maya/jobs/cv/tidewater.json`, or the variant closest to their field and language: `examples/lucia/jobs/cv/torrealta.json` (Spanish, nursing), `examples/claire/jobs/cv/helianthe.json` (French, executive assistant), `examples/jonas/jobs/cv/falkenau.json` (German, industrial maintenance)):
    - `output`: `<Name>_CV_<Company>`.
    - `headline`: mirrors the posting's job title, where true.
    - `summary`: the posting's must-haves in its own words, where true, plus the strongest proof.

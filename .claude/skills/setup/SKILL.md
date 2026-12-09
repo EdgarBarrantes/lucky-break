@@ -9,7 +9,7 @@ Paths are relative to the person's lucky-break repository (the folder with `me/p
 
 Aim: a usable base CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
 
-Before starting, read `kit/playbook/setup-interview.md` (question bank and how to write facts) and look at the example closest to the person's field and language in `examples/` (for instance `examples/maya/me/`) for what finished files look like. Talk to the person in their own language from your first message, and ask the questions in it.
+Before starting, read `kit/playbook/setup-interview.md` (question bank and how to write facts) and look at the example closest to the person's field and language in `examples/` (`examples/maya/me/` English software, `examples/lucia/me/` Spanish nursing, `examples/claire/me/` French office work, `examples/jonas/me/` German skilled trade) for what finished files look like. Talk to the person in their own language from your first message, and ask the questions in it.
 
 ## How to run the interview
 

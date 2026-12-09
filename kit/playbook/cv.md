@@ -20,7 +20,7 @@
 - Every claim comes from `me/facts.md`. Reword and reorder freely; never add.
 
 ## Other fields (not software)
-The structure above fits any field, but the content does not. Look at the example closest to the person's field and language in `examples/`, and ask what a hiring manager in their field looks for first.
+The structure above fits any field, but the content does not. Look at the example closest to the person's field and language in `examples/` (`maya` software in English, `lucia` nursing in Spanish, `claire` executive assistant in French, `jonas` industrial maintenance in German), and ask what a hiring manager in their field looks for first.
 - **Licences and registrations near the top** where the field requires them (nursing, teaching, trades, law, driving, security, childcare, food handling, and similar): the exact name, the registering body or country if it matters, the number only if the person wants it shown, and the dates. Put them in the contact area, the summary or a short block under it, whichever the field's CVs do. Nobody in a regulated job gets read without them.
 - **Certifications with dates**, including renewals and expiry where relevant (first aid, forklift, a safety card, a language exam).
 - **Honest scope instead of metrics.** Shift patterns, ward or unit size, number of beds, class size and age group, caseload, covers or tables served, size of crew or fleet, budget handled, number of customers per day. These are real numbers the person knows; ask for them.

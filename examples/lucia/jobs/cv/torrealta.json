@@ -1,0 +1,32 @@
+{
+  "output": "Lucia_Fernandez_CV_Torrealta",
+  "headline": "Enfermera de hospitalización medicoquirúrgica: prevención de UPP y seguridad del paciente",
+  "summary": "Enfermera colegiada con experiencia en planta de hospitalización medicoquirúrgica de 32 camas, en turnos rotatorios de mañana, tarde y noche. Actualicé el protocolo de prevención de úlceras por presión de mi planta y tutorizo a estudiantes del Grado en Enfermería. Soporte Vital Avanzado vigente y valenciano C1.",
+  "experience": {
+    "items": {
+      "sanaurelio": {
+        "bullets": [
+          "Enfermera en una planta medicoquirúrgica de 32 camas (Cirugía general y Medicina Interna), en turnos rotatorios de mañana, tarde y noche, con entre 8 y 12 pacientes a cargo por turno.",
+          "Medicación intravenosa, curas, control del dolor y preparación de altas con la familia, en equipo con una compañera enfermera y tres TCAE.",
+          "Actualicé con la supervisora el protocolo de prevención de úlceras por presión (escala Braden al ingreso, cambios posturales registrados) y formé al personal en dos sesiones; los casos nuevos de la planta bajaron de unos 9 a unos 4 al año.",
+          "Tras un casi error con heparina, notifiqué el incidente y la planta adoptó la doble verificación independiente para heparina e insulina.",
+          "Tutora clínica de ocho estudiantes del Grado en Enfermería durante dos cursos, con evaluación de cada rotación junto con la supervisora."
+        ]
+      }
+    }
+  },
+  "skills": [
+    ["Hospitalización", "medicación intravenosa, curas, control del dolor, preparación de altas con la familia"],
+    ["Seguridad del paciente", "prevención de úlceras por presión (escala Braden), doble verificación de heparina e insulina, notificación de incidentes"],
+    ["Urgencias", "triaje Manchester, canalización de vías venosas, electrocardiogramas"]
+  ],
+  "keywords": ["colegiada", "hospitalización", "turnos rotatorios", "úlceras por presión", "Soporte Vital Avanzado", "seguridad del paciente", "valenciano"],
+  "criteria": [
+    {"criterion": "Grado en Enfermería y colegiación en vigor", "evidence": ["Grado en Enfermería", "Colegiada en el Colegio de Enfermería de Valencia"]},
+    {"criterion": "Experiencia en planta de hospitalización", "evidence": ["planta medicoquirúrgica de 32 camas", "turnos rotatorios"]},
+    {"criterion": "Prevención de úlceras por presión y seguridad del paciente", "evidence": ["úlceras por presión", "doble verificación"]},
+    {"criterion": "Tutoría de estudiantes en prácticas", "evidence": ["Tutora clínica"]},
+    {"criterion": "Soporte Vital Avanzado", "evidence": ["Soporte Vital Avanzado"]},
+    {"criterion": "Valenciano C1", "evidence": ["Valenciano: C1"]}
+  ]
+}

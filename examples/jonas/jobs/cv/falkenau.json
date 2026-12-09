@@ -1,0 +1,35 @@
+{
+  "output": "Jonas_Keller_CV_Falkenau",
+  "headline": "Industriemechaniker (IHK) Instandhaltung: CNC, Wartungspläne, Hydraulik",
+  "summary": "Industriemechaniker (IHK Schwaben, 2016) in der Instandhaltung von 22 CNC-Dreh- und Fräsmaschinen im Zweischichtbetrieb mit Rufbereitschaft. Ich erstelle Wartungspläne, suche Störungen an Hydraulik und Pneumatik nach Schaltplan und leite zwei Auszubildende an. Staplerschein, Führerschein Klasse B, Weiterbildung zum Industriemeister Metall seit 09/2025.",
+  "experience": {
+    "items": {
+      "rothmueller": {
+        "bullets": [
+          "Wartung und Reparatur von 22 CNC-Dreh- und Fräsmaschinen im Zweischichtbetrieb (Früh- und Spätschicht), dazu Rufbereitschaft im Wechsel in einem Team von sechs Instandhaltern.",
+          "Wartungsplan mit festen Intervallen (Schmierung, Filter, Schwingungsmessung der Spindel) für acht Fräsmaschinen erstellt; ungeplante Stillstände sanken von etwa 14 auf etwa 6 pro Quartal.",
+          "Fehlersuche an Hydraulik und Pneumatik nach Schaltplan; SPS-Störungen mit Siemens TIA Portal auslesen (Grundkenntnisse).",
+          "Nach einem Fehler beim Spindellagerwechsel ein Drehmomentprotokoll mit Zweitkontrolle für Spindelarbeiten eingeführt.",
+          "Praktische Anleitung von zwei Auszubildenden (zweites und drittes Lehrjahr) bei Wartungsarbeiten."
+        ]
+      }
+    }
+  },
+  "skills": [
+    ["Instandhaltung", "CNC-Dreh- und Fräsmaschinen, Wartungspläne, vorbeugende Wartung, Störungsbeseitigung"],
+    ["Hydraulik und Steuerung", "Hydraulik, Pneumatik, SPS-Störungen auslesen mit Siemens TIA Portal (Grundkenntnisse)"],
+    ["Qualität", "Drehmomentprotokoll mit Zweitkontrolle bei Spindelarbeiten, Wartungs-Checklisten an der Maschine"]
+  ],
+  "keywords": ["Industriemechaniker", "IHK", "Instandhaltung", "CNC", "Wartungspläne", "Hydraulik", "Pneumatik", "SPS", "Siemens", "Staplerschein", "Industriemeister", "Auszubildende", "Rufbereitschaft"],
+  "criteria": [
+    {"criterion": "Ausbildung zum Industriemechaniker (IHK)", "evidence": ["IHK Schwaben"]},
+    {"criterion": "Berufserfahrung in der Instandhaltung von CNC-Maschinen", "evidence": ["22 CNC-Dreh- und Fräsmaschinen"]},
+    {"criterion": "Wartungspläne erstellen und pflegen", "evidence": ["Wartungsplan mit festen Intervallen"]},
+    {"criterion": "Hydraulik und Pneumatik", "evidence": ["Hydraulik und Pneumatik"]},
+    {"criterion": "SPS-Grundkenntnisse (Siemens)", "evidence": ["Siemens TIA Portal"]},
+    {"criterion": "Früh- und Spätschicht, Rufbereitschaft", "evidence": ["Früh- und Spätschicht", "Rufbereitschaft"]},
+    {"criterion": "Staplerschein und Führerschein Klasse B", "evidence": ["Flurförderzeuge", "Führerschein Klasse B"]},
+    {"criterion": "Weiterbildung zum Industriemeister", "evidence": ["Industriemeister"]},
+    {"criterion": "Anleitung von Auszubildenden", "evidence": ["Auszubildenden"]}
+  ]
+}

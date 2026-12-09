@@ -58,7 +58,7 @@ me/          vos données : profil, banque de faits, voix, CV de base (cv.json),
 jobs/        STATUS.md (notes entre deux conversations), CSV de suivi, variantes de CV et PDF, offres, notes sur les entreprises, préparation
 kit/         les scripts (cv, check, recherche de faits, suivi) et le guide que suit Claude
 .claude/     les skills : setup, apply, cv, scout, prep
-examples/    des exemples complets et fictifs
+examples/    des exemples complets et fictifs : Maya (ingénieure backend, anglais), Lucía (infirmière, espagnol), Claire (assistante de direction, français), Jonas (mécanicien industriel, allemand)
 ```
 
 Les scripts sont du Python simple (`pip install -r requirements.txt` ; Claude le fait pour vous) : `kit/scripts/cv.py` produit un PDF à une colonne, compatible avec les logiciels de recrutement (ATS), et une copie texte ; `check.py` le vérifie comme le ferait un logiciel de suivi des candidatures et un filtre IA ; `facts.py` cherche dans votre banque de faits ce que demande une offre ; `tracker.py` tient les CSV des candidatures et des offres à regarder. Vous préférez Google Sheets pour le suivi ? Dites-le pendant la configuration.

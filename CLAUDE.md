@@ -19,7 +19,7 @@ You are running a job search for the person who owns this repository. Goal: get 
 | `kit/scripts/` | `cv.py`, `check.py`, `facts.py`, `tracker.py`. | the kit |
 | `kit/playbook/` | How CVs are screened, how to apply, interviews, the setup interview, languages and countries. | the kit |
 | `.claude/skills/` | `setup`, `apply`, `cv`, `scout`, `prep`. | the kit |
-| `examples/` | Complete fictional examples. Never mix them with the person's data. | the kit |
+| `examples/` | Complete fictional examples: `maya` (English, backend engineer), `lucia` (Spanish, nurse), `claire` (French, executive assistant), `jonas` (German, industrial mechanic). Never mix them with the person's data. | the kit |
 
 Kit files are replaced by `sh kit/update.sh`. Never put the person's information in kit files; it belongs in `me/` or `jobs/`.
 

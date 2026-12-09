@@ -1,0 +1,59 @@
+{
+  "name": "Lucía Fernández Marín",
+  "lang": "es",
+  "output": "Lucia_Fernandez_CV",
+  "headline": "Enfermera colegiada: hospitalización medicoquirúrgica y urgencias",
+  "contact": [
+    ["Valencia, España", "lucia.fernandez@example.com"],
+    ["Colegiada en el Colegio de Enfermería de Valencia", "Soporte Vital Avanzado vigente hasta junio de 2027"]
+  ],
+  "summary": "Enfermera colegiada desde 2017, con experiencia en planta de hospitalización, urgencias y residencia de mayores. Actualmente en una planta medicoquirúrgica de 32 camas, donde también tutorizo a estudiantes de Grado y actualicé el protocolo de úlceras por presión. Trabajo con doble verificación en la medicación de riesgo.",
+  "experience": {
+    "order": ["sanaurelio", "lluch", "residencia"],
+    "compact": ["residencia"],
+    "items": {
+      "sanaurelio": {
+        "title": "Enfermera de hospitalización, Hospital San Aurelio",
+        "when": "Marzo 2021 a la actualidad, Valencia",
+        "bullets": [
+          "Enfermera en una planta medicoquirúrgica de 32 camas (Cirugía general y Medicina Interna), en turnos rotatorios de mañana, tarde y noche, con entre 8 y 12 pacientes a cargo por turno.",
+          "Medicación intravenosa, curas, control del dolor y preparación de altas con la familia, en equipo con una compañera enfermera y tres TCAE.",
+          "Actualicé con la supervisora el protocolo de prevención de úlceras por presión (escala Braden al ingreso, cambios posturales registrados) y formé al personal en dos sesiones; los casos nuevos de la planta bajaron de unos 9 a unos 4 al año.",
+          "Tutora clínica de ocho estudiantes del Grado en Enfermería durante dos cursos, con evaluación de cada rotación junto con la supervisora."
+        ]
+      },
+      "lluch": {
+        "title": "Enfermera de urgencias, Clínica Lluch Marí",
+        "when": "Enero 2018 a febrero 2021, Valencia",
+        "bullets": [
+          "Enfermera de urgencias: triaje con el sistema Manchester, canalización de vías venosas, electrocardiogramas y curas, con unos 90 pacientes en un turno de tarde.",
+          "Coordinación con los médicos de guardia en una clínica privada."
+        ]
+      },
+      "residencia": {
+        "title": "Enfermera, Residencia Sol de Levante",
+        "years": "2017 a 2018",
+        "summary": "enfermera de fines de semana en una residencia de mayores con 60 residentes."
+      }
+    }
+  },
+  "skills": [
+    ["Cuidados", "medicación intravenosa, curas, control del dolor, prevención de úlceras por presión (escala Braden), preparación de altas con la familia"],
+    ["Urgencias", "triaje Manchester, canalización de vías venosas, electrocardiogramas"],
+    ["Seguridad del paciente", "doble verificación de heparina e insulina, notificación de incidentes"]
+  ],
+  "education": ["Grado en Enfermería, Universidad de Valencia (2013 a 2017)"],
+  "extra": [
+    {"heading": "Colegiación y certificaciones", "lines": [
+      "Colegiada en el Colegio de Enfermería de Valencia desde 2017",
+      "Soporte Vital Avanzado (curso acreditado), vigente hasta junio de 2027"
+    ]},
+    {"heading": "Idiomas", "lines": [
+      "Castellano: lengua materna",
+      "Valenciano: C1 (Junta Qualificadora de Coneixements de Valencià, 2016)",
+      "Inglés: B2 (Cambridge B2 First, 2019)"
+    ]}
+  ],
+  "section_order": ["summary", "experience", "skills", "education", "extra"],
+  "page": "A4"
+}

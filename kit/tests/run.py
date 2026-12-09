@@ -178,6 +178,36 @@ def maya_outputs_in_repo_are_current():
 
 
 @test
+def other_examples_build_check_and_are_current():
+    """Lucia, Claire and Jonas: build + check pass, and the committed outputs match a fresh build."""
+    cases = [("lucia", "torrealta", "Lucia_Fernandez_CV"), ("claire", "helianthe", "Claire_Lefevre_CV"),
+             ("jonas", "falkenau", "Jonas_Keller_CV")]
+    for name, company, out in cases:
+        src = os.path.join(ROOT, "examples", name)
+        tmp = tempfile.mkdtemp(prefix=f"lb-{name}-")
+        try:
+            shutil.copytree(src, os.path.join(tmp, name))
+            base = os.path.join(tmp, name, "me", "cv.json")
+            variant = os.path.join(tmp, name, "jobs", "cv", company + ".json")
+            rc, o, err = run("cv.py", "--base", base, variant)
+            ok(rc == 0 and "pages: 1" in o, f"{name} variant build: {o} {err}")
+            rc, o, err = run("check.py", "--base", base, variant)
+            ok(rc == 0 and "RESULT: pass" in o, f"{name} check: {o} {err}")
+            rc, o, err = run("cv.py", "--base", base)
+            ok(rc == 0 and "pages: 1" in o, f"{name} base build: {o} {err}")
+            rc, o, err = run("facts.py", "--bank", os.path.join(src, "me", "facts.md"), "--lint")
+            ok(rc == 0 and "9 facts checked" in o, f"{name} facts lint: {o} {err}")
+            for stem in (out, out + "_" + company.capitalize()):
+                for ext in (".txt", ".pdf"):
+                    a = os.path.join(src, "jobs", "cv", "pdf", stem + ext)
+                    b = os.path.join(tmp, name, "jobs", "cv", "pdf", stem + ext)
+                    with open(a, "rb") as fa, open(b, "rb") as fb:
+                        ok(fa.read() == fb.read(), f"{stem + ext} in examples/{name} is stale: run cv.py again and commit it")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
 def build_is_reproducible():
     w = built(base_cv())
     try:
