@@ -1309,7 +1309,9 @@ def install_not_empty_uses_a_job_search_subfolder():
             ok(snap.get(rel) == data, f"{rel} was touched")
         for rel in ("job-search/CLAUDE.md", "job-search/me/profile.md", "job-search/kit/VERSION"):
             ok(rel in snap, f"{rel} missing")
-        ok(not any(r in snap for r in ("CLAUDE.md", "me/profile.md")), "kit leaked into the opened folder")
+        ok(not any(r in snap for r in ("AGENTS.md", "me/profile.md", "kit/VERSION")), "kit leaked into the opened folder")
+        note = read_file(tmp, "CLAUDE.md")
+        ok("job-search/CLAUDE.md" in note and len(note.split()) < 90, "pointer note missing or long")
         code, out, _ = install(tmp)
         ok(code == 0 and out.splitlines()[-1].startswith("USE_SUBFOLDER"), "second run")
     finally:
@@ -1517,7 +1519,7 @@ def install_remembers_the_job_search_subfolder():
         code, out, err = install(parent, script=os.path.join(new, "kit", "scripts", "install.py"))
         ok(code == 0 and "updated: 0.2.9 -> 0.3.9" in out and out.splitlines()[-1].startswith("USE_SUBFOLDER: job-search"), (code, out, err))
         ok(read_file(sub, "kit/playbook/cv.md") == "NEW PLAYBOOK\n" and read_file(sub, "kit/VERSION").strip() == "0.3.9", "subfolder not refreshed")
-        ok(read_file(sub, "me/profile.md") == "mine\n" and not os.path.exists(os.path.join(parent, "CLAUDE.md")), "wrong folder touched")
+        ok(read_file(sub, "me/profile.md") == "mine\n" and not os.path.exists(os.path.join(parent, "kit")) and "job-search/CLAUDE.md" in read_file(parent, "CLAUDE.md"), "wrong folder touched")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

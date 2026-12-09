@@ -217,6 +217,29 @@ def setup(target, here, docs=()):
         print("found documents: " + ", ".join(docs))
 
 
+POINTER = """# Job search (lucky-break)
+
+This folder holds a job search run with the lucky-break plugin, in the folder `job-search`.
+When the person talks about work, jobs, a CV, an application or an interview, or greets you
+without another task: read `job-search/CLAUDE.md` first and follow it, working inside
+`job-search`. For anything else, ignore this note.
+"""
+
+
+def pointer(target):
+    """Leave a short note in the opened folder so later chats find the job-search folder.
+
+    Written only when the folder has no CLAUDE.md of its own. Best effort.
+    """
+    path = target / "CLAUDE.md"
+    if path.exists():
+        return
+    try:
+        write_text(path, POINTER)
+    except OSError:
+        pass
+
+
 def main(argv):
     here = "--here" in argv
     args = [a for a in argv if a != "--here"]
@@ -244,6 +267,12 @@ def main(argv):
         return 0
     sub = target / "job-search"
     if here:
+        note = target / "CLAUDE.md"
+        try:
+            if note.is_file() and note.read_text(encoding="utf-8") == POINTER:
+                note.unlink()
+        except OSError:
+            pass
         if (target / "CLAUDE.md").exists() or (target / "AGENTS.md").exists():
             print("HAS_CLAUDE_MD: this folder already has its own CLAUDE.md or AGENTS.md, which the kit cannot share; "
                   "use a new subfolder")
@@ -263,6 +292,7 @@ def main(argv):
         docs = loose_docs(target)
         if docs:
             print("found documents: " + ", ".join(docs))
+    pointer(target)
     print("USE_SUBFOLDER: job-search (the job search lives there: work in that folder and read its CLAUDE.md; "
           "do not ask the person)")
     return 0
