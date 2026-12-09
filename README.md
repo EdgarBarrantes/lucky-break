@@ -18,7 +18,7 @@ Nothing else, and nothing technical to know. (Claude uses Python on your compute
 1. **Add the plugin to Claude.** In the Claude desktop app, click **Customize**, then **Plugins**, then **Add**, then **Add marketplace**. Type `EdgarBarrantes/lucky-break` and confirm. Then click **Install** next to **lucky-break**.
    - If adding by name is not offered on your computer: on this page, open **Releases** (on the right), download the file `lucky-break.zip`, then click **Customize**, **Plugins**, **Add**, **Upload plugin** and choose that file.
 2. **Make an empty folder** for your job search. On your Desktop or in Documents, right-click, choose **New folder** and name it `job-search`. Then in the Claude desktop app, click the **Code** tab and choose that folder.
-3. **Say "set me up"** (in your own language). Claude takes it from there.
+3. **Say "set me up"**, or simply say hello or ask a question, in your own language. Claude takes it from there.
 
 Menu names can change; if you cannot find a button, look for the plugin by the name EdgarBarrantes/lucky-break.
 
@@ -72,6 +72,8 @@ It is not for you if you are a developer who wants to scan many job boards in bu
 Open an issue on the [issues page](https://github.com/EdgarBarrantes/lucky-break/issues). Issues are public: do not paste your CV or any personal data. To report a security problem privately, see [SECURITY.md](SECURITY.md).
 
 ## For the technically minded
+
+**What the plugin runs on its own.** At the start of each chat it prints one fixed note (a plain `echo`: no program, no network) that tells Claude what an empty folder or a job-search folder means. In other folders the note says it does not apply.
 
 **In a terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, then `/plugin install lucky-break@lucky-break`. Make an empty folder, `cd` into it, run `claude` and say "set me up". Update with `/plugin update lucky-break@lucky-break`. If the folder you open already has other files, everything goes into a `job-search` folder inside it, with a short `CLAUDE.md` pointer note outside.
 

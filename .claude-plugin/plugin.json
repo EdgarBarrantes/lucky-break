@@ -1,7 +1,7 @@
 {
   "name": "lucky-break",
   "displayName": "lucky-break",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "A job-search kit that Claude runs for you. Install it, open an empty folder in Claude and say \"set me up\": Claude interviews you, then makes tailored CVs and cover letters, tracks applications, finds openings and prepares you for interviews, using only facts you gave it. Works in your language.",
   "author": {
     "name": "Edgar Barrantes",

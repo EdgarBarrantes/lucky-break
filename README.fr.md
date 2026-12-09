@@ -18,7 +18,7 @@ Rien d'autre, et rien de technique à savoir. (Claude utilise Python sur votre o
 1. **Ajoutez le plugin à Claude.** Dans l'application de bureau Claude, cliquez sur **Customize** (personnaliser), puis sur **Plugins**, puis sur **Add** (ajouter) et **Add marketplace** (ajouter une marketplace). Saisissez `EdgarBarrantes/lucky-break` et validez. Cliquez ensuite sur **Install** (installer) à côté de **lucky-break**.
    - Si l'ajout par nom n'est pas proposé sur votre ordinateur : sur cette page, ouvrez **Releases** (à droite), téléchargez le fichier `lucky-break.zip`, puis cliquez sur **Customize**, **Plugins**, **Add**, **Upload plugin** (téléverser un plugin) et choisissez ce fichier.
 2. **Créez un dossier vide** pour votre recherche d'emploi. Sur le Bureau ou dans Documents, faites un clic droit, choisissez **Nouveau dossier** et nommez-le `job-search`. Puis, dans l'application de bureau Claude, cliquez sur l'onglet **Code** et choisissez ce dossier.
-3. **Dites « aide-moi à démarrer »** (dans votre langue). Claude prend le relais.
+3. **Dites « aide-moi à démarrer »**, ou dites simplement bonjour ou posez une question, dans votre langue. Claude prend le relais.
 
 Les noms des menus peuvent changer ; si vous ne trouvez pas un bouton, cherchez le plugin par son nom, EdgarBarrantes/lucky-break.
 
@@ -72,6 +72,8 @@ Ce n'est pas pour vous si vous êtes développeur ou développeuse et voulez bal
 Ouvrez une issue sur la [page des issues](https://github.com/EdgarBarrantes/lucky-break/issues). Les issues sont publiques : ne collez pas votre CV ni de données personnelles. Pour signaler un problème de sécurité en privé, voir [SECURITY.md](SECURITY.md).
 
 ## Pour les curieux de technique
+
+**Ce que le plugin exécute tout seul.** Au début de chaque conversation, il affiche une note fixe (un simple `echo` : aucun programme, aucun réseau) qui indique à Claude ce que signifie un dossier vide ou un dossier de recherche d'emploi. Dans les autres dossiers, la note dit qu'elle ne s'applique pas.
 
 **Dans un terminal.** Dans Claude Code : `/plugin marketplace add EdgarBarrantes/lucky-break`, puis `/plugin install lucky-break@lucky-break`. Créez un dossier vide, faites `cd` dedans, lancez `claude` et dites « aide-moi à démarrer ». Mise à jour avec `/plugin update lucky-break@lucky-break`. Si le dossier que vous ouvrez contient déjà d'autres fichiers, tout va dans un dossier `job-search` à l'intérieur, avec une courte note `CLAUDE.md` à l'extérieur qui le désigne.
 

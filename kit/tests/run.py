@@ -984,10 +984,33 @@ def tracker_never_touches_real_jobs_folder():
         ok((open(p, "rb").read() if os.path.exists(p) else None) == data, f"jobs/{name} changed")
 
 
+# ---------- the start-up hook ----------
+
+@test
+def start_up_hook_is_a_plain_safe_echo():
+    with open(os.path.join(ROOT, "hooks", "hooks.json"), encoding="utf-8") as f:
+        data = json.load(f)
+    events = data["hooks"]
+    ok(list(events) == ["SessionStart"] and len(events["SessionStart"]) == 1, "exactly one SessionStart entry")
+    inner = events["SessionStart"][0]["hooks"]
+    ok(len(inner) == 1 and inner[0]["type"] == "command", "exactly one command hook")
+    cmd = inner[0]["command"]
+    ok(cmd.startswith("echo '") and cmd.endswith("'") and len(cmd) > 7, "the command must be echo '...'")
+    text = cmd[len("echo '"):-1]
+    bad = [c for c in text if c in "'\"$`\\%!&|<>;()" or ord(c) > 127]
+    ok(not bad, f"characters not allowed in the hook text: {bad}")
+    ok(len(text) < 900, "the hook text is too long")
+    ok("me/profile.md" in text and "job-search/me/profile.md" in text, "the note must name both profile paths")
+    ok("\u2014" not in text and "\u2013" not in text, "dashes")
+    if os.name != "nt" and shutil.which("sh"):
+        p = subprocess.run(["sh", "-c", cmd], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ok(p.returncode == 0 and p.stdout.decode("utf-8").strip() == text, "sh prints the same text")
+
+
 # ---------- update.sh and the kit manifest ----------
 
 # The kit's own files. Same list as PATHS in kit/update.sh. me/ and jobs/ are the person's and never listed.
-KIT_PATHS = ["kit", ".claude", ".claude-plugin", ".github", "examples", "CLAUDE.md", "AGENTS.md", "README.md",
+KIT_PATHS = ["kit", ".claude", ".claude-plugin", "hooks", ".github", "examples", "CLAUDE.md", "AGENTS.md", "README.md",
              "README.es.md", "README.fr.md", "README.de.md", "PRIVACY.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "requirements.txt",
              ".gitignore", ".gitattributes"]
 MANIFEST = os.path.join(ROOT, "kit", "MANIFEST")
@@ -1277,7 +1300,7 @@ def install_sets_up_an_empty_folder():
         write_file(target, ".DS_Store", "x")
         write_file(target, ".claude/settings.local.json", "{}")
         code, out, err = install(target)
-        ok(code == 0 and out.startswith("set up: lucky-break 0.3.0 in "), (code, out, err))
+        ok(code == 0 and out.startswith("set up: lucky-break 0.3.1 in "), (code, out, err))
         snap = snapshot(target)
         for rel in ("CLAUDE.md", "AGENTS.md", "requirements.txt", "kit/scripts/cv.py", "kit/scripts/install.py",
                     "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "READ ME.txt",
@@ -1285,9 +1308,9 @@ def install_sets_up_an_empty_folder():
                     "jobs/STATUS.md", "jobs/applications.csv", "jobs/cv/pdf/.gitkeep"):
             ok(rel in snap, f"{rel} missing after set-up")
         ok(snap["me/profile.md"] == open(os.path.join(ROOT, "me", "profile.md"), "rb").read(), "me/profile.md is the template")
-        ok(read_file(target, "kit/VERSION").strip() == "0.3.0", "kit/VERSION")
+        ok(read_file(target, "kit/VERSION").strip() == "0.3.1", "kit/VERSION")
         for rel in snap:
-            ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github", "examples")) and rel not in ("LICENSE", "CHANGELOG.md")
+            ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github", "examples", "hooks")) and rel not in ("LICENSE", "CHANGELOG.md")
                and not rel.startswith("README") and "__pycache__" not in rel, f"{rel} must not be copied")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1382,7 +1405,7 @@ def install_is_idempotent():
         write_file(tmp, "me/profile.md", "my own profile\n")
         before = snapshot(tmp)
         code, out, _ = install(tmp)
-        ok(code == 0 and out == "ok: up to date (0.3.0)", (code, out))
+        ok(code == 0 and out == "ok: up to date (0.3.1)", (code, out))
         ok(snapshot(tmp) == before, "a second run changed files")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1677,7 +1700,7 @@ def install_handles_spaces_and_non_ascii_in_the_path():
         ok(code == 0 and out.startswith("set up:"), (code, out, err))
         ok(os.path.exists(os.path.join(target, "me", "profile.md")), "no profile")
         code, out, _ = install(target)
-        ok(out == "ok: up to date (0.3.0)", out)
+        ok(out == "ok: up to date (0.3.1)", out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1881,7 +1904,7 @@ def no_python_route_is_wired_in():
 def setup_description_keeps_its_triggers():
     text = read_file(ROOT, ".claude/skills/setup/SKILL.md")
     desc = [ln for ln in text.splitlines() if ln.startswith("description:")][0]
-    for want in ("set me up", "configúrame", "on commence", "richte mich ein", "says hello", "looking for work", "how this works"):
+    for want in ("set me up", "configúrame", "on commence", "richte mich ein", "bare greeting", "empty or not-yet-set-up folder", "looking for work", "how this works"):
         ok(want in desc, f"setup description lost the trigger: {want}")
 
 

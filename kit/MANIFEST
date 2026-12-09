@@ -63,6 +63,7 @@ examples/maya/me/cv.json
 examples/maya/me/facts.md
 examples/maya/me/profile.md
 examples/maya/me/voice.md
+hooks/hooks.json
 kit/MANIFEST
 kit/VERSION
 kit/fonts/DejaVuSans-Bold.ttf

@@ -18,7 +18,7 @@ Sonst nichts, und nichts Technisches zu wissen. (Claude nutzt Python auf deinem 
 1. **Füge das Plugin zu Claude hinzu.** Klicke in der Claude-Desktop-App auf **Customize** (anpassen), dann auf **Plugins**, dann auf **Add** (hinzufügen) und **Add marketplace** (Marketplace hinzufügen). Gib `EdgarBarrantes/lucky-break` ein und bestätige. Klicke dann neben **lucky-break** auf **Install** (installieren).
    - Wenn das Hinzufügen per Name auf deinem Computer nicht angeboten wird: Öffne auf dieser Seite **Releases** (rechts), lade die Datei `lucky-break.zip` herunter, klicke dann auf **Customize**, **Plugins**, **Add**, **Upload plugin** (Plugin hochladen) und wähle diese Datei.
 2. **Lege einen leeren Ordner an** für deine Jobsuche. Klicke auf dem Schreibtisch oder in Dokumente mit der rechten Maustaste, wähle **Neuer Ordner** und nenne ihn `job-search`. Klicke dann in der Claude-Desktop-App auf den Tab **Code** und wähle diesen Ordner.
-3. **Sag "Richte alles für mich ein"** (in deiner Sprache). Claude übernimmt den Rest.
+3. **Sag "Richte alles für mich ein"**, oder sag einfach Hallo oder stell eine Frage, in deiner Sprache. Claude übernimmt den Rest.
 
 Die Namen der Menüs können sich ändern; wenn du eine Schaltfläche nicht findest, suche das Plugin unter dem Namen EdgarBarrantes/lucky-break.
 
@@ -72,6 +72,8 @@ Es ist nichts für dich, wenn du Entwicklerin oder Entwickler bist und viele Job
 Öffne ein Issue auf der [Issues-Seite](https://github.com/EdgarBarrantes/lucky-break/issues). Issues sind öffentlich: Füge weder deinen Lebenslauf noch persönliche Daten ein. Ein Sicherheitsproblem meldest du privat, siehe [SECURITY.md](SECURITY.md).
 
 ## Für Technik-Interessierte
+
+**Was das Plugin von selbst ausführt.** Zu Beginn jedes Chats gibt es eine feste Notiz aus (ein einfaches `echo`: kein Programm, kein Netzwerk), die Claude sagt, was ein leerer Ordner oder ein Bewerbungsordner bedeutet. In anderen Ordnern steht in der Notiz, dass sie nicht gilt.
 
 **Im Terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, dann `/plugin install lucky-break@lucky-break`. Lege einen leeren Ordner an, wechsle mit `cd` hinein, starte `claude` und sag "Richte alles für mich ein". Aktualisieren mit `/plugin update lucky-break@lucky-break`. Wenn der geöffnete Ordner schon andere Dateien enthält, kommt alles in einen Ordner `job-search` darin, mit einer kurzen `CLAUDE.md`-Notiz außerhalb, die darauf verweist.
 

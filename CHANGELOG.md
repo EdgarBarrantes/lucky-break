@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1 (2026-12-10)
+
+- A first message that is only "hi" or a general question ("how does this work?", "what does it cost?") now starts the kit in an empty folder, in a folder with only a few documents, or in a job-search folder. Before, only "set me up" and a few similar phrases did. The plugin prints one fixed note at the start of each chat (`hooks/hooks.json`, a plain `echo`: no program, no network, no personal data) that tells Claude what those folders mean; in any other folder, such as a code project, the note says it does not apply and nothing changes. It is a plain `echo` so it works in bash and in Windows PowerShell with no Python.
+- The setup skill's description covers any first message in an empty or not-yet-set-up folder, and its first reply handles a bare greeting in the same shape as a question (greeting, two sentences, at most 3 questions).
+- Tests check the hook's text and run it through `sh`; CI runs it with PowerShell and bash on Windows. `hooks/` is part of the kit's file list (manifest and `update.sh`) but is not copied into a person's folder. The READMEs say they can simply say hello, and disclose what the plugin runs on its own; `PRIVACY.md` and the contributing guide say the same.
+
 ## 0.3.0 (2026-12-10)
 
 - The plugin is self-contained. Install it, open an empty folder in Claude Code and say "set me up": the skills run `kit/scripts/install.py`, which puts the manual, scripts, playbook and empty `me/` and `jobs/` into that folder. No GitHub account, git or template needed. After a plugin update the same script refreshes the kit's own files and never touches `me/` or `jobs/`. The template route works as before. `kit/VERSION` holds the kit version, and `kit/update.sh` says so and does nothing in a plugin copy.

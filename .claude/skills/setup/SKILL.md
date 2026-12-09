@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboarding interview that builds the person's profile, fact bank and first CV. Use when the person says "set me up" (or the same in any language: "configúrame", "ayúdame a empezar", "on commence", "richte mich ein"), says hello in an empty or not-yet-set-up folder, mentions looking for work or wanting a CV, or asks how this works or what happens to their data; also to redo or update their profile.
+description: Onboarding interview: profile, fact bank and first CV. Use when the person says "set me up" (or the same in any language: "configúrame", "on commence", "richte mich ein"), sends any first message in an empty or not-yet-set-up folder, including a bare greeting or a general question, mentions looking for work or a CV, or asks how this works or about their data; also to redo their profile.
 ---
 
 # Setup: from a chat to a fact bank and a first CV
@@ -9,7 +9,7 @@ description: Onboarding interview that builds the person's profile, fact bank an
 
 **To the person**: everyday words, no file names, paths or words like repository, commit or "in progress" (`CLAUDE.md`, "Language"). Short replies, no bold, no headings, at most 3 questions, each reminder once. The one path to give is where their finished CV is.
 
-**First reply.** A greeting in their language, then two sentences, then at most 3 single questions. The two sentences: what happens next (a short chat, then a first CV, about 30 minutes), and, if their first message was a question, its answer. No bold, headings, numbered plan or sub-questions, and no mention of the computer, tools, Python, or anything being "ready" or "saved". If documents were found, say you saw a document, read it to check whether it is their CV, and ask before using anything else.
+**First reply.** A greeting in their language, then two sentences, then at most 3 single questions. The two sentences: what happens next (a short chat, then a first CV, about 30 minutes), and, if their first message was a question, its answer (a bare greeting such as "hi" gets the same shape, with no answer to give). No bold, headings, numbered plan or sub-questions, and no mention of the computer, tools, Python, or anything being "ready" or "saved". If documents were found, say you saw a document, read it to check whether it is their CV, and ask before using anything else.
 
 **Data and cost** (only when they ask, never volunteer it): everything is kept in the folder they opened, on their own computer; the conversation itself goes through Claude, under their own Claude account; nobody else gets it, the people who made this included; they can delete the folder any time. Cost: free, it needs their Claude plan. Never show paths, settings, environment variables or advice from general Claude Code knowledge.
 

@@ -31,6 +31,14 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements.txt
       - run: python kit/tests/run.py
+      - name: The start-up hook prints its note in PowerShell and bash
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          python -c "import json,pathlib; pathlib.Path('hook.txt').write_text(json.load(open('hooks/hooks.json'))['hooks']['SessionStart'][0]['hooks'][0]['command'], encoding='utf-8')"
+          export HOOK="$(cat hook.txt)"
+          powershell -NoProfile -Command '& ([scriptblock]::Create($env:HOOK))' | grep -F 'job-search/me/profile.md'
+          bash -c "$HOOK" | grep -F 'job-search/me/profile.md'
       - name: No em or en dashes outside check.py and the tests
         if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
         run: |

@@ -18,7 +18,7 @@ Nada más, y nada técnico que saber. (Claude usa Python en tu ordenador para el
 1. **Añade el plugin a Claude.** En la aplicación de escritorio de Claude, haz clic en **Customize** (personalizar), luego en **Plugins**, luego en **Add** (añadir) y en **Add marketplace** (añadir marketplace). Escribe `EdgarBarrantes/lucky-break` y confirma. Después haz clic en **Install** (instalar) junto a **lucky-break**.
    - Si en tu ordenador no se puede añadir por nombre: en esta página abre **Releases** (a la derecha), descarga el archivo `lucky-break.zip`, y haz clic en **Customize**, **Plugins**, **Add** y **Upload plugin** (subir plugin) y elige ese archivo.
 2. **Crea una carpeta vacía** para tu búsqueda de empleo. En el Escritorio o en Documentos, haz clic derecho, elige **Nueva carpeta** y llámala `job-search`. Después, en la aplicación de escritorio de Claude, haz clic en la pestaña **Code** y elige esa carpeta.
-3. **Di "ayúdame a empezar"** (en tu idioma). Claude se encarga del resto.
+3. **Di "ayúdame a empezar"**, o simplemente saluda o haz una pregunta, en tu idioma. Claude se encarga del resto.
 
 Los nombres de los menús pueden cambiar; si no encuentras un botón, busca el plugin por el nombre EdgarBarrantes/lucky-break.
 
@@ -72,6 +72,8 @@ No es para ti si eres desarrollador o desarrolladora y quieres rastrear muchas b
 Abre un issue en la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues). Los issues son públicos: no pegues tu CV ni datos personales. Para informar de un problema de seguridad en privado, mira [SECURITY.md](SECURITY.md).
 
 ## Para quien quiera los detalles técnicos
+
+**Lo que el plugin ejecuta por sí solo.** Al comienzo de cada chat imprime una nota fija (un simple `echo`: ningún programa, ninguna red) que le dice a Claude qué significa una carpeta vacía o una carpeta de búsqueda de empleo. En otras carpetas la nota dice que no se aplica.
 
 **En una terminal.** En Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break` y después `/plugin install lucky-break@lucky-break`. Crea una carpeta vacía, entra con `cd`, ejecuta `claude` y di "ayúdame a empezar". Actualiza con `/plugin update lucky-break@lucky-break`. Si la carpeta que abres ya tiene otros archivos, todo va a una carpeta `job-search` dentro de ella, con una breve nota `CLAUDE.md` fuera que la señala.
 

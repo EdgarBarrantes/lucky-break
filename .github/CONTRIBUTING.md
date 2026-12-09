@@ -29,6 +29,10 @@ A language needs all of these:
 - The language lists in the four READMEs, in `CLAUDE.md` and in the skills.
 - Tests, next to the existing language tests.
 
+## The start-up hook
+`hooks/hooks.json` runs one plain `echo` of a fixed note at session start. It is a plain `echo` on purpose: it must work in bash and in Windows PowerShell with no Python, and the plugin validator accepts no command substitution, no variables other than `${CLAUDE_PLUGIN_ROOT}`, no wildcards and no inline programs, so the note may hold only plain ASCII without quotes, `$`, backticks, backslashes or shell characters.
+The tests check the text and run it through `sh`; a CI step on Windows runs it with PowerShell and bash. `install.py` does not copy `hooks/` into a person's folder.
+
 ## Changing what Claude does
 Instructions in `CLAUDE.md` are read in every session, so keep them short. Details belong in the skill or the playbook file for that step. If you change behaviour, say in the pull request how you tried it (which fictional person, what you said, what Claude did).
 

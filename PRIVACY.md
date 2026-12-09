@@ -7,6 +7,7 @@ lucky-break is a set of files and instructions that run inside your own Claude s
 - **Claude processes what you share.** Anthropic's Claude reads your files and your messages during the session, under your own agreement with Anthropic. See https://www.anthropic.com/legal/privacy .
 - **Web search and browser tools.** If your Claude has them, it may use them to fetch job postings and company pages.
 - **Template route.** Your data is stored in your GitHub repository, which must be private. Claude checks this before it saves your work there. If it cannot confirm that the repository is private, it does not push.
+- **Start-up note.** At the start of each chat the plugin prints one fixed note (a plain `echo`: no program, no network) that tells Claude what an empty folder or a job-search folder means; it contains no personal data and sends nothing anywhere.
 - **No automatic backup** on the plugin route: copy your folder somewhere safe now and then.
 
 ## Deleting everything

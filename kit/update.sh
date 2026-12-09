@@ -21,7 +21,7 @@ set -f
 
 DEFAULT=https://github.com/EdgarBarrantes/lucky-break.git
 # Only used to find kit files when there is no old MANIFEST.
-PATHS="kit .claude .claude-plugin .github examples CLAUDE.md AGENTS.md README.md README.es.md README.fr.md README.de.md PRIVACY.md SECURITY.md CHANGELOG.md LICENSE requirements.txt .gitignore .gitattributes"
+PATHS="kit .claude .claude-plugin hooks .github examples CLAUDE.md AGENTS.md README.md README.es.md README.fr.md README.de.md PRIVACY.md SECURITY.md CHANGELOG.md LICENSE requirements.txt .gitignore .gitattributes"
 
 # A folder given as the address must still work after we change directory.
 if [ -n "$1" ] && [ -d "$1" ]; then GIVEN=$(cd "$1" && pwd); else GIVEN=$1; fi
