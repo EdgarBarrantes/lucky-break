@@ -69,14 +69,14 @@ Todo está en `me/` y `jobs/`: en la carpeta que abriste (vía plugin) o en tu r
 ```
 me/          tus datos: perfil, banco de logros, tu estilo de escritura, CV base (cv.json), lecciones, archivos que compartiste
 jobs/        STATUS.md (notas entre conversaciones), CSV de seguimiento, variantes de CV y PDF, ofertas, notas de empresas, preparación
-kit/         los scripts (cv, check, búsqueda de hechos, seguimiento) y el manual que sigue Claude
+kit/         los scripts (cv, letter, check, búsqueda de hechos, seguimiento) y el manual que sigue Claude
 .claude/     los skills: setup, apply, cv, scout, prep (solo en la copia de plantilla)
 examples/    ejemplos completos y ficticios: Maya (ingeniera backend, inglés), Lucía (enfermera, español), Claire (asistente de dirección, francés), Jonas (mecánico industrial, alemán)
 ```
 
-En una carpeta del plugin no hay `.claude/`: los skills vienen del plugin.
+En una carpeta del plugin no hay `.claude/`: los skills vienen del plugin. Si la carpeta que abres ya tiene otros archivos, todo va a una carpeta `job-search` dentro de ella, y una nota corta `CLAUDE.md` allí apunta a ella.
 
-Los scripts son Python sencillo (`pip install -r requirements.txt`; Claude lo hace por ti): `kit/scripts/cv.py` genera un PDF de una sola columna, apto para sistemas ATS, y una copia en texto; `check.py` revisa los puntos en los que suelen tropezar los sistemas ATS y los filtros con IA; `facts.py` busca en tu banco de logros lo que pide una oferta; `tracker.py` mantiene los CSV de candidaturas y de ofertas por mirar, que también puedes abrir en una hoja de cálculo (conserva la fila de encabezados y guarda como CSV). ¿Prefieres Google Sheets para el seguimiento? Dilo durante la configuración.
+Los scripts son Python sencillo (`pip install -r requirements.txt`; Claude lo hace por ti): `kit/scripts/cv.py` genera un PDF de una sola columna, apto para sistemas ATS, y una copia en texto; `letter.py` convierte una carta de presentación en un PDF de una página; `check.py` revisa los puntos en los que suelen tropezar los sistemas ATS y los filtros con IA; `facts.py` busca en tu banco de logros lo que pide una oferta; `tracker.py` mantiene los CSV de candidaturas y de ofertas por mirar, que también puedes abrir en una hoja de cálculo (conserva la fila de encabezados y guarda como CSV). ¿Prefieres Google Sheets para el seguimiento? Dilo durante la configuración.
 
 ## Actualizaciones
 

@@ -7,7 +7,8 @@ Usage:
     python3 kit/scripts/facts.py --lint                                 # find facts missing fields
     python3 kit/scripts/facts.py --bank examples/maya/me/facts.md ...   # another fact bank
 
-Works with postings and facts in English, Spanish, French or German (stop words and accents are handled).
+Works with postings and facts in English, Spanish, French, German, Italian, Portuguese or Dutch (stop words and
+accents are handled).
 The field names in facts.md stay English (when, where, tags, status, fact, cv, story, numbers); values can be in any language.
 
 Output: ranked fact ids with status, score and the ready CV bullet (or the fact).
@@ -35,6 +36,17 @@ STOP_WORDS = {
     "de": "der die das den dem des ein eine einen einem einer eines und oder aber als auch auf aus bei bis durch "
           "fur gegen in im ist sind war waren wird werden wurde mit nach nicht nur um von vor zu zum zur uber "
           "unter wir sie ihr ihre ihren sich es er ich du ihnen wo wie was wer dass dies diese dieser alle kann",
+    "it": "il lo la i gli le un uno una e ed o di del dello della dei degli delle a al allo alla ai agli alle da dal "
+          "dalla in nel nella nei negli nelle con su sul sulla per tra fra che chi cui non si come ma se anche "
+          "sono era ero essere ha hanno avere noi voi loro io tu lui lei mio mia miei tuo tua suo sua nostro vostro "
+          "questo questa questi queste quello quella tutto tutti tutte molto dove quando",
+    "pt": "o a os as um uma uns umas e ou de do da dos das em no na nos nas com por para que se como mas nao "
+          "ao aos pelo pela pelos pelas entre sobre sem muito tambem onde quando quem qual todo todos toda todas "
+          "pode ha foi ser sao era tem tinha nos voces eles elas ele ela eu tu meu minha meus minhas seu sua seus "
+          "suas nosso este esta estes estas esse essa isso isto",
+    "nl": "de het een en of van in op aan met voor door naar bij uit over onder tot als dan dat die dit deze "
+          "is zijn was waren wordt worden werd heeft hebben had niet geen wel ook maar om te er we wij jij je "
+          "u ze zij hij ik mijn onze uw hun haar zijn alle veel waar wanneer wie wat hoe kan kunnen",
 }
 KEEP_SHORT = {"c", "r"}  # one-letter programming languages
 

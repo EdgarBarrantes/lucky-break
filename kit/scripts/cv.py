@@ -13,7 +13,8 @@ Usage:
     python3 kit/scripts/cv.py --base examples/maya/me/cv.json examples/maya/jobs/cv/tidewater.json
     python3 kit/scripts/cv.py --open                       # also show the PDF on screen (best effort)
 
-Output goes to jobs/cv/pdf/ next to the base file's me/ folder: <output>.pdf and <output>.txt.
+Output goes next to the base file's me/ folder: jobs/cv/pdf/<output>.pdf and jobs/cv/text/<output>.txt.
+With --open the last line printed is "opened: yes" or "opened: no": say "I have opened" only on yes.
 Needs: pip install -r requirements.txt
 
 Language: "lang" in cv.json ("en", "es", "fr", "de", "it", "pt", "nl") sets the default section headings.
@@ -198,6 +199,16 @@ def out_dir_for(base_path):
     return os.path.join(os.path.dirname(me_dir), "jobs", "cv", "pdf")
 
 
+def text_dir_for(base_path):
+    """The plain-text copies live apart from the PDFs, so the person sees only PDFs in the pdf folder."""
+    return os.path.join(os.path.dirname(out_dir_for(base_path)), "text")
+
+
+def page_size(cv):
+    pagesizes = require("reportlab.lib.pagesizes")
+    return pagesizes.LETTER if str(cv.get("page", "A4")).lower() == "letter" else pagesizes.A4
+
+
 # ---------- fonts ----------
 
 def cv_strings(cv):
@@ -363,7 +374,6 @@ def compact_parts(r):
 def build_pdf(cv, out):
     require("reportlab")
     from reportlab.lib.colors import HexColor
-    from reportlab.lib.pagesizes import A4, LETTER
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
     from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer
@@ -435,8 +445,7 @@ def build_pdf(cv, out):
                 parts += [Paragraph(m(x), st["bul"], bulletText="\u2022") for x in ex.get("lines", [])]
                 s.append(KeepTogether(parts))
 
-    page = LETTER if str(cv.get("page", "A4")).lower() == "letter" else A4
-    doc = SimpleDocTemplate(out, pagesize=page, leftMargin=17 * mm, rightMargin=17 * mm, topMargin=13 * mm,
+    doc = SimpleDocTemplate(out, pagesize=page_size(cv), leftMargin=17 * mm, rightMargin=17 * mm, topMargin=13 * mm,
                             bottomMargin=11 * mm, title=f"{cv['name']} CV", author=cv["name"])
     doc.build(s)
     return doc.page
@@ -483,19 +492,34 @@ def build_txt(cv):
     return "\n".join(L).replace("&nbsp;", " ") + "\n"
 
 
-def open_pdf(path):
-    """Show the PDF in the system viewer. Best effort: never an error, nothing when LUCKY_BREAK_NO_OPEN is set."""
+def open_file(path):
+    """Show a file in the system viewer. True only if an opener ran and reported success.
+
+    Never an error. False when LUCKY_BREAK_NO_OPEN is set, with no screen, or when no viewer is available.
+    """
     if os.environ.get("LUCKY_BREAK_NO_OPEN"):
-        return
+        return False
     try:
         if os.name == "nt":
             os.startfile(path)  # noqa: S606
-        elif sys.platform == "darwin":
-            subprocess.Popen(["open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return True
+        if sys.platform == "darwin":
+            cmd = ["open", path]
         elif shutil.which("xdg-open") and (os.environ.get("DISPLAY") or os.environ.get("WAYLAND_DISPLAY")):
-            subprocess.Popen(["xdg-open", path], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            cmd = ["xdg-open", path]
+        else:
+            return False
+        proc = subprocess.Popen(cmd, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try:
+            return proc.wait(timeout=8) == 0
+        except subprocess.TimeoutExpired:
+            return True  # still running: the viewer is up
     except Exception:  # noqa: BLE001
-        pass
+        return False
+
+
+def report_open(path):
+    print("opened: " + ("yes" if open_file(path) else "no"))
 
 
 def main():
@@ -514,12 +538,14 @@ def main():
     if bad:
         print("Warning: " + font_advice(bad), file=sys.stderr)
     pages = build_pdf(cv, pdf)
-    with open(os.path.join(out_dir, stem + ".txt"), "w", encoding="utf-8", newline="\n") as f:
+    text_dir = text_dir_for(a.base)
+    os.makedirs(text_dir, exist_ok=True)
+    with open(os.path.join(text_dir, stem + ".txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(build_txt(cv))
     print(pdf)
     print(f"pages: {pages}" + ("  (aim for one full page, two at most)" if pages > 1 else ""))
     if a.open:
-        open_pdf(pdf)
+        report_open(pdf)
 
 
 if __name__ == "__main__":

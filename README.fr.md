@@ -69,14 +69,14 @@ Tout se trouve dans `me/` et `jobs/` : dans le dossier que vous avez ouvert (voi
 ```
 me/          vos données : profil, banque de faits, style d'écriture, CV de base (cv.json), leçons, fichiers que vous avez partagés
 jobs/        STATUS.md (notes entre deux conversations), CSV de suivi, variantes de CV et PDF, offres, notes sur les entreprises, préparation
-kit/         les scripts (cv, check, recherche de faits, suivi) et le guide que suit Claude
+kit/         les scripts (cv, letter, check, recherche de faits, suivi) et le guide que suit Claude
 .claude/     les skills : setup, apply, cv, scout, prep (copie issue du modèle uniquement)
 examples/    des exemples complets et fictifs : Maya (ingénieure backend, anglais), Lucía (infirmière, espagnol), Claire (assistante de direction, français), Jonas (mécanicien industriel, allemand)
 ```
 
-Dans un dossier de plugin, il n'y a pas de `.claude/` : les skills viennent du plugin.
+Dans un dossier de plugin, il n'y a pas de `.claude/` : les skills viennent du plugin. Si le dossier que vous ouvrez contient déjà d'autres fichiers, tout va dans un dossier `job-search` à l'intérieur, et une courte note `CLAUDE.md` y renvoie.
 
-Les scripts sont du Python simple (`pip install -r requirements.txt` ; Claude le fait pour vous) : `kit/scripts/cv.py` produit un PDF à une colonne, compatible avec les logiciels de recrutement (ATS), et une copie texte ; `check.py` vérifie les points sur lesquels les logiciels ATS et les filtres IA butent souvent ; `facts.py` cherche dans votre banque de faits ce que demande une offre ; `tracker.py` tient les CSV des candidatures et des offres à regarder, que vous pouvez aussi ouvrir dans un tableur (gardez la ligne d'en-tête et enregistrez au format CSV). Vous préférez Google Sheets pour le suivi ? Dites-le pendant la configuration.
+Les scripts sont du Python simple (`pip install -r requirements.txt` ; Claude le fait pour vous) : `kit/scripts/cv.py` produit un PDF à une colonne, compatible avec les logiciels de recrutement (ATS), et une copie texte ; `letter.py` met une lettre de motivation en PDF d'une page ; `check.py` vérifie les points sur lesquels les logiciels ATS et les filtres IA butent souvent ; `facts.py` cherche dans votre banque de faits ce que demande une offre ; `tracker.py` tient les CSV des candidatures et des offres à regarder, que vous pouvez aussi ouvrir dans un tableur (gardez la ligne d'en-tête et enregistrez au format CSV). Vous préférez Google Sheets pour le suivi ? Dites-le pendant la configuration.
 
 ## Mises à jour
 

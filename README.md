@@ -69,14 +69,14 @@ Everything is in `me/` and `jobs/`: in the folder you opened (plugin route) or i
 ```
 me/          your data: profile, fact bank, voice, base CV (cv.json), lessons, source files you shared
 jobs/        STATUS.md (notes between chats), tracker CSVs, CV variants and PDFs, postings, company notes, prep
-kit/         scripts (cv, check, facts search, tracker) and the playbook Claude follows
+kit/         scripts (cv, letter, check, facts search, tracker) and the playbook Claude follows
 .claude/     the skills: setup, apply, cv, scout, prep (template copy only)
 examples/    complete fictional examples: Maya (backend engineer, English), Lucía (nurse, Spanish), Claire (executive assistant, French), Jonas (industrial mechanic, German)
 ```
 
-In a plugin folder there is no `.claude/`: the skills come from the plugin.
+In a plugin folder there is no `.claude/`: the skills come from the plugin. If the folder you open already has other files, everything goes into a `job-search` folder inside it, and a short `CLAUDE.md` note there points to it.
 
-The scripts are plain Python (`pip install -r requirements.txt`; Claude does this for you): `kit/scripts/cv.py` builds a one-column, ATS-friendly PDF plus a text copy; `check.py` checks the things ATS parsers and AI screeners commonly trip on; `facts.py` searches your fact bank against a posting; `tracker.py` keeps the applications and prospects CSVs, which you can also open in a spreadsheet app (keep the header row and save as CSV). Prefer Google Sheets for the tracker? Say so during setup.
+The scripts are plain Python (`pip install -r requirements.txt`; Claude does this for you): `kit/scripts/cv.py` builds a one-column, ATS-friendly PDF plus a text copy; `letter.py` makes a one-page PDF of a cover letter; `check.py` checks the things ATS parsers and AI screeners commonly trip on; `facts.py` searches your fact bank against a posting; `tracker.py` keeps the applications and prospects CSVs, which you can also open in a spreadsheet app (keep the header row and save as CSV). Prefer Google Sheets for the tracker? Say so during setup.
 
 ## Updates
 

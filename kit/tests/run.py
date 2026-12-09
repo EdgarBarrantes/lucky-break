@@ -122,7 +122,8 @@ class Work:
         return check.pdf_text(self.stem(name) + ".pdf")
 
     def txt(self, name=None):
-        with open(self.stem(name) + ".txt", encoding="utf-8") as f:
+        stem = os.path.basename(self.stem(name))
+        with open(os.path.join(self.tmp, "jobs", "cv", "text", stem + ".txt"), encoding="utf-8") as f:
             return f.read()
 
     def pages(self, name=None):
@@ -183,8 +184,9 @@ def maya_outputs_in_repo_are_current():
         run("cv.py", "--base", base, variant)
         run("cv.py", "--base", base)
         for name in ("Maya_Ortiz_CV.txt", "Maya_Ortiz_CV_Tidewater.txt", "Maya_Ortiz_CV.pdf", "Maya_Ortiz_CV_Tidewater.pdf"):
-            a = os.path.join(MAYA, "jobs", "cv", "pdf", name)
-            b = os.path.join(tmp, "maya", "jobs", "cv", "pdf", name)
+            sub = "text" if name.endswith(".txt") else "pdf"
+            a = os.path.join(MAYA, "jobs", "cv", sub, name)
+            b = os.path.join(tmp, "maya", "jobs", "cv", sub, name)
             same_output(a, b, f"{name} in examples/maya")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -212,8 +214,9 @@ def other_examples_build_check_and_are_current():
             ok(rc == 0 and "9 facts checked" in o, f"{name} facts lint: {o} {err}")
             for stem in (out, out + "_" + company.capitalize()):
                 for ext in (".txt", ".pdf"):
-                    a = os.path.join(src, "jobs", "cv", "pdf", stem + ext)
-                    b = os.path.join(tmp, name, "jobs", "cv", "pdf", stem + ext)
+                    sub = "text" if ext == ".txt" else "pdf"
+                    a = os.path.join(src, "jobs", "cv", sub, stem + ext)
+                    b = os.path.join(tmp, name, "jobs", "cv", sub, stem + ext)
                     same_output(a, b, f"{stem + ext} in examples/{name}")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
@@ -306,10 +309,16 @@ def new_languages_have_their_conventional_headings():
             "nl": ("PROFIEL", "WERKERVARING", "OPLEIDING")}
     for lang, heads in want.items():
         ok(set(cv.LANGS[lang]) == set(cv.LANGS["en"]), f"{lang}: key set differs from English")
-        w = built(base_cv(lang=lang))
+        c = base_cv(lang=lang, projects={"order": ["p"], "items": {"p": {"title": "Proj", "bullets": ["x"]}}})
+        c["experience"]["compact"] = ["b"]
+        w = built(c)
         try:
             for h in heads:
                 ok(h in w.text() and h in w.txt(), f"{lang}: {h} missing")
+            for key in ("summary", "experience", "projects", "skills", "education", "compact"):
+                want = cv.LANGS[lang][key]
+                want = want if key == "compact" else want.upper()
+                ok(want in w.text() and want in w.txt(), f"{lang}: heading {key} ({want}) missing")
         finally:
             w.done()
 
@@ -320,6 +329,11 @@ def open_flag_builds_and_exits_cleanly():
     try:
         rc, out, err = run("cv.py", "--base", w.base, "--open", env={"LUCKY_BREAK_NO_OPEN": "1"})
         ok(rc == 0 and os.path.exists(w.stem() + ".pdf"), (rc, out, err))
+        ok(out.strip().splitlines()[-1] == "opened: no", f"last line should be 'opened: no': {out}")
+        rc, out, err = run("cv.py", "--base", w.base)
+        ok("opened:" not in out, "opened: is printed only with --open")
+        ok(os.path.isdir(os.path.join(w.tmp, "jobs", "cv", "text")) and not any(
+            f.endswith(".txt") for f in os.listdir(w.pdf_dir)), "text copies must not sit in the pdf folder")
     finally:
         w.done()
 
@@ -1177,7 +1191,7 @@ def autocrlf_checkout_keeps_pdfs_and_script_intact():
         src = os.path.join(tmp, "src")
         os.makedirs(src)
         for rel in [".gitattributes", "kit/update.sh", "kit/MANIFEST", "examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.pdf",
-                    "examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.txt", "kit/fonts/DejaVuSans.ttf"]:
+                    "examples/maya/jobs/cv/text/Maya_Ortiz_CV.txt", "kit/fonts/DejaVuSans.ttf"]:
             os.makedirs(os.path.dirname(os.path.join(src, rel)), exist_ok=True)
             shutil.copy(os.path.join(ROOT, rel), os.path.join(src, rel))
         git(src, "init", "-q", "-b", "main")
@@ -1421,7 +1435,7 @@ def install_refresh_keeps_the_persons_files():
 def install_ignorable_entries_count_as_empty():
     tmp = tempfile.mkdtemp(prefix="lb-inst-")
     try:
-        for name in (".git", ".claude"):
+        for name in (".claude",):
             os.makedirs(os.path.join(tmp, name))
         for name in (".DS_Store", "Thumbs.db", "desktop.ini"):
             write_file(tmp, name, "x")
@@ -1479,9 +1493,9 @@ def install_sets_up_around_a_cv_and_claude_settings():
         write_file(tmp, ".claude/settings.json", "{}\n")
         with open(os.path.join(tmp, "My CV.PDF"), "wb") as fh:
             fh.write(b"%PDF-1.4 old cv\n")
-        write_file(tmp, "notes.txt", "n\n")
+        write_file(tmp, "my-resume.txt", "n\n")
         code, out, err = install(tmp)
-        ok(code == 0 and out.startswith("set up:") and "found documents: My CV.PDF, notes.txt" in out, (code, out, err))
+        ok(code == 0 and out.startswith("set up:") and "found documents: My CV.PDF, my-resume.txt" in out, (code, out, err))
         with open(os.path.join(tmp, "My CV.PDF"), "rb") as fh:
             ok(fh.read() == b"%PDF-1.4 old cv\n", "the CV was touched")
         ok(read_file(tmp, ".claude/settings.json") == "{}\n" and os.path.exists(os.path.join(tmp, "me", "profile.md")), "set-up")
@@ -1566,7 +1580,7 @@ def install_nested_git_leaves_the_parent_repository_alone():
         with open(os.path.join(own, ".git", "config"), "rb") as fh:
             own_before = fh.read()
         code, out, err = install(own, extra_env=iso)
-        ok(code == 0, (code, out, err))
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
         with open(os.path.join(own, ".git", "config"), "rb") as fh:
             ok(fh.read() == own_before, "an existing repository config changed")
     finally:
@@ -1662,6 +1676,214 @@ def install_refresh_writes_the_version_last():
 
 
 @test
+def install_never_adopts_a_code_project_or_the_home_folder():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        for marker in (".git", "package.json", "pyproject.toml", "Cargo.toml", "go.mod", "pom.xml", "Makefile",
+                       "node_modules", ".vscode", ".idea"):
+            proj = os.path.join(tmp, "p-" + marker.strip("."))
+            write_file(proj, "src/main.txt", "code\n")
+            write_file(proj, marker + "/x" if marker in (".git", "node_modules", ".vscode", ".idea") else marker, "x\n")
+            before = snapshot(proj)
+            for extra in ((), ("--here",)):
+                code, out, err = install(proj, *extra)
+                ok(code == 3 and out.startswith("NOT_HERE"), (marker, extra, code, out, err))
+                ok(snapshot(proj) == before, f"{marker}: the project was changed")
+        # an empty folder that is the home folder is refused too
+        home = os.path.join(tmp, "home")
+        os.makedirs(home)
+        env = {"HOME": home, "USERPROFILE": home}
+        code, out, _ = install(home, extra_env=env)
+        ok(code == 3 and out.startswith("NOT_HERE") and not os.listdir(home), (code, out))
+        write_file(home, "Documents/cv.pdf", "x")
+        code, out, _ = install(home, "--here", extra_env=env)
+        ok(code == 3 and out.startswith("NOT_HERE"), (code, out))
+        # the same folder is fine when it is not the home folder
+        code, out, _ = install(home, extra_env={"HOME": tmp, "USERPROFILE": tmp})
+        ok(code == 0 and "USE_SUBFOLDER" in out, (code, out))
+        # a filesystem root is never used (nothing is written there)
+        root = os.path.abspath(os.sep)
+        code, out, _ = install(root)
+        ok(code == 3 and out.startswith("NOT_HERE"), (code, out))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_honours_an_existing_job_search_kit_inside_a_project():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        proj = os.path.join(tmp, "proj")
+        write_file(proj, "package.json", "{}\n")
+        code, out, err = install(os.path.join(proj, "job-search"))
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        before = snapshot(proj)
+        code, out, err = install(proj)
+        ok(code == 0 and out.splitlines()[-1].startswith("USE_SUBFOLDER: job-search"), (code, out, err))
+        ok(snapshot(proj) == before and not os.path.exists(os.path.join(proj, "CLAUDE.md")), "the project got a pointer or changed")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_here_after_a_pointer_replaces_the_pointer():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "notes/todo.txt", "buy milk\n")
+        code, out, _ = install(tmp)
+        ok(code == 0 and "USE_SUBFOLDER" in out, (code, out))
+        note = read_file(tmp, "CLAUDE.md")
+        ok("any other task" in note and "job-search/CLAUDE.md" in note, note)
+        code, out, err = install(tmp, "--here")
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        ok(read_file(tmp, "CLAUDE.md") != note and "job-search/CLAUDE.md" not in read_file(tmp, "CLAUDE.md"), "pointer stayed")
+        ok(read_file(tmp, "notes/todo.txt") == "buy milk\n", "their file was touched")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_never_writes_a_pointer_over_their_own_claude_md():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "CLAUDE.md", "their rules\n")
+        write_file(tmp, "notes/todo.txt", "buy milk\n")
+        code, out, _ = install(tmp)
+        ok(code == 0 and "USE_SUBFOLDER" in out and read_file(tmp, "CLAUDE.md") == "their rules\n", (code, out))
+        ok(os.path.exists(os.path.join(tmp, "job-search", "CLAUDE.md")), "kit not set up in the subfolder")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_found_documents_are_only_things_that_could_be_a_cv():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "notes.txt", "n\n")
+        write_file(tmp, "photo.jpg", "x")
+        write_file(tmp, "Lebenslauf.TXT", "x")
+        write_file(tmp, "old.docx", "x")
+        code, out, _ = install(tmp)
+        ok("found documents: Lebenslauf.TXT, old.docx" in out and "notes.txt" not in out and "photo.jpg" not in out, out)
+        photos = os.path.join(tmp, "photos")
+        write_file(photos, "a.jpg", "x")
+        write_file(photos, "b.png", "x")
+        code, out, _ = install(photos)
+        ok(code == 0 and "USE_SUBFOLDER" in out and "found documents" not in out, (code, out))
+        ok(not os.path.exists(os.path.join(photos, "me")), "a folder with photos was filled")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def templates_are_tiny_and_carry_no_comments():
+    for rel in ("me/profile.md", "me/facts.md", "me/voice.md", "me/lessons.md", "jobs/STATUS.md"):
+        text = read_file(ROOT, rel)
+        ok("<!--" not in text and "example" not in text.lower(), f"{rel}: comment or example left in the template")
+    ok(len(read_file(ROOT, "jobs/STATUS.md").split()) <= 3, "the STATUS template must be tiny")
+    ok("Last updated" not in read_file(ROOT, "jobs/STATUS.md"), "no Last updated in the template")
+
+
+@test
+def no_python_route_is_wired_in():
+    ok(os.path.exists(os.path.join(ROOT, "kit", "playbook", "no-python.md")), "no-python.md missing")
+    page = read_file(ROOT, "kit/playbook/no-python.md")
+    for want in ("Ctrl+P", "Cmd+P", "winget install -e --id Python.Python.3.12", "offered: install Python", "@page", "<!DOCTYPE html>"):
+        ok(want in page, f"no-python.md lacks {want}")
+    ok("<script" not in page and "http" not in page.split("```html")[1].split("```")[0], "the skeleton must have no scripts or external files")
+    for rel in ("CLAUDE.md", ".claude/skills/setup/SKILL.md", ".claude/skills/cv/SKILL.md"):
+        ok("no-python.md" in read_file(ROOT, rel), f"{rel} does not point to no-python.md")
+    ok("opened: yes" in read_file(ROOT, "CLAUDE.md"), "CLAUDE.md must say when to claim the CV was opened")
+
+
+@test
+def setup_description_keeps_its_triggers():
+    text = read_file(ROOT, ".claude/skills/setup/SKILL.md")
+    desc = [ln for ln in text.splitlines() if ln.startswith("description:")][0]
+    for want in ("set me up", "configúrame", "on commence", "richte mich ein", "says hello", "looking for work", "how this works"):
+        ok(want in desc, f"setup description lost the trigger: {want}")
+
+
+@test
+def facts_stop_words_cover_all_cv_languages():
+    for lang in ("en", "es", "fr", "de", "it", "pt", "nl"):
+        ok(lang in facts.STOP_WORDS, f"no stop words for {lang}")
+    for w in ("il", "della", "uma", "não", "het", "een"):
+        ok(facts.fold(w) in facts.STOP, f"{w} should be a stop word")
+
+
+# ---------- letter.py ----------
+
+LETTER = "Lisboa, 10 de dezembro\n\nOlá, equipa Atlântida,\n\nEscrevo porque o vosso cais em Sétubal procura quem saiba de logística e eu passei seis anos a organizar cargas.\n\nCom os melhores cumprimentos,\nTest Person\n"
+
+
+def letter_run(w, text, *args):
+    path = w.write(os.path.join(w.tmp, "jobs", "postings", "acme-letter.txt"), text)
+    return run("letter.py", path, "--base", w.base, *args)
+
+
+@test
+def letter_builds_a_one_page_pdf_with_accents():
+    w = Work(base_cv())
+    try:
+        rc, out, err = letter_run(w, LETTER, "--out", "Test_Person_Carta_Acme", "--open")
+        ok(rc == 0 and "pages: 1" in out and out.strip().splitlines()[-1] == "opened: no", (rc, out, err))
+        pdf = os.path.join(w.pdf_dir, "Test_Person_Carta_Acme.pdf")
+        ok(os.path.exists(pdf), "no pdf")
+        text = words(check.pdf_text(pdf))
+        for want in ("Test Person", "test@example.com", "Olá, equipa Atlântida", "Sétubal", "Com os melhores cumprimentos, Test Person"):
+            ok(want in text, f"{want!r} not in the letter: {text}")
+        ok(w.pages and len(__import__("pypdf").PdfReader(pdf).pages) == 1, "not one page")
+        ok(not any(f.endswith(".txt") for f in os.listdir(w.pdf_dir)), "the pdf folder must hold only PDFs")
+        rc, out, err = letter_run(w, LETTER)
+        ok(rc == 0 and os.path.exists(os.path.join(w.pdf_dir, "acme-letter.pdf")) and "opened:" not in out, "default name is the text file's")
+    finally:
+        w.done()
+
+
+@test
+def letter_uses_the_dejavu_fallback_for_other_alphabets():
+    w = Work(base_cv(name="Zofia Łukasiewicz"))
+    try:
+        rc, out, err = letter_run(w, "Szanowni Państwo,\n\nPiszę w sprawie stanowiska w Łodzi.\n\nZ poważaniem\n", "--out", "L")
+        ok(rc == 0, (rc, out, err))
+        pdf = os.path.join(w.pdf_dir, "L.pdf")
+        text = words(check.pdf_text(pdf))
+        ok("Łukasiewicz" in text and "Łodzi" in text and "poważaniem" in text, text)
+        rc, out, err = letter_run(w, "Hello\n\n\u4f60\u597d\n", "--out", "L2")
+        ok("cannot be shown" in err, err)
+    finally:
+        w.done()
+
+
+@test
+def letter_too_long_is_a_clear_error_and_writes_nothing():
+    w = Work(base_cv())
+    try:
+        long_text = "\n\n".join(["This paragraph says something about the work and goes on for a while. " * 4] * 14)
+        rc, out, err = letter_run(w, long_text, "--out", "Long")
+        ok(rc != 0 and "does not fit on one page" in err and "Traceback" not in err, (rc, err))
+        ok(not os.path.exists(os.path.join(w.pdf_dir, "Long.pdf")), "a pdf was written")
+        rc, out, err = run("letter.py", os.path.join(w.tmp, "missing.txt"), "--base", w.base)
+        ok(rc != 0 and "not found" in err.lower(), err)
+    finally:
+        w.done()
+
+
+@test
+def tracker_update_takes_the_day_it_was_sent():
+    tmp = tempfile.mkdtemp(prefix="lb-trk-")
+    try:
+        run("tracker.py", "add", "--dir", tmp, "--company", "Acme", "--role", "Dev")
+        rc, out, err = run("tracker.py", "update", "--dir", tmp, "--company", "Acme", "--applied", "2027-01-03")
+        ok(rc == 0, (out, err))
+        with open(os.path.join(tmp, "applications.csv"), encoding="utf-8") as f:
+            ok("2027-01-03" in f.read(), "date_applied not updated")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
 def kit_version_matches_the_plugin():
     with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
         plugin = json.load(fh)["version"]
@@ -1696,7 +1918,7 @@ def instructions_stay_short_and_consistent():
     for name in ("setup", "apply", "cv", "scout", "prep"):
         text = read_file(ROOT, f".claude/skills/{name}/SKILL.md")
         desc = [ln for ln in text.splitlines() if ln.startswith("description:")][0]
-        ok(len(desc.split()) <= 62, f"{name}: description too long")
+        ok(len(desc.split()) <= 70, f"{name}: description too long")
         ok("3 to 5 questions" not in text, f"{name}: old question count")
         lines.add(tuple(ln for ln in text.splitlines() if ln.startswith(("**Core rules**", "**To the person**"))))
     ok(len(lines) == 1, "Core rules and To the person lines differ between skills")

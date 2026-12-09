@@ -18,7 +18,7 @@ Issues and pull requests are public. Do not paste a real CV, profile or fact ban
 5. Scripts stay small: Python 3.9 or newer, the standard library plus `reportlab` and `pypdf`.
 
 ## Two routes
-The kit reaches a person two ways: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST`, plus the empty `me/` and `jobs/`, into the person's folder. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills. A folder with other files is never refused: `install.py` sets up `job-search` inside it and prints `USE_SUBFOLDER`.
+The kit reaches a person two ways: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST`, plus the empty `me/` and `jobs/`, into the person's folder. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills. A folder with other files gets `job-search` inside it (`USE_SUBFOLDER`) and a short pointer `CLAUDE.md` in the opened folder, written only when it has none, worded so it cannot take over unrelated work. A code project or the home folder is never used: `install.py` prints `NOT_HERE` and changes nothing.
 
 ## Adding a CV language
 Add one entry to the `LANGS` table in `kit/scripts/cv.py` with the headings a recruiter in that language expects, add a test next to the existing language tests, and if you can, an example person under `examples/` and a section in `kit/playbook/languages.md`.

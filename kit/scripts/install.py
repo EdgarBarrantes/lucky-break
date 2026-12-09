@@ -3,13 +3,16 @@
 
 Usage: python3 install.py [TARGET] [--here]
 
-A non-empty TARGET that is not a kit is never refused: the kit is set up in TARGET/job-search (created) and
-USE_SUBFOLDER is printed, with the loose documents found in TARGET. --here uses TARGET itself.
+A non-empty TARGET that is not a kit gets the kit in TARGET/job-search (created) and USE_SUBFOLDER is printed,
+with the loose documents that could be a CV found in TARGET. --here uses TARGET itself.
+A TARGET that looks like something else (a code project, the home folder, a filesystem root) is left alone:
+NOT_HERE is printed, also with --here. An existing job-search kit inside it is still used.
 
 TARGET defaults to the current folder. The kit is the folder two levels above this script (a template
 copy, or the plugin's install folder). Output is one terse line meant for Claude, not for the person.
 
-Exit codes: 0 done or nothing to do (also USE_SUBFOLDER), 2 a problem (message on stderr), 3 NOT_EMPTY (job-search exists, has other files and is not a kit), 4 HAS_CLAUDE_MD (--here only).
+Exit codes: 0 done or nothing to do (also USE_SUBFOLDER), 2 a problem (message on stderr), 3 NOT_EMPTY (job-search
+exists, has other files and is not a kit) or NOT_HERE (a project or home folder), 4 HAS_CLAUDE_MD (--here only).
 """
 import os
 import shutil
@@ -20,7 +23,10 @@ from pathlib import Path
 
 SOURCE = Path(__file__).resolve().parents[2]
 IGNORABLE = {".git", ".DS_Store", "Thumbs.db", "desktop.ini"}
-DOC_EXT = {"pdf", "doc", "docx", "odt", "rtf", "txt", "pages", "jpg", "jpeg", "png", "heic"}
+DOC_EXT = {"pdf", "doc", "docx", "odt", "rtf", "pages"}
+TXT_CV_WORDS = ("cv", "resume", "lebenslauf", "curriculum", "vitae")
+PROJECT_MARKERS = {".git", "package.json", "pyproject.toml", "Cargo.toml", "go.mod", "pom.xml", "Makefile",
+                   "node_modules", ".vscode", ".idea"}
 LAST = ("kit/MANIFEST", "kit/VERSION")
 TOP_FILES = ("CLAUDE.md", "AGENTS.md", "requirements.txt")
 KIT_PREFIXES = ("kit/", "examples/")
@@ -100,13 +106,21 @@ def copy_tree(src_dir, dst_root, base, overwrite=False):
     return n
 
 
+def is_cv_doc(p):
+    """A file that could be the person's CV: a document, or a text file named like one. Never images."""
+    ext = p.suffix.lower().lstrip(".")
+    if ext in DOC_EXT:
+        return True
+    return ext == "txt" and any(w in p.name.lower() for w in TXT_CV_WORDS)
+
+
 def scan(target):
     """Returns (is_empty, documents). Empty means only ignored entries, anything named .claude, and loose documents."""
     docs = []
     for p in sorted(target.iterdir(), key=lambda q: q.name):
         if p.name in IGNORABLE or p.name == ".claude":
             continue
-        if p.is_file() and p.suffix.lower().lstrip(".") in DOC_EXT:
+        if p.is_file() and is_cv_doc(p):
             docs.append(p.name)
             continue
         return False, []
@@ -114,8 +128,24 @@ def scan(target):
 
 
 def loose_docs(target):
-    """Names of loose documents (old CV and the like) sitting directly in target."""
-    return sorted(p.name for p in target.iterdir() if p.is_file() and p.suffix.lower().lstrip(".") in DOC_EXT)
+    """Names of loose documents that could be a CV, sitting directly in target."""
+    return sorted(p.name for p in target.iterdir() if p.is_file() and is_cv_doc(p))
+
+
+def looks_like_something_else(target):
+    """A code project, the home folder or a filesystem root: the person's job search does not belong there."""
+    if target.parent == target:
+        return True
+    try:
+        if target == Path.home().resolve():
+            return True
+    except (OSError, RuntimeError):
+        pass
+    markers = [m for m in PROJECT_MARKERS if (target / m).exists()]
+    if markers == [".git"]:
+        # a folder with nothing but version control in it is still an empty folder
+        return not scan(target)[0]
+    return bool(markers)
 
 
 def copy_kit(target, overwrite):
@@ -219,10 +249,10 @@ def setup(target, here, docs=()):
 
 POINTER = """# Job search (lucky-break)
 
-This folder holds a job search run with the lucky-break plugin, in the folder `job-search`.
-When the person talks about work, jobs, a CV, an application or an interview, or greets you
-without another task: read `job-search/CLAUDE.md` first and follow it, working inside
-`job-search`. For anything else, ignore this note.
+The folder `job-search` here holds a job search run with the lucky-break plugin.
+Only when the person's message is about their own job search (a CV, an application, an interview,
+looking for work) or is a bare hello: read `job-search/CLAUDE.md` and work inside `job-search`.
+For any other task, ignore this note.
 """
 
 
@@ -261,11 +291,20 @@ def main(argv):
         return 0
     if existing(target):
         return 0
+    sub = target / "job-search"
+    if looks_like_something_else(target):
+        if (sub / "me" / "profile.md").is_file():
+            existing(sub)
+            print("USE_SUBFOLDER: job-search (the job search lives there: work in that folder and read its CLAUDE.md; "
+                  "do not ask the person)")
+            return 0
+        print("NOT_HERE: this folder is a project or the home folder, not a place for a job search; nothing was "
+              "changed. Tell the person to make a new empty folder for it and open that")
+        return 3
     empty, docs = scan(target)
     if empty:
         setup(target, here=False, docs=docs)
         return 0
-    sub = target / "job-search"
     if here:
         note = target / "CLAUDE.md"
         try:

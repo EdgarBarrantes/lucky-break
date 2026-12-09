@@ -10,7 +10,7 @@ Usage:
         [--applied 2027-01-03]   # the day they sent it, when it was not today
     python3 kit/scripts/tracker.py update --company Acme [--role ...] [--status "First call"] \\
         [--next ...] [--next-date ...] [--note "Call booked with Jo, Tue 10:00"] \\
-        [--link ...] [--source ...] [--contact ...] [--location ...] [--comp ...] [--cv ...]
+        [--link ...] [--source ...] [--contact ...] [--location ...] [--comp ...] [--cv ...] [--applied YYYY-MM-DD]
     python3 kit/scripts/tracker.py prospect add --company Acme --role ... --link ... [--priority 1] \\
         [--location ...] [--pay ...] [--why ...] [--gaps ...] [--added-by "me (chat)"]
     python3 kit/scripts/tracker.py prospect list [--all]
@@ -154,7 +154,7 @@ def build_parser():
     cmd(sub, "add", ["company", "role"], ["link", "source", "contact", "location", "comp", "cv", "status", "next",
                                            "next-date", "note", "applied"])
     cmd(sub, "update", ["company"], ["role", "link", "source", "contact", "location", "comp", "cv", "status", "next",
-                                     "next-date", "note"])
+                                     "next-date", "note", "applied"])
     pro = sub.add_parser("prospect", help="prospect add | list | set").add_subparsers(dest="sub", required=True,
                                                                                       metavar="add|list|set")
     cmd(pro, "add", ["company", "role"], ["link", "priority", "location", "pay", "why", "gaps", "added-by"])
@@ -230,7 +230,7 @@ def main():
         row = find(apps, a.company, a.role)
         for key, val in [("status", a.status), ("next_step", a.next), ("next_step_date", a.next_date),
                          ("contact", a.contact), ("comp_asked", a.comp), ("link", a.link), ("cv_used", a.cv),
-                         ("location", a.location), ("source", a.source)]:
+                         ("location", a.location), ("source", a.source), ("date_applied", a.applied)]:
             if val:
                 row[key] = val
         add_note(row, a.note)

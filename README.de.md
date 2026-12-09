@@ -69,14 +69,14 @@ Alles liegt in `me/` und `jobs/`: in dem Ordner, den du geöffnet hast (Plugin-W
 ```
 me/          deine Daten: Profil, Faktensammlung, Schreibstil, Basis-Lebenslauf (cv.json), Erkenntnisse, Dateien, die du geteilt hast
 jobs/        STATUS.md (Notizen zwischen den Gesprächen), Tracker-CSVs, Lebenslauf-Varianten und PDFs, Anzeigen, Firmennotizen, Vorbereitung
-kit/         die Skripte (cv, check, Faktensuche, Tracker) und das Regelwerk, dem Claude folgt
+kit/         die Skripte (cv, letter, check, Faktensuche, Tracker) und das Regelwerk, dem Claude folgt
 .claude/     die Skills: setup, apply, cv, scout, prep (nur in der Kopie aus der Vorlage)
 examples/    vollständige, erfundene Beispiele: Maya (Backend-Entwicklerin, Englisch), Lucía (Krankenpflegerin, Spanisch), Claire (Assistentin der Geschäftsleitung, Französisch), Jonas (Industriemechaniker, Deutsch)
 ```
 
-In einem Plugin-Ordner gibt es kein `.claude/`: Die Skills kommen vom Plugin.
+In einem Plugin-Ordner gibt es kein `.claude/`: Die Skills kommen vom Plugin. Enthält der geöffnete Ordner schon andere Dateien, kommt alles in einen Ordner `job-search` darin, und eine kurze `CLAUDE.md`-Notiz dort verweist darauf.
 
-Die Skripte sind schlichtes Python (`pip install -r requirements.txt`; Claude erledigt das für dich): `kit/scripts/cv.py` erzeugt ein einspaltiges, ATS-taugliches PDF plus eine Textkopie; `check.py` prüft die Stellen, an denen ATS-Parser und KI-Filter häufig scheitern; `facts.py` durchsucht deine Faktensammlung nach dem, was eine Anzeige verlangt; `tracker.py` führt die CSV-Dateien für Bewerbungen und vorgemerkte Stellen, die du auch in einer Tabellenkalkulation öffnen kannst (Kopfzeile behalten, als CSV speichern). Du möchtest Google Sheets für den Tracker? Sag es bei der Einrichtung.
+Die Skripte sind schlichtes Python (`pip install -r requirements.txt`; Claude erledigt das für dich): `kit/scripts/cv.py` erzeugt ein einspaltiges, ATS-taugliches PDF plus eine Textkopie; `letter.py` macht aus einem Anschreiben ein einseitiges PDF; `check.py` prüft die Stellen, an denen ATS-Parser und KI-Filter häufig scheitern; `facts.py` durchsucht deine Faktensammlung nach dem, was eine Anzeige verlangt; `tracker.py` führt die CSV-Dateien für Bewerbungen und vorgemerkte Stellen, die du auch in einer Tabellenkalkulation öffnen kannst (Kopfzeile behalten, als CSV speichern). Du möchtest Google Sheets für den Tracker? Sag es bei der Einrichtung.
 
 ## Updates
 
