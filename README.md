@@ -2,7 +2,7 @@
 
 English | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](README.de.md)
 
-A job-search kit that Claude runs for you. You talk; Claude interviews you about your work, keeps a fact bank of everything you have done, and from it makes tailored CVs, form answers and cover letters, tracks your applications, finds openings and helps you prepare for interviews. Every claim traces back to something you said, so nothing on your CV is invented.
+A job-search kit that Claude runs for you. You talk; Claude interviews you about your work, keeps a fact bank of everything you have done, and from it makes tailored CVs, form answers and cover letters, tracks your applications, finds openings and helps you prepare for interviews. Claude is told to use only what you said, so every claim on your CV should trace back to your own words.
 
 I built this during my own job search in 2026. It helped me land an offer in less than three weeks, in the current market. I hope it brings you luck too. (Edgar)
 
@@ -10,7 +10,7 @@ I built this during my own job search in 2026. It helped me land an offer in les
 
 - A paid Claude plan that includes [Claude Code](https://claude.com/claude-code).
 - About 30 minutes for the first chat. Your current CV or a LinkedIn PDF export helps, but you can start without them.
-- Python on your computer, to build the PDF of your CV. Claude installs the two small packages it needs itself. If Python itself is missing, Claude still makes your CV (it opens in your browser, where you can save it as a PDF) and can offer to install Python for you.
+- Python on your computer, to build the PDF of your CV. Claude installs the two small packages it needs itself. If Python itself is missing, Claude still makes your CV (it opens in your browser, where you can save it as a PDF) and on Windows can offer to install Python for you (not on every computer).
 - A free GitHub account (github.com), but only for the second route below.
 
 You do not need to know how to code.
@@ -21,7 +21,7 @@ You do not need to know how to code.
    - In the Claude desktop app or on claude.ai: **Customize**, then **Plugins**, then **Add**, then **Add marketplace**. Enter `EdgarBarrantes/lucky-break`, then install **lucky-break**.
    - In Claude Code in a terminal: `/plugin marketplace add EdgarBarrantes/lucky-break`, then `/plugin install lucky-break@lucky-break`.
    - Menu names can change; you can always find the plugin by the name of this repository, EdgarBarrantes/lucky-break.
-2. **Make a new, empty folder** for your job search (for example "job-search" in Documents) and open it in Claude. In the desktop app: the Code tab, then choose the folder. In a terminal: `cd` into the folder and run `claude`.
+2. **Make a new, empty folder** for your job search (for example "job-search" in Documents) and open it in Claude. Not a folder that holds other projects, and not your whole home folder (Claude will ask for an empty folder if so). In the desktop app: the Code tab, then choose the folder. In a terminal: `cd` into the folder and run `claude`.
 3. **Say "set me up"** (in your own language). Claude puts everything it needs into that folder and takes it from there.
 
 After about 30 minutes of chatting you will have a profile, a fact bank and a first CV. From then on, paste a job link and say "apply", or ask what to apply to today.
@@ -53,12 +53,14 @@ Claude talks to you in the language you write in. It writes your CV, letters and
 | "I have an interview Tuesday" | Research, likely questions mapped to your stories, a mock interview (`prep`) |
 | "I also led the X project..." | Saved to your fact bank for next time |
 
-## What Claude will never do
+## What Claude is told never to do
+
+These are the kit's rules for Claude. Claude can still make mistakes, so read what it drafts before you use it.
 
 - Press Submit for you, send a message or an email for you, or accept an offer. You do those yourself.
-- Invent a skill, a number, a job title or a date. If a fact is not in your fact bank, it does not go on your CV.
+- Invent a skill, a number, a job title or a date. The rule: if a fact is not in your fact bank, it does not go on your CV.
 - Change your LinkedIn or other public profiles without you approving the exact text.
-- Push your data to a public repository. Before it saves your work to GitHub, Claude checks that your repository is private. If it cannot confirm that, it does not push and tells you how to fix it. It may ask you to look at your repository page and tell it what you see. On the web, work that has not been pushed is lost when the session ends, so Claude settles this at the start, before the interview.
+- Push your data to a public repository. Before it saves your work to GitHub, Claude is told to check that your repository is private, and if it cannot confirm that, not to push and to tell you how to fix it. It may ask you to look at your repository page and tell it what you see. On the web, work that has not been pushed is lost when the session ends, so Claude settles this at the start, before the interview.
 
 ## Where your data lives
 
@@ -74,7 +76,7 @@ kit/         scripts (cv, letter, check, facts search, tracker) and the playbook
 examples/    complete fictional examples: Maya (backend engineer, English), Lucía (nurse, Spanish), Claire (executive assistant, French), Jonas (industrial mechanic, German)
 ```
 
-In a plugin folder there is no `.claude/`: the skills come from the plugin. If the folder you open already has other files, everything goes into a `job-search` folder inside it, and a short `CLAUDE.md` note there points to it.
+In a plugin folder there is no `.claude/`: the skills come from the plugin. If the folder you open already has other files, everything goes into a `job-search` folder inside it, and a short `CLAUDE.md` note is placed in the folder you opened, pointing to the `job-search` folder inside it.
 
 The scripts are plain Python (`pip install -r requirements.txt`; Claude does this for you): `kit/scripts/cv.py` builds a one-column, ATS-friendly PDF plus a text copy; `letter.py` makes a one-page PDF of a cover letter; `check.py` checks the things ATS parsers and AI screeners commonly trip on; `facts.py` searches your fact bank against a posting; `tracker.py` keeps the applications and prospects CSVs, which you can also open in a spreadsheet app (keep the header row and save as CSV). Prefer Google Sheets for the tracker? Say so during setup.
 

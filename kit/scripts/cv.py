@@ -522,14 +522,18 @@ def open_file(path):
 def where_line(path):
     """Folders to click through, from the folder the person opened (the parent when the work is in job-search)."""
     here = os.getcwd()
-    if os.path.basename(here) == "job-search":
-        try:
-            with open(os.path.join(os.path.dirname(here), "CLAUDE.md"), encoding="utf-8") as f:
-                if f.read(60).startswith("# Job search (lucky-break)"):
-                    here = os.path.dirname(here)
-        except OSError:
-            pass
     path = os.path.abspath(path)
+    # the folder that holds jobs/, even when run from me/ or kit/ inside it
+    root = os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(path))))
+    if os.path.isdir(os.path.join(root, "jobs")):
+        try:
+            inside = os.path.relpath(here, root)
+            if not inside.startswith(".."):
+                here = root
+        except ValueError:
+            pass
+    if os.path.basename(here) == "job-search":
+        here = os.path.dirname(here)
     try:
         rel = os.path.relpath(path, here)
     except ValueError:  # another drive on Windows
@@ -541,6 +545,9 @@ def where_line(path):
 
 def report_open(path):
     print("opened: " + ("yes" if open_file(path) else "no"))
+
+
+CORE_LINES = ("Name on CV", "Location for CV", "Spoken languages", "Allowed to work in", "Target roles", "Pay floor")
 
 
 def profile_note(base_path):
@@ -557,12 +564,13 @@ def profile_note(base_path):
     except OSError:
         return None
     setup = next((x.lower() for x in lines if x.lower().startswith("setup:")), "")
-    blank = [x for x in lines if x.startswith("- ") and x.endswith(":")]
+    empty = [x[2:-1].strip() for x in lines if x.startswith("- ") and x.endswith(":")]
+    blank = [c for c in CORE_LINES if any(e.lower().startswith(c.lower()) for e in empty)]
     if setup == "setup: not started":
         notes.append('note: me/profile.md still says "setup: not started": update it now')
-    elif setup == "setup: done" and len(blank) > 6:
-        notes.append('note: me/profile.md says "setup: done" but %d of its lines are still empty: '
-                     'make it "setup: in progress (next: ...)"' % len(blank))
+    elif setup == "setup: done" and len(blank) >= 2:
+        notes.append('note: me/profile.md says "setup: done" but these core lines are still empty (%s): '
+                     'make it "setup: in progress (next: ...)"' % ", ".join(blank))
     if os.path.isfile(os.path.join(jobs, "applications.csv")):
         try:
             with open(os.path.join(jobs, "STATUS.md"), encoding="utf-8") as f:

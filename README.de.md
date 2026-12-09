@@ -2,7 +2,7 @@
 
 [English](README.md) | [Español](README.es.md) | [Français](README.fr.md) | Deutsch
 
-Ein Bewerbungs-Kit, mit dem Claude deine Jobsuche übernimmt. Du sprichst; Claude befragt dich zu deiner Arbeit, führt eine Faktensammlung mit allem, was du getan hast, und erstellt daraus maßgeschneiderte Lebensläufe, Antworten für Formulare und Anschreiben, verfolgt deine Bewerbungen, findet Stellen und hilft dir bei der Vorbereitung auf Vorstellungsgespräche. Jede Aussage geht auf etwas zurück, das du gesagt hast, also ist in deinem Lebenslauf nichts erfunden.
+Ein Bewerbungs-Kit, mit dem Claude deine Jobsuche übernimmt. Du sprichst; Claude befragt dich zu deiner Arbeit, führt eine Faktensammlung mit allem, was du getan hast, und erstellt daraus maßgeschneiderte Lebensläufe, Antworten für Formulare und Anschreiben, verfolgt deine Bewerbungen, findet Stellen und hilft dir bei der Vorbereitung auf Vorstellungsgespräche. Claude ist angewiesen, nur zu verwenden, was du gesagt hast, also sollte sich jede Aussage in deinem Lebenslauf auf deine eigenen Worte zurückführen lassen.
 
 Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, in weniger als drei Wochen ein Angebot zu bekommen, und das im aktuellen Markt. Ich hoffe, es bringt auch dir Glück. (Edgar)
 
@@ -10,7 +10,7 @@ Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, 
 
 - Einen bezahlten Claude-Tarif, der [Claude Code](https://claude.com/claude-code) enthält.
 - Etwa 30 Minuten für das erste Gespräch. Dein aktueller Lebenslauf oder ein LinkedIn-PDF-Export hilft, aber du kannst auch ohne beides anfangen.
-- Python auf deinem Computer, um das PDF deines Lebenslaufs zu erstellen. Claude installiert die zwei kleinen Pakete, die es dafür braucht, selbst. Fehlt Python selbst, erstellt Claude deinen Lebenslauf trotzdem (er öffnet sich in deinem Browser, wo du ihn als PDF speichern kannst) und kann anbieten, Python für dich zu installieren.
+- Python auf deinem Computer, um das PDF deines Lebenslaufs zu erstellen. Claude installiert die zwei kleinen Pakete, die es dafür braucht, selbst. Fehlt Python selbst, erstellt Claude deinen Lebenslauf trotzdem (er öffnet sich in deinem Browser, wo du ihn als PDF speichern kannst) und kann unter Windows anbieten, Python für dich zu installieren (nicht auf jedem Computer).
 - Ein kostenloses GitHub-Konto (github.com), aber nur für den zweiten Weg unten.
 
 Du musst nicht programmieren können.
@@ -21,7 +21,7 @@ Du musst nicht programmieren können.
    - In der Claude-Desktop-App oder auf claude.ai: **Customize** (anpassen), dann **Plugins**, dann **Add** (hinzufügen) und **Add marketplace** (Marketplace hinzufügen). Gib `EdgarBarrantes/lucky-break` ein und installiere **lucky-break**.
    - In Claude Code im Terminal: `/plugin marketplace add EdgarBarrantes/lucky-break`, dann `/plugin install lucky-break@lucky-break`.
    - Die Namen der Menüs können sich ändern; das Plugin findest du immer unter dem Namen dieses Repositorys, EdgarBarrantes/lucky-break.
-2. **Lege einen neuen, leeren Ordner an** für deine Jobsuche (zum Beispiel "job-search" in Dokumente) und öffne ihn in Claude. In der Desktop-App: der Tab Code, dann den Ordner wählen. Im Terminal: mit `cd` in den Ordner wechseln und `claude` starten.
+2. **Lege einen neuen, leeren Ordner an** für deine Jobsuche (zum Beispiel "job-search" in Dokumente) und öffne ihn in Claude. Kein Ordner, der andere Projekte enthält, und nicht dein ganzer Home-Ordner (dann bittet Claude dich um einen leeren Ordner). In der Desktop-App: der Tab Code, dann den Ordner wählen. Im Terminal: mit `cd` in den Ordner wechseln und `claude` starten.
 3. **Sag "Richte alles für mich ein"** (in deiner Sprache). Claude legt alles, was es braucht, in diesen Ordner und übernimmt den Rest.
 
 Nach etwa 30 Minuten Gespräch hast du ein Profil, eine Faktensammlung und einen ersten Lebenslauf. Danach fügst du einen Link zu einer Stelle ein und sagst "Hilf mir bei der Bewerbung", oder du fragst, auf welche Stellen du dich heute bewerben solltest.
@@ -53,12 +53,14 @@ Claude spricht mit dir in der Sprache, in der du schreibst. Lebenslauf, Anschrei
 | "Ich habe am Dienstag ein Vorstellungsgespräch" | Recherche, wahrscheinliche Fragen mit deinen Geschichten verknüpft, ein Probegespräch (`prep`) |
 | "Ich habe auch das Projekt X geleitet..." | Wird für das nächste Mal in deiner Faktensammlung gespeichert |
 
-## Was Claude nie tun wird
+## Was Claude laut Anweisung nie tun soll
+
+Das sind die Regeln des Kits für Claude. Claude kann trotzdem Fehler machen, also lies, was es entwirft, bevor du es verwendest.
 
 - Für dich auf Absenden klicken, für dich eine Nachricht oder E-Mail schicken oder ein Angebot annehmen. Das machst du selbst.
-- Eine Fähigkeit, eine Zahl, eine Berufsbezeichnung oder ein Datum erfinden. Was nicht in deiner Faktensammlung steht, kommt nicht in deinen Lebenslauf.
+- Eine Fähigkeit, eine Zahl, eine Berufsbezeichnung oder ein Datum erfinden. Die Regel: Was nicht in deiner Faktensammlung steht, kommt nicht in deinen Lebenslauf.
 - Dein LinkedIn-Profil oder andere öffentliche Profile ändern, ohne dass du den genauen Text freigegeben hast.
-- Deine Daten in ein öffentliches Repository hochladen. Bevor Claude deine Arbeit auf GitHub speichert, prüft es, ob dein Repository privat ist. Kann es das nicht bestätigen, lädt es nichts hoch und sagt dir, wie du das behebst; es kann dich bitten, die Seite deines Repositorys anzusehen und ihm zu sagen, was du dort siehst. Im Web geht Arbeit, die nicht hochgeladen wurde, am Ende der Sitzung verloren, deshalb klärt Claude das gleich am Anfang, vor dem Gespräch.
+- Deine Daten in ein öffentliches Repository hochladen. Bevor Claude deine Arbeit auf GitHub speichert, soll es prüfen, ob dein Repository privat ist, und falls es das nicht bestätigen kann, nichts hochladen und dir sagen, wie du das behebst; es kann dich bitten, die Seite deines Repositorys anzusehen und ihm zu sagen, was du dort siehst. Im Web geht Arbeit, die nicht hochgeladen wurde, am Ende der Sitzung verloren, deshalb klärt Claude das gleich am Anfang, vor dem Gespräch.
 
 ## Wo deine Daten liegen
 
@@ -74,7 +76,7 @@ kit/         die Skripte (cv, letter, check, Faktensuche, Tracker) und das Regel
 examples/    vollständige, erfundene Beispiele: Maya (Backend-Entwicklerin, Englisch), Lucía (Krankenpflegerin, Spanisch), Claire (Assistentin der Geschäftsleitung, Französisch), Jonas (Industriemechaniker, Deutsch)
 ```
 
-In einem Plugin-Ordner gibt es kein `.claude/`: Die Skills kommen vom Plugin. Enthält der geöffnete Ordner schon andere Dateien, kommt alles in einen Ordner `job-search` darin, und eine kurze `CLAUDE.md`-Notiz dort verweist darauf.
+In einem Plugin-Ordner gibt es kein `.claude/`: Die Skills kommen vom Plugin. Enthält der geöffnete Ordner schon andere Dateien, kommt alles in einen Ordner `job-search` darin, und eine kurze `CLAUDE.md`-Notiz wird in den geöffneten Ordner gelegt und verweist auf den Ordner `job-search` darin.
 
 Die Skripte sind schlichtes Python (`pip install -r requirements.txt`; Claude erledigt das für dich): `kit/scripts/cv.py` erzeugt ein einspaltiges, ATS-taugliches PDF plus eine Textkopie; `letter.py` macht aus einem Anschreiben ein einseitiges PDF; `check.py` prüft die Stellen, an denen ATS-Parser und KI-Filter häufig scheitern; `facts.py` durchsucht deine Faktensammlung nach dem, was eine Anzeige verlangt; `tracker.py` führt die CSV-Dateien für Bewerbungen und vorgemerkte Stellen, die du auch in einer Tabellenkalkulation öffnen kannst (Kopfzeile behalten, als CSV speichern). Du möchtest Google Sheets für den Tracker? Sag es bei der Einrichtung.
 

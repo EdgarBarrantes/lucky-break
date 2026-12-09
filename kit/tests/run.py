@@ -1887,6 +1887,17 @@ def letter_out_name_and_overwrite_rules():
             ok(f.read() == b"%PDF cv", "the CV was overwritten")
         rc, out, err = letter_run(w, LETTER, "--out", "Test_Person_CV", "--force")
         ok(rc == 0, err)
+        # the letter word must be a whole _-separated segment: "Cartagena" is not "carta"
+        city = os.path.join(w.pdf_dir, "Maria_Cartagena_CV.pdf")
+        with open(city, "wb") as f:
+            f.write(b"%PDF cv")
+        rc, out, err = letter_run(w, LETTER, "--out", "Maria_Cartagena_CV")
+        ok(rc == 1 and "already exists" in err, (rc, err))
+        with open(city, "rb") as f:
+            ok(f.read() == b"%PDF cv", "a CV with a city in its name was overwritten")
+        for _ in range(2):
+            rc, out, err = letter_run(w, LETTER, "--out", "maria_CARTA_Acme")
+            ok(rc == 0, err)
         for word in ("Anschreiben", "Lettre"):
             for _ in range(2):  # the second run replaces the first letter
                 rc, out, err = letter_run(w, LETTER, "--out", f"Test_Person_{word}_Acme")
@@ -1926,7 +1937,12 @@ def where_line_shows_the_folders_to_click_through():
             sub = os.path.join(parent, "job-search")
             shutil.copytree(w.tmp, sub)
             rc, out, err = run("cv.py", "--base", os.path.join(sub, "me", "cv.json"), cwd=sub)
-            ok("where: jobs > cv > pdf > Test_Person_CV.pdf" in out, out)  # no pointer yet: from job-search
+            ok("where: job-search > jobs > cv > pdf > Test_Person_CV.pdf" in out, out)  # no pointer: still names job-search
+            # run from me/ or kit/ inside it: still counted from the folder that holds jobs/
+            os.makedirs(os.path.join(sub, "kit"), exist_ok=True)
+            for inner in ("me", "kit"):
+                rc, out, err = run("cv.py", "--base", os.path.join(sub, "me", "cv.json"), cwd=os.path.join(sub, inner))
+                ok("where: job-search > jobs > cv > pdf > Test_Person_CV.pdf" in out, (inner, out))
             with open(os.path.join(parent, "CLAUDE.md"), "w", encoding="utf-8") as f:
                 f.write("# Job search (lucky-break)\n\nThe folder `job-search` here holds a job search.\n")
             rc, out, err = run("cv.py", "--base", os.path.join(sub, "me", "cv.json"), cwd=sub)
@@ -1957,6 +1973,19 @@ def cv_notes_a_profile_that_still_says_not_started():
         w.write(profile, "# Profile\n\nsetup: in progress (next: 3)\n")
         rc, out, err = w.build()
         ok(rc == 0 and "note:" not in out, out)
+        core = ["Name on CV", "Location for CV and public pages", "Spoken languages and levels",
+                "Allowed to work in (countries or regions)", "Target roles (titles), in priority order",
+                "Pay floor and target (currency)"]
+        optional = ["Headline (one line)", "Email", "Phone (forms only)", "Links", "Time zone", "Must-haves",
+                    "Deal-breakers", "Work setup", "Urgency"]
+        full = "# Profile\n\nsetup: done\n\n" + "".join("- %s: x\n" % c for c in core) + \
+               "".join("- %s:\n" % o for o in optional)
+        w.write(profile, full)
+        rc, out, err = w.build()
+        ok(rc == 0 and "note:" not in out, out)  # finished, optional lines empty: no note
+        w.write(profile, full.replace("- Name on CV: x", "- Name on CV:").replace("- Target roles (titles), in priority order: x", "- Target roles (titles), in priority order:"))
+        rc, out, err = w.build()
+        ok(rc == 0 and "note:" in out and "Name on CV, Target roles" in out and "Email" not in out, out)
     finally:
         w.done()
 

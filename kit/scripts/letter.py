@@ -108,7 +108,7 @@ def main():
     if not stem or stem.startswith("."):
         sys.exit("--out needs a name that does not start with a dot, for example Maya_Ortiz_Letter_Acme.")
     pdf = os.path.join(out_dir, stem + ".pdf")
-    if os.path.exists(pdf) and not a.force and not any(w in stem.lower() for w in LETTER_WORDS):
+    if os.path.exists(pdf) and not a.force and not any(w in LETTER_WORDS for w in stem.lower().split("_")):
         sys.exit(f"{os.path.basename(pdf)} already exists and does not look like a letter (its name has no "
                  f"{'/'.join(LETTER_WORDS)}), so it was not replaced. Pick another --out name, or add --force.")
     with open(pdf, "wb") as f:

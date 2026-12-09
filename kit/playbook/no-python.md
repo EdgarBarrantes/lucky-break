@@ -13,7 +13,7 @@ The tracker and the fact search also need Python. Without it, edit the two CSV f
 A `python3` that prints nothing useful or opens the Windows Store counts as Python missing.
 
 ## The one offer
-After they have their CV, say once: a free program called Python would let you make the PDF directly and check it automatically. Offer it only where you can run an installer after their yes (Windows: `winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements`); afterwards a new chat is needed, so tell them to open one. Where you cannot, say nothing about Python. Write `offered: install Python (YYYY-MM-DD)` under Decisions in `jobs/STATUS.md` and never mention it again unless they ask.
+After they have their CV, say once: a free program called Python would let you make the PDF directly and check it automatically. Offer it only where you can run an installer after their yes (Windows: `winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements`); afterwards a new chat is needed, so tell them to open one; after an install the scripts are run with `py` (not `python3`). Where you cannot, say nothing about Python. Write `offered: install Python (YYYY-MM-DD)` under Decisions in `jobs/STATUS.md` and never mention it again unless they ask.
 
 ## HTML skeleton
 Fill it in. One column, system fonts, no images, no scripts, no external files. Set `lang` to the CV's language. Page size: `A4`, or `Letter` for the US and Canada (the profile's paper size). `<title>` is the file name without `.html` (so the saved PDF gets that name). Leave out sections that are empty.

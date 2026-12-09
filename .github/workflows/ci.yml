@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   test:
     # Copies made from the template skip this, so they do not use their owner's Actions minutes.

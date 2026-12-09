@@ -21,7 +21,13 @@ Issues and pull requests are public. Do not paste a real CV, profile or fact ban
 The kit reaches a person two ways: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST`, plus the empty `me/` and `jobs/`, into the person's folder. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills. A folder with other files gets `job-search` inside it (`USE_SUBFOLDER`) and a short pointer `CLAUDE.md` in the opened folder, written only when it has none, worded so it cannot take over unrelated work. A code project or the home folder is never used: `install.py` prints `NOT_HERE` and changes nothing.
 
 ## Adding a CV language
-Add one entry to the `LANGS` table in `kit/scripts/cv.py` with the headings a recruiter in that language expects, add a test next to the existing language tests, and if you can, an example person under `examples/` and a section in `kit/playbook/languages.md`.
+A language needs all of these:
+- An entry in the `LANGS` table in `kit/scripts/cv.py` with the headings a recruiter in that language expects.
+- Stop words in `kit/scripts/facts.py`, so the fact search works.
+- The month table in `kit/scripts/check.py`, when the language writes months in lower case.
+- A note in `kit/playbook/languages.md` (conventions by country), and if you can, an example person under `examples/`.
+- The language lists in the four READMEs, in `CLAUDE.md` and in the skills.
+- Tests, next to the existing language tests.
 
 ## Changing what Claude does
 Instructions in `CLAUDE.md` are read in every session, so keep them short. Details belong in the skill or the playbook file for that step. If you change behaviour, say in the pull request how you tried it (which fictional person, what you said, what Claude did).

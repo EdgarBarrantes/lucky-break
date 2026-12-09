@@ -14,6 +14,7 @@
 - Cloud sessions: work must be in a repository that can be pushed; with no remote there, the person is told at the start that the chat's work cannot be kept.
 - CV languages: Italian, Portuguese and Dutch headings (`"lang"`: `it`, `pt`, `nl`) with notes for Italy, Portugal and Brazil, and the Netherlands; stop words for them in the fact search; two CV formatting rules (no nested brackets in date lines, lower-case months, which `check.py` now warns about for es, fr, it, pt and nl). Interview practice gives feedback after each answer.
 - Tests for `install.py`, `letter.py`, the opened line and the skills' "Folder first" paragraph.
+- Last fixes: the "setup: done but lines empty" note counts only the core profile lines (name, location, languages, work rights, target roles, pay floor); `letter.py` protects a file whose name has the letter word as a whole `_` segment only (so `Maria_Cartagena_CV.pdf` is safe); the `where:` line is built from the folder that holds `jobs/` even when run from `me/` or `kit/`, and always names `job-search`; Windows and Mac Python commands, the Store and developer-tools pop-ups, and a `.venv` when pip refuses (externally managed) are in the session start; the READMEs say what the kit tells Claude instead of promising behaviour, and say Python is offered on Windows only; the contributing guide lists everything a CV language needs; CI runs with read-only permissions.
 
 ## 0.2.0 (2026-12-09)
 
@@ -27,6 +28,6 @@
 - Skills carry the core rules themselves, so they also work when installed as a plugin. `me/source/` is created for files the person shares.
 - Tests for the scripts, and a CI check that runs them.
 
-## 0.1.0
+## 0.1.0 (2026-12-07)
 
 - First private version: onboarding interview, fact bank, tailored CVs with an ATS-friendly PDF builder and checker, tracker, scouting, interview prep, and a Claude Code plugin marketplace.
