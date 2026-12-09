@@ -1280,17 +1280,98 @@ def install_sets_up_an_empty_folder():
         ok(code == 0 and out.startswith("set up: lucky-break 0.3.0 in "), (code, out, err))
         snap = snapshot(target)
         for rel in ("CLAUDE.md", "AGENTS.md", "requirements.txt", "kit/scripts/cv.py", "kit/scripts/install.py",
-                    "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "examples/maya/me/profile.md",
+                    "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "READ ME.txt",
                     ".gitignore", ".gitattributes", "me/profile.md", "me/facts.md", "me/source/.gitkeep",
                     "jobs/STATUS.md", "jobs/applications.csv", "jobs/cv/pdf/.gitkeep"):
             ok(rel in snap, f"{rel} missing after set-up")
         ok(snap["me/profile.md"] == open(os.path.join(ROOT, "me", "profile.md"), "rb").read(), "me/profile.md is the template")
         ok(read_file(target, "kit/VERSION").strip() == "0.3.0", "kit/VERSION")
         for rel in snap:
-            ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github")) and rel not in ("LICENSE", "CHANGELOG.md")
+            ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github", "examples")) and rel not in ("LICENSE", "CHANGELOG.md")
                and not rel.startswith("README") and "__pycache__" not in rel, f"{rel} must not be copied")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_plugin_copy_top_level_is_tidy_and_has_a_read_me():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        code, out, err = install(tmp)
+        ok(code == 0, (out, err))
+        top = {n for n in os.listdir(tmp) if n != ".git"}
+        want = {"CLAUDE.md", "AGENTS.md", "requirements.txt", "READ ME.txt", "kit", "me", "jobs", ".gitignore", ".gitattributes"}
+        ok(top == want, f"top level: {sorted(top)}")
+        text = read_file(tmp, "READ ME.txt")
+        lines = [ln for ln in text.splitlines() if ln.strip()]
+        ok(4 <= len(lines) <= 6 and "\u2014" not in text and "\u2013" not in text, text)
+        ok("jobs" in text and "pdf" in text and "copy" in text, text)
+        ok("READ ME.txt" not in read_file(tmp, "kit/MANIFEST"), "READ ME.txt is generated, not listed")
+        write_file(tmp, "READ ME.txt", "changed\n")
+        os.remove(os.path.join(tmp, "kit", "VERSION"))
+        write_file(tmp, "kit/VERSION", "0.0.1\n")
+        code, out, _ = install(tmp)
+        ok(out.startswith("updated: 0.0.1"), out)
+        ok(read_file(tmp, "READ ME.txt") == text, "an update refreshes READ ME.txt")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_refresh_removes_an_old_examples_folder_but_keeps_the_persons_files():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        target = os.path.join(tmp, "work")
+        install(target)
+        listed = ["examples/maya/me/profile.md", "examples/maya/jobs/cv/pdf/a.pdf", "examples/lucia/me/facts.md"]
+        for rel in listed:
+            write_file(target, rel, "old example\n")
+        write_file(target, "examples/maya/me/mine.md", "added by the person\n")
+        with open(os.path.join(target, "kit", "MANIFEST"), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(listed) + "\n")
+        write_file(target, "kit/VERSION", "0.0.1\n")
+        before = {k: v for k, v in snapshot(target).items() if k.startswith(("me/", "jobs/"))}
+        code, out, err = install(target)
+        ok(code == 0 and out.startswith("updated: 0.0.1"), (out, err))
+        for rel in listed:
+            ok(not os.path.exists(os.path.join(target, *rel.split("/"))), f"{rel} stayed")
+        ok(read_file(target, "examples/maya/me/mine.md") == "added by the person\n", "a person's file under examples/ was removed")
+        ok(not os.path.exists(os.path.join(target, "examples", "lucia")), "an emptied examples folder stayed")
+        ok({k: v for k, v in snapshot(target).items() if k.startswith(("me/", "jobs/"))} == before, "me/ or jobs/ changed")
+        # with nothing of the person's inside, the whole folder goes
+        other = os.path.join(tmp, "other")
+        install(other)
+        write_file(other, "examples/maya/me/profile.md", "old\n")
+        with open(os.path.join(other, "kit", "MANIFEST"), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write("examples/maya/me/profile.md\nexamples/../../victim.txt\n")
+        write_file(other, "kit/VERSION", "0.0.1\n")
+        install(other)
+        ok(not os.path.exists(os.path.join(other, "examples")), "an empty examples folder stayed")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def template_route_keeps_examples_and_gets_no_read_me():
+    ok(os.path.isfile(os.path.join(ROOT, "examples", "maya", "me", "cv.json")), "the template keeps its examples")
+    ok(any(ln.startswith("examples/maya/") for ln in read_file(ROOT, "kit/MANIFEST").splitlines()), "update.sh needs examples in the manifest")
+    ok(not os.path.exists(os.path.join(ROOT, "READ ME.txt")), "the template has no READ ME.txt")
+    code, out, _ = install(ROOT)
+    ok(code == 0 and "this folder is the kit" in out, out)
+    ok(not os.path.exists(os.path.join(ROOT, "READ ME.txt")), "install.py wrote into the template")
+
+
+@test
+def skills_find_the_examples_in_both_routes():
+    import re as _re
+    for name in ("setup", "apply", "cv", "scout", "prep"):
+        text = read_file(ROOT, f".claude/skills/{name}/SKILL.md")
+        for m in _re.finditer(r"examples/", text):
+            ok(text[max(0, m.start() - 30):m.start()].endswith("${CLAUDE_SKILL_DIR}/../../../"), f"{name}: examples/ needs the skill-dir prefix")
+        para = text[text.index("**Folder first.**"):].split("\n\n")[0]
+        ok("examples" not in para, f"{name}: a plugin copy has no examples to copy")
+    ok("offered: regular search" in read_file(ROOT, ".claude/skills/scout/SKILL.md"), "scout: the regular-search offer")
+    ok("regular search" in read_file(ROOT, "CLAUDE.md") and "regular-search" in read_file(ROOT, ".claude/skills/setup/SKILL.md"), "offer triggers")
 
 
 @test

@@ -2,105 +2,104 @@
 
 [English](README.md) | Español | [Français](README.fr.md) | [Deutsch](README.de.md)
 
-Un kit de búsqueda de empleo que Claude gestiona por ti. Tú conversas; Claude te entrevista sobre tu trabajo, guarda un banco de logros con todo lo que has hecho y, a partir de él, prepara CVs a medida, respuestas de formularios y cartas de presentación, lleva el seguimiento de tus candidaturas, busca ofertas y te ayuda a preparar las entrevistas. A Claude se le indica que use solo lo que tú dijiste, así que cada afirmación de tu CV debería poder rastrearse hasta tus propias palabras.
+Un ayudante de búsqueda de empleo que Claude gestiona por ti, pensado para personas que no son programadoras: cualquier trabajo, cualquier sector. Tú hablas; Claude hace el trabajo. Te pregunta por tu trabajo, guarda una lista privada de todo lo que has hecho y, a partir de ella, prepara CVs y cartas de presentación para cada oferta, rellena formularios de candidatura (el botón de enviar lo pulsas tú), lleva el seguimiento de tus candidaturas, busca ofertas y te ayuda a preparar las entrevistas. A Claude se le indica que use solo lo que tú dijiste, así que cada afirmación de tu CV debería poder rastrearse hasta tus propias palabras.
 
 Lo creé durante mi propia búsqueda de empleo en 2026. Me ayudó a conseguir una oferta en menos de tres semanas, con el mercado como está. Ojalá te traiga suerte a ti también. (Edgar)
 
 ## Qué necesitas
 
-- Un plan de pago de Claude que incluya [Claude Code](https://claude.com/claude-code).
-- Unos 30 minutos para la primera conversación. Tu CV actual o una exportación de LinkedIn en PDF ayudan, pero puedes empezar sin ellos.
-- Python en tu ordenador, para generar el PDF de tu CV. Claude instala por su cuenta los dos paquetes pequeños que necesita. Si falta Python, Claude te hace el CV igualmente (se abre en tu navegador, donde puedes guardarlo como PDF) y en Windows puede ofrecerse a instalar Python por ti (no en todos los ordenadores).
-- Una cuenta gratuita de GitHub (github.com), pero solo para la segunda vía de más abajo.
+- La aplicación de escritorio de Claude, con un plan de pago de Claude.
+- Unos 30 minutos para la primera conversación. Tu CV antiguo ayuda si lo tienes, pero puedes empezar sin él.
 
-No hace falta saber programar.
+Nada más, y nada técnico que saber. (Claude usa Python en tu ordenador para el PDF e instala lo que necesita; sin Python tu CV se abre en el navegador y lo guardas como PDF. Una cuenta de GitHub solo hace falta para la vía alternativa del final.)
 
-## Empieza (la vía fácil): el plugin
+## Empieza
 
-1. **Añade el plugin.**
-   - En la aplicación de escritorio de Claude o en claude.ai: **Customize** (personalizar), luego **Plugins**, luego **Add** (añadir) y **Add marketplace** (añadir marketplace). Escribe `EdgarBarrantes/lucky-break` e instala **lucky-break**.
-   - En Claude Code, en una terminal: `/plugin marketplace add EdgarBarrantes/lucky-break` y después `/plugin install lucky-break@lucky-break`.
-   - Los nombres de los menús pueden cambiar; siempre puedes encontrar el plugin por el nombre de este repositorio, EdgarBarrantes/lucky-break.
-2. **Crea una carpeta nueva y vacía** para tu búsqueda de empleo (por ejemplo "job-search" en Documentos) y ábrela en Claude. No una carpeta que contenga otros proyectos, ni toda tu carpeta personal (si es así, Claude te pedirá una carpeta vacía). En la aplicación de escritorio: la pestaña Code y elige la carpeta. En una terminal: entra en la carpeta con `cd` y ejecuta `claude`.
-3. **Di "ayúdame a empezar"** (en tu idioma). Claude pone en esa carpeta todo lo que necesita y se encarga del resto.
+1. **Añade el plugin a Claude.** En la aplicación de escritorio de Claude, haz clic en **Customize** (personalizar), luego en **Plugins**, luego en **Add** (añadir) y en **Add marketplace** (añadir marketplace). Escribe `EdgarBarrantes/lucky-break` y confirma. Después haz clic en **Install** (instalar) junto a **lucky-break**.
+   - Si en tu ordenador no se puede añadir por nombre: en esta página abre **Releases** (a la derecha), descarga el archivo `lucky-break.zip`, y haz clic en **Customize**, **Plugins**, **Add** y **Upload plugin** (subir plugin) y elige ese archivo.
+2. **Crea una carpeta vacía** para tu búsqueda de empleo. En el Escritorio o en Documentos, haz clic derecho, elige **Nueva carpeta** y llámala `job-search`. Después, en la aplicación de escritorio de Claude, haz clic en la pestaña **Code** y elige esa carpeta.
+3. **Di "ayúdame a empezar"** (en tu idioma). Claude se encarga del resto.
 
-Después de unos 30 minutos de conversación tendrás un perfil, un banco de logros y un primer CV. A partir de ahí, pega el enlace de una oferta y di "quiero presentarme a esta oferta", o pregunta a qué ofertas conviene presentarse hoy.
+Los nombres de los menús pueden cambiar; si no encuentras un botón, busca el plugin por el nombre EdgarBarrantes/lucky-break.
 
-Lo que se ha probado: Claude Code en una terminal en Linux, y pruebas automáticas en Windows y Linux. Cowork y la aplicación de escritorio usan el mismo sistema de plugins, pero se han probado menos. Se agradecen los avisos en la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues).
+Lo que se ha probado: Claude Code en una terminal en Linux, y pruebas automáticas en Windows y Linux. La aplicación de escritorio y Cowork usan el mismo sistema de plugins, pero se han probado menos. Si lo pruebas ahí, las notas de un primer probador son muy bienvenidas en la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues).
 
-## La otra vía: tu copia privada en GitHub (plantilla)
+## Qué pasa después
 
-Elígela si quieres usar Claude Code en la web (necesita un repositorio de GitHub, que es una carpeta de proyecto guardada en GitHub), o si quieres tener tu búsqueda de empleo respaldada en tu propio repositorio privado de GitHub.
-
-1. **Crea tu copia privada.** En esta página, pulsa el botón verde **Use this template** (usar esta plantilla) y luego **Create a new repository** (crear un repositorio nuevo). Ponle el nombre que quieras, elige **Private** (privado) y pulsa **Create repository** (crear repositorio). No uses **Fork**: un fork de un repositorio público no se puede hacer privado, y esta copia guardará tus datos personales (tu teléfono, tus expectativas de sueldo, tus notas privadas).
-2. **Abre tu copia en Claude Code**: en la web, en claude.ai/code (te pedirá conectar tu cuenta de GitHub), en la aplicación de escritorio (pestaña Code) o en una terminal (`git clone` de tu repositorio, `cd` y `claude`).
-3. **Di "ayúdame a empezar"** (en tu idioma).
-
-En la web, y en algunos otros entornos, el trabajo de Claude puede guardarse en una rama aparte (una versión paralela de tus archivos). Al terminar la conversación, Claude te lo dirá y te pedirá que la fusiones (o que abras y fusiones una pull request), para que tu próxima conversación parta de ahí.
+La primera vez, Claude conversa contigo unos 30 minutos: tu trabajo, lo que buscas, de qué estás orgulloso o orgullosa. Al final tienes un primer CV. Después, un día normal es corto: pega el enlace de una oferta y di "quiero presentarme a esta oferta", y recibes una valoración de encaje, un CV hecho para esa oferta y respuestas redactadas para que las leas. O pregunta a qué conviene presentarse hoy. Tus CVs y cartas terminados están en la carpeta `jobs`, luego `cv`, luego `pdf`.
 
 ## Idiomas
 
-Claude te habla en el idioma en el que le escribes. Redacta tu CV, tus cartas y las respuestas de formularios en el idioma de cada oferta, salvo que le digas otra cosa, y puede mantener un CV base por idioma. Los títulos de las secciones del CV vienen listos en inglés, español, francés, alemán, italiano, portugués y neerlandés; para cualquier otro idioma se pueden fijar a mano. El kit incluye además notas sobre las costumbres de cada país al preparar un CV (foto, datos personales, extensión, cartas), que Claude trata como orientación y no como normas.
+Claude te habla en el idioma en que le escribes. Redacta tu CV, tus cartas y las respuestas de formularios en el idioma de cada oferta, salvo que le digas otra cosa. Los títulos de las secciones del CV vienen listos en inglés, español, francés, alemán, italiano, portugués y neerlandés; para cualquier otro idioma se pueden fijar a mano. Claude también tiene notas sobre costumbres de CV por país (foto, extensión, cartas) y las trata como pistas, no como reglas.
 
 ## Qué le puedes pedir
 
 | Di | Qué ocurre |
 |---|---|
-| "ayúdame a empezar" / "actualiza mi perfil" | La entrevista inicial (`setup`) |
-| el enlace de una oferta, o "ayúdame a presentar mi candidatura a X" | Veredicto de encaje, entrada en el seguimiento, CV a medida, respuestas redactadas y formulario rellenado hasta el botón de enviar (`apply`) |
-| "hazme un CV para esta oferta" | Un CV a medida, revisado contra la oferta (`cv`) |
-| "búscame ofertas" | Ofertas que encajan con tu perfil, añadidas al seguimiento (`scout`) |
-| "tengo una entrevista el martes" | Investigación, preguntas probables ligadas a tus historias y una entrevista de práctica (`prep`) |
-| "también lideré el proyecto X..." | Se guarda en tu banco de logros para la próxima vez |
+| "ayúdame a empezar" / "actualiza mi perfil" | La entrevista que construye tu perfil |
+| el enlace de una oferta, o "ayúdame a presentar mi candidatura a X" | Veredicto de encaje, entrada en tu lista, CV a medida, respuestas redactadas y formulario rellenado hasta el botón de enviar |
+| "hazme un CV para esta oferta" | Un CV a medida, revisado contra la oferta |
+| "búscame ofertas" | Ofertas que encajan con tu perfil, añadidas a tu lista |
+| "busca ofertas nuevas para mí todos los lunes y jueves" | Una búsqueda periódica que te deja una lista corta lista (requiere las tareas programadas de la aplicación de escritorio de Claude; Claude la ofrece una vez) |
+| "tengo una entrevista el martes" | Investigación, preguntas probables ligadas a tus historias y una entrevista de práctica |
+| "también lideré el proyecto X..." | Se guarda para la próxima vez |
 
 ## Lo que a Claude se le indica que nunca haga
 
-Son las reglas del kit para Claude. Claude aún puede equivocarse, así que lee lo que redacte antes de usarlo.
+Estas son las reglas del kit para Claude. Aun así puede equivocarse, así que lee lo que redacta.
 
-- Pulsar el botón de enviar por ti, mandar un mensaje o un correo por ti, ni aceptar una oferta. Eso lo haces tú.
-- Inventar una habilidad, una cifra, un cargo o una fecha. La regla: si algo no está en tu banco de logros, no entra en tu CV.
+- Pulsar Enviar por ti, mandar un mensaje o un correo por ti, o aceptar una oferta. Eso lo haces tú.
+- Inventar una habilidad, una cifra, un cargo o una fecha. La regla: si no está en tu lista privada de datos, no va en tu CV.
 - Cambiar tu LinkedIn u otros perfiles públicos sin que apruebes el texto exacto.
-- Subir tus datos a un repositorio público. Antes de guardar tu trabajo en GitHub, se le indica a Claude que compruebe que tu repositorio es privado y, si no puede confirmarlo, que no suba nada y te explique cómo arreglarlo; puede pedirte que mires la página de tu repositorio y le cuentes lo que ves. En la web, el trabajo que no se ha subido se pierde al terminar la sesión, así que Claude lo aclara al principio, antes de la entrevista.
+- Poner tus datos en un lugar público. Antes de guardar una copia en línea (solo si algún día lo configuras), a Claude se le indica comprobar que el lugar es privado y, si no puede confirmarlo, no guardarla y decirte cómo arreglarlo.
 
 ## Dónde viven tus datos
 
-Todo está en `me/` y `jobs/`: en la carpeta que abriste (vía plugin) o en tu repositorio privado (vía plantilla). No se envía nada al autor de este kit. Claude lee tus archivos dentro de tu propia sesión de Claude, bajo las condiciones de Anthropic para tu plan, como en cualquier otra conversación que tengas con él. Con la vía plugin, nada sale de tu ordenador salvo a través de esa sesión de Claude. No hay copia de seguridad automática: copia la carpeta a un lugar seguro de vez en cuando. Más en [PRIVACY.md](PRIVACY.md) (en inglés).
-
-## Qué obtienes
-
-```
-me/          tus datos: perfil, banco de logros, tu estilo de escritura, CV base (cv.json), lecciones, archivos que compartiste
-jobs/        STATUS.md (notas entre conversaciones), CSV de seguimiento, variantes de CV y PDF, ofertas, notas de empresas, preparación
-kit/         los scripts (cv, letter, check, búsqueda de hechos, seguimiento) y el manual que sigue Claude
-.claude/     los skills: setup, apply, cv, scout, prep (solo en la copia de plantilla)
-examples/    ejemplos completos y ficticios: Maya (ingeniera backend, inglés), Lucía (enfermera, español), Claire (asistente de dirección, francés), Jonas (mecánico industrial, alemán)
-```
-
-En una carpeta del plugin no hay `.claude/`: los skills vienen del plugin. Si la carpeta que abres ya tiene otros archivos, todo va a una carpeta `job-search` dentro de ella, y una nota corta `CLAUDE.md` se coloca en la carpeta que abriste y apunta a la carpeta `job-search` de dentro.
-
-Los scripts son Python sencillo (`pip install -r requirements.txt`; Claude lo hace por ti): `kit/scripts/cv.py` genera un PDF de una sola columna, apto para sistemas ATS, y una copia en texto; `letter.py` convierte una carta de presentación en un PDF de una página; `check.py` revisa los puntos en los que suelen tropezar los sistemas ATS y los filtros con IA; `facts.py` busca en tu banco de logros lo que pide una oferta; `tracker.py` mantiene los CSV de candidaturas y de ofertas por mirar, que también puedes abrir en una hoja de cálculo (conserva la fila de encabezados y guarda como CSV). ¿Prefieres Google Sheets para el seguimiento? Dilo durante la configuración.
+En la carpeta que abriste, en tu ordenador: tu perfil y tus datos en `me`, tus candidaturas y CVs en `jobs`. Nada se envía al autor de este kit. Claude lee tus archivos dentro de tu propia conversación con Claude, bajo los términos de Anthropic para tu plan, como en cualquier conversación con él. No hay copia de seguridad automática: copia la carpeta a un lugar seguro de vez en cuando. Más en [PRIVACY.md](PRIVACY.md).
 
 ## Actualizaciones
 
-De vez en cuando se publican versiones nuevas del kit (consulta `CHANGELOG.md`).
-
-- **Vía plugin:** actualiza el plugin en Claude (**Customize**, luego **Plugins**, o `/plugin update lucky-break@lucky-break` en la terminal). La próxima vez que converses en tu carpeta, Claude pone al día los archivos del kit por su cuenta. Tus carpetas `me/` y `jobs/` nunca se tocan.
-- **Vía plantilla:** pide a Claude que actualice el kit, o ejecuta tú mismo `sh kit/update.sh`. Reemplaza los archivos propios del kit por la última versión y conserva los que añadiste. Tus carpetas `me/` y `jobs/` nunca se tocan. Los cambios que hayas hecho en archivos del kit (como `CLAUDE.md` o los skills) se reemplazan, así que pon tus propias reglas en `me/profile.md`. Se detiene si hay cambios sin guardar en archivos del kit, y deja el resultado preparado para que lo revises y lo confirmes (pregunta a Claude o ejecuta `git diff --cached`). Si tu copia viene de otro sitio, indica la dirección tras el comando: `sh kit/update.sh <dirección>`.
+Salen versiones nuevas de vez en cuando (mira `CHANGELOG.md`). Actualiza el plugin en Claude (**Customize**, luego **Plugins**); la próxima vez que converses en tu carpeta, Claude pone al día sus propios archivos. Tus archivos nunca se tocan.
 
 ## ¿Es para mí?
 
-- Necesita un plan de pago de Claude que incluya Claude Code.
-- Claude puede equivocarse. Lee todo lo que redacte antes de enviarlo.
-- No se presenta a las ofertas por ti ni pulsa el botón de enviar. Eso lo haces tú.
-- Los títulos del CV vienen listos en siete idiomas (inglés, español, francés, alemán, italiano, portugués, neerlandés); para otros idiomas se pueden fijar a mano.
+Es para ti si buscas trabajo en casi cualquier sector (enfermería, mecánica, asistencia de dirección, docencia, diseño), quieres hablar y que Claude se encargue de escribir y del papeleo, y te parece bien leerlo todo antes de que salga. Requiere la aplicación de escritorio de Claude y un plan de pago de Claude.
+
+No es para ti si eres desarrollador o desarrolladora y quieres rastrear muchas bolsas de empleo en bloque o trabajar con paneles y scripts: las herramientas para desarrolladores te servirán mejor. Tampoco se presenta por ti: Claude redacta, tú pulsas Enviar.
 
 ## Preguntas, problemas, ideas
 
-Abre un issue en la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues). Los issues son públicos: no pegues tu CV ni datos personales. Para avisar de un problema de seguridad en privado, consulta [SECURITY.md](SECURITY.md).
+Abre un issue en la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues). Los issues son públicos: no pegues tu CV ni datos personales. Para informar de un problema de seguridad en privado, mira [SECURITY.md](SECURITY.md).
 
-## Contribuir
+## Para quien quiera los detalles técnicos
 
-Consulta [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
+**En una terminal.** En Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break` y después `/plugin install lucky-break@lucky-break`. Crea una carpeta vacía, entra con `cd`, ejecuta `claude` y di "ayúdame a empezar". Actualiza con `/plugin update lucky-break@lucky-break`. Si la carpeta que abres ya tiene otros archivos, todo va a una carpeta `job-search` dentro de ella, con una breve nota `CLAUDE.md` fuera que la señala.
+
+**La otra vía: tu copia privada en GitHub (plantilla).** Para Claude Code en la web (necesita un repositorio de GitHub, una carpeta de proyecto guardada en GitHub), o una copia de seguridad en tu propio repositorio privado.
+
+1. En esta página, haz clic en el botón verde **Use this template** (usar esta plantilla) y luego en **Create a new repository** (crear un nuevo repositorio). Ponle un nombre, elige **Private** (privado) y haz clic en **Create repository**. No uses **Fork**: un fork de un repositorio público no puede hacerse privado, y esta copia guardará tus datos personales (teléfono, expectativas salariales, notas privadas).
+2. Abre tu copia en Claude Code: en la web en claude.ai/code (te pedirá conectar tu cuenta de GitHub), en la aplicación de escritorio (pestaña Code) o en una terminal (`git clone` de tu repositorio, `cd` y `claude`).
+3. Di "ayúdame a empezar".
+
+En la web, el trabajo de Claude puede guardarse en una rama aparte (una versión paralela de tus archivos); al final de la conversación Claude te pide que la fusiones. Antes de subir nada, a Claude se le indica comprobar que tu repositorio es privado. En la web, el trabajo que no se ha subido se pierde al terminar la sesión.
+
+**Actualizar la vía de plantilla.** Pídele a Claude que actualice el kit, o ejecuta tú `sh kit/update.sh`. Reemplaza los archivos propios del kit y conserva los que añadiste; `me/` y `jobs/` nunca se tocan. Las ediciones que hagas en archivos del kit se reemplazan, así que pon tus propias reglas en `me/profile.md`. Se detiene si hay cambios sin guardar en archivos del kit y deja el resultado preparado para que lo revises (`git diff --cached`). Si tu copia vino de otro sitio: `sh kit/update.sh <dirección>`.
+
+**Qué contiene la carpeta.**
+
+```
+me/          tus datos: perfil, banco de logros, voz, CV base, lecciones, archivos que compartiste
+jobs/        notas de estado, CSV de seguimiento, variantes de CV y PDFs, ofertas, notas de empresas, preparación
+kit/         los scripts y el manual que sigue Claude
+.claude/     las skills: setup, apply, cv, scout, prep (solo en la copia de plantilla)
+examples/    ejemplos ficticios: Maya, Lucía, Claire, Jonas (solo en la copia de plantilla)
+```
+
+Una carpeta de plugin contiene solo `CLAUDE.md`, `AGENTS.md`, `requirements.txt`, `READ ME.txt`, `kit/`, `me/` y `jobs/`; las skills y `examples/` se quedan en el plugin.
+
+**Los scripts** son Python sencillo (`pip install -r requirements.txt`; Claude lo hace por ti): `cv.py` genera un PDF de una columna que los sistemas de seguimiento de candidatos (ATS, el software con el que las empresas filtran CVs) leen bien; `letter.py` una carta de una página; `check.py` comprueba lo que suele hacer tropezar a los analizadores ATS y a los filtros con IA; `facts.py` busca en tu banco de logros según una oferta; `tracker.py` mantiene los CSV de candidaturas y posibles ofertas (ábrelos en una hoja de cálculo, conserva la fila de encabezado). ¿Prefieres Google Sheets para el seguimiento? Dilo durante la configuración.
+
+**Contribuir.** Mira [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Licencia
 

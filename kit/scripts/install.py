@@ -29,7 +29,14 @@ PROJECT_MARKERS = {".git", "package.json", "pyproject.toml", "Cargo.toml", "go.m
                    "node_modules", ".vscode", ".idea"}
 LAST = ("kit/MANIFEST", "kit/VERSION")
 TOP_FILES = ("CLAUDE.md", "AGENTS.md", "requirements.txt")
-KIT_PREFIXES = ("kit/", "examples/")
+KIT_PREFIXES = ("kit/",)  # a plugin copy keeps examples/ in the plugin; the template route copies them with the repository
+READ_ME = "READ ME.txt"
+READ_ME_TEXT = """This folder holds your job search.
+Open it in Claude and say hello: Claude picks up where you left off.
+Your finished CVs and letters are in the folder "jobs", then "cv", then "pdf".
+The other folders are Claude's working files. There is nothing you need to open.
+Make a copy of this whole folder now and then, for example on a USB stick.
+"""
 DOTFILES = {
     ".gitignore": "__pycache__/\n*.pyc\n.DS_Store\n.env\n.venv/\nvenv/\n*.tmp\n.claude/settings.local.json\n",
     ".gitattributes": "* text=auto eol=lf\n*.pdf binary\n*.ttf binary\n*.png binary\n*.sh text eol=lf\n",
@@ -204,9 +211,33 @@ def vtuple(v):
         return None
 
 
+def drop_old_examples(target, old_manifest):
+    """Versions before 0.3.0 copied examples/ into the person's folder. Remove only the files the old manifest
+    listed (never anything the person added), then any folders that are left empty."""
+    if not old_manifest.is_file():
+        return
+    root = target / "examples"
+    for rel in read_lines(old_manifest):
+        if rel.startswith("examples/") and safe_rel(rel):
+            p = target.joinpath(*rel.split("/"))
+            try:
+                if p.is_file() and not p.is_symlink():
+                    p.unlink()
+            except OSError:
+                pass
+    if root.is_dir() and not root.is_symlink():
+        for dirpath, _dirs, _files in os.walk(str(root), topdown=False):
+            try:
+                os.rmdir(dirpath)  # only succeeds when empty
+            except OSError:
+                pass
+
+
 def refresh(target, old_ver, new_ver):
     old_manifest = target / "kit" / "MANIFEST"
     old = set(kit_list(old_manifest)) if old_manifest.is_file() else set()
+    drop_old_examples(target, old_manifest)
+    write_text(target / READ_ME, READ_ME_TEXT)
     new = set(kit_list(SOURCE / "kit" / "MANIFEST"))
     copy_kit(target, overwrite=True)
     for rel in sorted(old - new - set(LAST)):
@@ -241,6 +272,8 @@ def setup(target, here, docs=()):
     copy_tree(SOURCE / "me", target, SOURCE)
     copy_tree(SOURCE / "jobs", target, SOURCE)
     finish_kit(target, overwrite=not here)
+    if not (target / READ_ME).exists():
+        write_text(target / READ_ME, READ_ME_TEXT)
     git_ready(target)
     print(f"set up: lucky-break {version(SOURCE) or '?'} in {target}")
     if docs:

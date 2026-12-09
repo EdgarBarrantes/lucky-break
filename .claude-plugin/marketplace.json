@@ -1,6 +1,6 @@
 {
   "name": "lucky-break",
-  "description": "lucky-break: a job-search kit run by Claude. Install, open an empty folder, say \"set me up\".",
+  "description": "lucky-break: a job-search helper run by Claude, for people who are not programmers. Install, open an empty folder, say \"set me up\".",
   "owner": {
     "name": "Edgar Barrantes",
     "url": "https://edgar.barrantes.dev"
@@ -9,7 +9,7 @@
     {
       "name": "lucky-break",
       "source": "./",
-      "description": "Job-search kit: an interview builds your fact bank, then tailored CVs, applications, a tracker, scouting and interview prep, in your language. Sets itself up in any empty folder.",
+      "description": "Job-search help for people who are not programmers: a chat about your work, then tailored CVs, applications, a list of your applications, openings and interview prep, in your language. Sets itself up in any empty folder.",
       "category": "productivity",
       "tags": [
         "job-search",
@@ -17,6 +17,8 @@
         "resume",
         "career",
         "interview-prep",
+        "non-technical",
+        "beginner",
         "multilingual"
       ]
     }
