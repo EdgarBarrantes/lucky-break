@@ -27,8 +27,8 @@ from cv import (DEFAULT_BASE, console_safe, contact_item, contact_lines, font_ad
                 out_dir_for, page_size, register_fonts, report_open, require, resolve, unsupported_chars, where_line)
 
 LETTER_WORDS = ("letter", "carta", "lettre", "anschreiben", "lettera", "brief")
-BAD = {"—": "em dash", "–": "en dash", "“": "curly quote", "”": "curly quote",
-       "‘": "curly apostrophe", "’": "curly apostrophe"}
+BAD = {"\u2014": "em dash", "\u2013": "en dash", "\u201c": "curly quote", "\u201d": "curly quote",
+       "\u2018": "curly apostrophe", "\u2019": "curly apostrophe"}
 
 
 def read_letter(path):
