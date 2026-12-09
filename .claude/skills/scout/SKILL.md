@@ -1,6 +1,6 @@
 ---
 name: scout
-description: Find new job openings that match the person's lucky-break profile, check them against their constraints, and add the best to the prospects tracker with a short why and gaps. Use when they ask for openings, leads, "what should I apply to", or for a recurring job scout; can also be set up as a scheduled task.
+description: Find new job openings that match the person's lucky-break profile, check them against their constraints, and add the best to the prospects tracker with a short why and gaps. Use when they ask for openings, leads, "what should I apply to", or for a recurring job scout; can also be set up as a scheduled task. The person may write in any language.
 ---
 
 # Scout: find the next applications
@@ -8,9 +8,18 @@ description: Find new job openings that match the person's lucky-break profile, 
 Paths are relative to the person's lucky-break repository. Read `me/profile.md` (targets, location, setup, pay, deal-breakers) and `me/lessons.md`, and list current prospects and applications so you don't add duplicates (`python3 kit/scripts/tracker.py prospect list --all` and `list --all`).
 
 ## Search
-Run several targeted searches, one per target title and place, rather than one broad one. Good sources, by kind of work:
+Run several targeted searches, one per target title and place, rather than one broad one. Search in the language of the local market, with the local job titles (ask the person what the role is called there, and use the terms from their fact tags). Report to them in their own language. The sources below lean English and US; for their country and language, first find the national and regional boards: search for "<job title in local language> <city or country>" and for "job boards <country>", see which sites the results keep returning, and ask the person which ones their field really uses. A few well-known ones, as a starting point only (check they are still current):
+- Europe-wide: EURES (the EU's job mobility portal).
+- Spain: InfoJobs.
+- France: France Travail, APEC (managers and graduates), Welcome to the Jungle.
+- Germany, Austria, Switzerland: StepStone, the Bundesagentur für Arbeit job board, XING.
+- UK: the government's Find a job service, and sector boards.
+- Latin America: it differs by country; find the leading local board for the person's country and field.
+- US and Canada: LinkedIn, Indeed, and the state or provincial job banks.
+
+Sources by kind of work:
 - Company careers pages and the job boards behind them: Ashby (jobs.ashbyhq.com), Greenhouse (boards.greenhouse.io), Lever (jobs.lever.co), Workable, Personio, Teamtailor, SmartRecruiters. Searching `site:jobs.ashbyhq.com "<title>" <location>` finds fresh postings.
-- LinkedIn Jobs and Indeed (often need a browser tool), the national job boards of their country, and remote boards (We Work Remotely, Remote OK, Himalayas, Wellfound for startups).
+- LinkedIn Jobs and Indeed (often need a browser tool), the national and regional boards above, and remote boards (We Work Remotely, Remote OK, Himalayas, Wellfound for startups).
 - Field-specific boards and communities (for example: Hacker News "Who is hiring" for software, idealist for nonprofits, specialist boards for design, health, education or research).
 - Contract work: vetted marketplaces suited to their field.
 - Warm paths beat cold ones: former colleagues' companies, people who wrote them recommendations, alumni networks. Suggest one or two warm intros when you see them.
@@ -19,10 +28,10 @@ Run several targeted searches, one per target title and place, rather than one b
 Keep only roles that pass `me/profile.md` (right to work, setup, location, pay floor if listed, deal-breakers) and that are open now. Prefer postings from the last two weeks; good roles fill fast and early applicants get read first.
 
 ## Record
-For each keeper: `python3 kit/scripts/tracker.py prospect add --company ... --role ... --link ... --priority 1|2|3 --location ... --pay ... --why "<one line>" --gaps "<one line>" --added-by "Claude (scout)"`. Mark closed postings `--status Closed` with `prospect set`.
+For each keeper: `python3 kit/scripts/tracker.py prospect add --company ... --role ... --link ... --priority 1|2|3 --location ... --pay ... --why "<one line>" --gaps "<one line>" --added-by "Claude (scout)"`. Mark closed postings with `python3 kit/scripts/tracker.py prospect set --company ... --role ... --status Closed` (`--status` is required; values `Open`, `Watch`, `Applied`, `Skipped`, `Closed`).
 
 ## Report
 A short list: the top 1 to 3 to apply to today with one line each, then the rest. End with a concrete suggestion ("Want me to prepare Tidewater first?").
 
 ## As a scheduled task
-If they want a recurring scout and a scheduling tool is available, create one (for example weekday mornings) whose prompt says: open the lucky-break repo, run the `scout` skill, commit and push, and send a summary with a "Today: apply to" list. Mention that a cloud run can't reach their computer unless it's set up to.
+If they want a recurring scout and a scheduling tool is available, create one (for example weekday mornings) whose prompt says: open the lucky-break repo, run the `scout` skill, commit (push only if the repository is confirmed private, see `CLAUDE.md`, "Publishing safety"), and send a summary with a "Today: apply to" list. Mention that a cloud run can't reach their computer unless it's set up to.

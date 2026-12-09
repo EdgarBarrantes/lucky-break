@@ -10,31 +10,85 @@ number or responsibility that isn't in me/facts.md.
 Usage:
     python3 kit/scripts/cv.py                              # base CV
     python3 kit/scripts/cv.py jobs/cv/acme.json            # tailored CV
-    python3 kit/scripts/cv.py --base examples/maya/me/cv.json examples/maya/jobs/cv/northwind.json
+    python3 kit/scripts/cv.py --base examples/maya/me/cv.json examples/maya/jobs/cv/tidewater.json
 
 Output goes to jobs/cv/pdf/ next to the base file's me/ folder: <output>.pdf and <output>.txt.
-Needs: pip install reportlab
+Needs: pip install -r requirements.txt
+
+Language: "lang" in cv.json ("en", "es", "fr", "de") sets the default section headings.
+"headings" overrides single ones. Fonts: Helvetica when every character fits it; otherwise
+the bundled DejaVu Sans (kit/fonts/). "font" in cv.json names your own .ttf files for
+scripts DejaVu lacks (Chinese, Japanese, Arabic, Hebrew...).
+PDFs are built reproducibly (fixed internal date), so rebuilding unchanged input gives identical files.
 """
 import argparse
 import html
+import importlib
 import json
 import os
 import re
 import sys
+import unicodedata
+import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_BASE = os.path.join(ROOT, "me", "cv.json")
+FONT_DIR = os.path.join(ROOT, "kit", "fonts")
 
-DEFAULT_HEADINGS = {
-    "summary": "Summary", "experience": "Experience", "projects": "Projects",
-    "skills": "Skills", "education": "Education", "compact": "Earlier roles",
+# To add a language, add one entry here (and nothing else): the five section headings plus
+# "compact", the label above short earlier roles. check.py and the .txt copy read this table too.
+LANGS = {
+    "en": {"summary": "Summary", "experience": "Experience", "projects": "Projects",
+           "skills": "Skills", "education": "Education", "compact": "Earlier roles"},
+    "es": {"summary": "Perfil profesional", "experience": "Experiencia profesional", "projects": "Proyectos",
+           "skills": "Competencias", "education": "Formación", "compact": "Experiencia anterior"},
+    "fr": {"summary": "Profil", "experience": "Expériences professionnelles", "projects": "Projets",
+           "skills": "Compétences", "education": "Formation", "compact": "Expériences antérieures"},
+    "de": {"summary": "Profil", "experience": "Berufserfahrung", "projects": "Projekte",
+           "skills": "Kenntnisse", "education": "Ausbildung", "compact": "Frühere Stationen"},
 }
+DEFAULT_HEADINGS = LANGS["en"]
 DEFAULT_ORDER = ["summary", "experience", "projects", "skills", "education", "extra"]
+
+BUNDLED_FONTS = {"regular": "DejaVuSans.ttf", "bold": "DejaVuSans-Bold.ttf", "italic": "DejaVuSans-Oblique.ttf"}
+HELVETICA = {"regular": "Helvetica", "bold": "Helvetica-Bold", "italic": "Helvetica-Oblique"}
+# Keys that hold settings, not text that ends up on the page.
+NOT_TEXT = {"font", "font_size", "accent", "page", "output", "lang", "section_order", "keywords", "criteria"}
+
+
+def console_safe():
+    """Printing accents or other scripts must not crash a Windows console."""
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(errors="replace")
+
+
+def require(module):
+    """Import a dependency, or stop with a one-line message instead of a traceback."""
+    try:
+        return importlib.import_module(module)
+    except ImportError:
+        sys.exit(f"The Python package {module.split('.')[0]} is not installed. Run: pip install -r requirements.txt")
 
 
 def load(path):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
+    try:
+        with open(path, encoding="utf-8-sig") as f:  # utf-8-sig also accepts a Windows Notepad BOM
+            text = f.read()
+    except FileNotFoundError:
+        sys.exit(f"File not found: {path}")
+    except UnicodeDecodeError:
+        sys.exit(f"{path} is not saved as UTF-8 text. Re-save it as UTF-8 and try again.")
+    if not text.strip():
+        sys.exit(f"{path} is empty.")
+    try:
+        data = json.loads(text)
+    except json.JSONDecodeError as e:
+        sys.exit(f"{path} is not valid JSON: {e.msg} at line {e.lineno}, column {e.colno}. "
+                 "Look for a missing comma, quote or bracket near there.")
+    if not isinstance(data, dict):
+        sys.exit(f"{path} must contain a JSON object ({{ ... }}).")
+    return data
 
 
 def merge(base, over):
@@ -51,7 +105,57 @@ def merge(base, over):
 def resolve(base_path, variant_path=None):
     cv = load(base_path)
     variant = load(variant_path) if variant_path else {}
-    return merge(cv, variant), variant
+    cv = merge(cv, variant)
+    validate(cv)
+    return cv, variant
+
+
+def validate(cv):
+    """Stop with a plain message for the mistakes people make when editing the JSON by hand."""
+    if not cv.get("name") or str(cv["name"]).startswith("TODO"):
+        sys.exit("me/cv.json has no name yet. Run the setup interview first (ask Claude: 'set me up').")
+    if cv.get("lang", "en") not in LANGS:
+        print(f'Warning: unknown "lang" {cv["lang"]!r}; using English headings. '
+              f'Known: {", ".join(LANGS)}. Set "headings" by hand for other languages.', file=sys.stderr)
+    for key in ("experience", "projects"):
+        sec = cv.get(key) or {}
+        for k in sec.get("order", []) + sec.get("compact", []):
+            if k not in sec.get("items", {}):
+                sys.exit(f'"{key}" lists "{k}" but there is no such entry under "{key}" > "items". '
+                         f'Known entries: {", ".join(sec.get("items", {})) or "none"}.')
+        for k, item in sec.get("items", {}).items():
+            if not item.get("title"):
+                sys.exit(f'"{key}" > "{k}" has no "title".')
+            for u in item.get("use", []) if item.get("library") else []:
+                if u not in item["library"]:
+                    sys.exit(f'"{key}" > "{k}" uses "{u}", which is not in its "library". '
+                             f'Library entries: {", ".join(item["library"])}.')
+            if not isinstance(item.get("bullets", []), list):
+                sys.exit(f'"{key}" > "{k}" > "bullets" must be a list of strings.')
+    for sk in cv.get("skills") or []:
+        if not (isinstance(sk, list) and len(sk) == 2):
+            sys.exit('Each "skills" entry must be a pair: ["Label", "text"].')
+    for e in cv.get("education") or []:
+        if isinstance(e, dict) and not e.get("title"):
+            sys.exit('An "education" entry given as an object needs a "title".')
+    for ex in cv.get("extra") or []:
+        if not ex.get("heading"):
+            sys.exit('Each "extra" section needs a "heading".')
+    fonts = cv.get("font") or {}
+    bad = [k for k in fonts if k not in BUNDLED_FONTS]
+    if bad:
+        sys.exit(f'"font" has unknown keys: {", ".join(bad)}. Use "regular", "bold" and "italic".')
+
+
+def headings_for(cv):
+    return {**LANGS.get(cv.get("lang", "en"), LANGS["en"]), **cv.get("headings", {})}
+
+
+def output_stem(cv):
+    name = os.path.basename(str(cv.get("output") or ""))
+    if name.lower().endswith((".pdf", ".txt")):
+        name = name[:-4]
+    return name or re.sub(r"\W+", "_", cv["name"]).strip("_") + "_CV"
 
 
 def out_dir_for(base_path):
@@ -59,15 +163,108 @@ def out_dir_for(base_path):
     return os.path.join(os.path.dirname(me_dir), "jobs", "cv", "pdf")
 
 
+# ---------- fonts ----------
+
+def cv_strings(cv):
+    """Every piece of text that ends up on the page."""
+    out = [cv["name"], cv.get("headline", ""), cv.get("summary", "")] + list(headings_for(cv).values())
+    out += [x for line in contact_lines(cv) for x in line]
+    for key in ("experience", "projects"):
+        sec = cv.get(key) or {}
+        for k in sec.get("order", []):
+            it = sec["items"][k]
+            out += [it["title"], it.get("when", ""), it.get("years", ""), it.get("summary", "")] + bullets_of(it)
+    out += [t for sk in cv.get("skills") or [] for t in sk]
+    for e in cv.get("education") or []:
+        out += [e] if isinstance(e, str) else [e["title"], e.get("when", "")] + bullets_of(e)
+    for ex in cv.get("extra") or []:
+        out += [ex["heading"]] + list(ex.get("lines", []))
+    return [str(t) for t in out if t]
+
+
+def fits_helvetica(texts):
+    """Helvetica in a PDF is WinAnsi, which is Windows-1252 (covers French, German, Spanish...)."""
+    for t in texts:
+        try:
+            (t + t.upper()).encode("cp1252")
+        except UnicodeEncodeError:
+            return False
+    return True
+
+
+def font_paths(cv):
+    """None for Helvetica, else {"regular": path, "bold": path, "italic": path}."""
+    own = cv.get("font")
+    if own:
+        paths = {k: (p if os.path.isabs(p) else os.path.join(ROOT, p)) for k, p in own.items()}
+        if "regular" not in paths:
+            sys.exit('"font" needs at least a "regular" entry, for example {"regular": "C:/Windows/Fonts/arial.ttf"}.')
+        paths.setdefault("bold", paths["regular"])
+        paths.setdefault("italic", paths["regular"])
+    elif fits_helvetica(cv_strings(cv)):
+        return None
+    else:
+        paths = {k: os.path.join(FONT_DIR, f) for k, f in BUNDLED_FONTS.items()}
+    for p in paths.values():
+        if not os.path.exists(p):
+            sys.exit(f'Font file not found: {p}. Check the "font" setting in cv.json.')
+    return paths
+
+
+_FACES = {}
+
+
+def glyphs_of(path):
+    if path not in _FACES:
+        ttfonts = require("reportlab.pdfbase.ttfonts")
+        _FACES[path] = set(ttfonts.TTFont("probe", path).face.charToGlyph)
+    return _FACES[path]
+
+
+def unsupported_chars(cv):
+    """Characters in the CV that the chosen font cannot draw (they would show as empty boxes)."""
+    paths = font_paths(cv)
+    chars = {c for t in cv_strings(cv) for c in t + t.upper()
+             if not c.isspace() and not unicodedata.category(c).startswith("C")}
+    if paths is None:
+        return []
+    have = [glyphs_of(p) for p in set(paths.values())]
+    return sorted(c for c in chars if any(ord(c) not in g for g in have))
+
+
+def font_advice(chars):
+    shown = " ".join(chars[:12]) + (f" (and {len(chars) - 12} more)" if len(chars) > 12 else "")
+    return (f"These characters cannot be shown by the CV font: {shown}. They would appear as empty boxes. "
+            'Set "font" in me/cv.json to a .ttf font that has them, for example '
+            '{"regular": "C:/Windows/Fonts/arial.ttf"} (add "bold" and "italic" files if you have them).')
+
+
+def register_fonts(cv):
+    paths = font_paths(cv)
+    if paths is None:
+        return dict(HELVETICA)
+    pdfmetrics = require("reportlab.pdfbase.pdfmetrics")
+    ttfonts = require("reportlab.pdfbase.ttfonts")
+    names = {}
+    for key, path in paths.items():
+        names[key] = f"CV-{key}-{zlib.crc32(path.encode('utf-8')):08x}"
+        pdfmetrics.registerFont(ttfonts.TTFont(names[key], path))
+    # Lets <b> and <i> inside a paragraph pick the bold and italic files.
+    pdfmetrics.registerFontFamily(names["regular"], normal=names["regular"], bold=names["bold"],
+                                  italic=names["italic"], boldItalic=names["italic"])
+    return names
+
+
 # ---------- text helpers ----------
 
 LINK_MD = re.compile(r"\[([^\]]+)\]\(([^)]+)\)")
+BOLD_MD = re.compile(r"\*\*(.+?)\*\*")
 URLISH = re.compile(r"^(https?://)?[\w-]+(\.[\w-]+)+(/\S*)?$")
 
 
 def plain(s):
-    """Markdown links -> 'text (url)'-free plain text for the .txt copy."""
-    return LINK_MD.sub(lambda m: m.group(1), s)
+    """Markdown links and **bold** -> plain text for the .txt copy."""
+    return BOLD_MD.sub(r"\1", LINK_MD.sub(lambda m: m.group(1), str(s)))
 
 
 def contact_item(s, accent):
@@ -83,6 +280,7 @@ def contact_item(s, accent):
 
 def markup(s, accent="#0b6fa4"):
     """Escape user text for reportlab, keeping [text](url) links and **bold**."""
+    s = str(s)
     parts, last = [], 0
     for m in LINK_MD.finditer(s):
         parts.append(html.escape(s[last:m.start()], quote=False))
@@ -90,7 +288,7 @@ def markup(s, accent="#0b6fa4"):
         parts.append(f'<link href="{html.escape(url)}" color="{accent}">{html.escape(m.group(1), quote=False)}</link>')
         last = m.end()
     parts.append(html.escape(s[last:], quote=False))
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", "".join(parts))
+    return BOLD_MD.sub(r"<b>\1</b>", "".join(parts))
 
 
 def bullets_of(item):
@@ -106,24 +304,23 @@ def contact_lines(cv):
     return c
 
 
+def compact_parts(r):
+    """(title, when, text) of an earlier role; when and text may be empty."""
+    text = r.get("summary") or (bullets_of(r) or [""])[0]
+    return r["title"], r.get("years") or r.get("when") or "", text
+
+
 # ---------- PDF ----------
 
 def build_pdf(cv, out):
+    require("reportlab")
     from reportlab.lib.colors import HexColor
     from reportlab.lib.pagesizes import A4, LETTER
     from reportlab.lib.styles import ParagraphStyle
     from reportlab.lib.units import mm
     from reportlab.platypus import HRFlowable, KeepTogether, Paragraph, SimpleDocTemplate, Spacer
 
-    fonts = {"regular": "Helvetica", "bold": "Helvetica-Bold", "italic": "Helvetica-Oblique"}
-    if cv.get("font"):  # {"regular": "path.ttf", "bold": "...", "italic": "..."} for non-Latin scripts
-        from reportlab.pdfbase import pdfmetrics
-        from reportlab.pdfbase.ttfonts import TTFont
-        for key, path in cv["font"].items():
-            name = f"CV-{key}"
-            pdfmetrics.registerFont(TTFont(name, os.path.join(ROOT, path) if not os.path.isabs(path) else path))
-            fonts[key] = name
-
+    fonts = register_fonts(cv)
     accent_hex = cv.get("accent", "#0b6fa4")
     ink, muted, accent = HexColor("#1a1a1a"), HexColor("#555555"), HexColor(accent_hex)
     size = cv.get("font_size", 9.2)
@@ -137,19 +334,18 @@ def build_pdf(cv, out):
         "meta": ParagraphStyle("meta", fontName=fonts["italic"], fontSize=8.6, leading=11, textColor=muted),
     }
     st["bul"] = ParagraphStyle("bul", parent=st["body"], leftIndent=10, bulletIndent=0, spaceBefore=1)
-    heads = {**DEFAULT_HEADINGS, **cv.get("headings", {})}
+    heads = headings_for(cv)
     m = lambda s: markup(s, accent_hex)  # noqa: E731
 
     def section(title):
         return [Paragraph(m(title.upper()), st["h"]),
                 HRFlowable(width="100%", thickness=0.6, color=HexColor("#cccccc"), spaceAfter=3)]
 
-    def block(item):
+    def block_parts(item):
         parts = [Paragraph(m(item["title"]), st["role"])]
         if item.get("when"):
             parts.append(Paragraph(m(item["when"]), st["meta"]))
-        parts += [Paragraph(m(b), st["bul"], bulletText="•") for b in bullets_of(item)]
-        return KeepTogether(parts)
+        return parts + [Paragraph(m(b), st["bul"], bulletText="\u2022") for b in bullets_of(item)]
 
     s = [Paragraph(m(cv["name"]), st["name"])]
     if cv.get("headline"):
@@ -168,31 +364,31 @@ def build_pdf(cv, out):
             if not order:
                 continue
             s += section(heads[key])
-            s += [block(items[k]) for k in order if k not in compact]
+            s += [KeepTogether(block_parts(items[k])) for k in order if k not in compact]
             rest = [items[k] for k in order if k in compact]
             if rest:
                 s.append(Paragraph(m(heads["compact"]), st["role"]))
                 for r in rest:
-                    text = r.get("summary") or (bullets_of(r) or [""])[0]
-                    s.append(Paragraph(f"<b>{m(r['title'])}</b>, {m(r.get('years', r.get('when', '')))}: {m(text)}",
-                                       st["bul"], bulletText="•"))
+                    title, when, text = compact_parts(r)
+                    line = f"<b>{m(title)}</b>" + (f", {m(when)}" if when else "") + (f": {m(text)}" if text else "")
+                    s.append(Paragraph(line, st["bul"], bulletText="\u2022"))
         elif key == "skills" and cv.get("skills"):
             s += section(heads["skills"])
             s += [Paragraph(f"<b>{m(label)}:</b> {m(text)}", st["body"]) for label, text in cv["skills"]]
         elif key == "education" and cv.get("education"):
             parts = section(heads["education"])
             for e in cv["education"]:
-                parts.append(block(e) if isinstance(e, dict) else Paragraph(m(e), st["body"]))
+                parts += block_parts(e) if isinstance(e, dict) else [Paragraph(m(e), st["body"])]
             s.append(KeepTogether(parts))
         elif key == "extra":
             for ex in cv.get("extra", []):
                 parts = section(ex["heading"])
-                parts += [Paragraph(m(x), st["bul"], bulletText="•") for x in ex.get("lines", [])]
+                parts += [Paragraph(m(x), st["bul"], bulletText="\u2022") for x in ex.get("lines", [])]
                 s.append(KeepTogether(parts))
 
-    page = LETTER if cv.get("page", "A4").lower() == "letter" else A4
+    page = LETTER if str(cv.get("page", "A4")).lower() == "letter" else A4
     doc = SimpleDocTemplate(out, pagesize=page, leftMargin=17 * mm, rightMargin=17 * mm, topMargin=13 * mm,
-                            bottomMargin=11 * mm, title=f"{cv['name']} CV", author=cv["name"])
+                            bottomMargin=11 * mm, title=f"{cv['name']} CV", author=cv["name"], invariant=1)
     doc.build(s)
     return doc.page
 
@@ -200,11 +396,11 @@ def build_pdf(cv, out):
 # ---------- plain text (for pasting into forms) ----------
 
 def build_txt(cv):
-    heads = {**DEFAULT_HEADINGS, **cv.get("headings", {})}
-    L = [cv["name"]]
+    heads = headings_for(cv)
+    L = [plain(cv["name"])]
     if cv.get("headline"):
-        L.append(cv["headline"])
-    L += [" | ".join(line) for line in contact_lines(cv)]
+        L.append(plain(cv["headline"]))
+    L += [" | ".join(plain(x) for x in line) for line in contact_lines(cv)]
     for key in cv.get("section_order", DEFAULT_ORDER):
         if key == "summary" and cv.get("summary"):
             L += ["", heads["summary"].upper(), plain(cv["summary"])]
@@ -213,17 +409,24 @@ def build_txt(cv):
             if not sec.get("order"):
                 continue
             L += ["", heads[key].upper()]
-            for k in sec["order"]:
+            compact = sec.get("compact", [])
+            for k in [k for k in sec["order"] if k not in compact]:
                 it = sec["items"][k]
                 when = it.get("when") or it.get("years")
                 L += ["", plain(it["title"]) + (f" ({plain(when)})" if when else "")]
                 L += [f"- {plain(b)}" for b in (bullets_of(it) or ([it["summary"]] if it.get("summary") else []))]
+            rest = [sec["items"][k] for k in sec["order"] if k in compact]
+            if rest:
+                L += ["", heads["compact"]]
+                for r in rest:
+                    title, when, text = compact_parts(r)
+                    L.append("- " + plain(title) + (f", {plain(when)}" if when else "") + (f": {plain(text)}" if text else ""))
         elif key == "skills" and cv.get("skills"):
-            L += ["", heads["skills"].upper()] + [f"{a}: {plain(b)}" for a, b in cv["skills"]]
+            L += ["", heads["skills"].upper()] + [f"{plain(a)}: {plain(b)}" for a, b in cv["skills"]]
         elif key == "education" and cv.get("education"):
             L += ["", heads["education"].upper()]
             for e in cv["education"]:
-                L.append(plain(e) if isinstance(e, str) else plain(e["title"]) + (f" ({e['when']})" if e.get("when") else ""))
+                L.append(plain(e) if isinstance(e, str) else plain(e["title"]) + (f" ({plain(e['when'])})" if e.get("when") else ""))
         elif key == "extra":
             for ex in cv.get("extra", []):
                 L += ["", ex["heading"].upper()] + [f"- {plain(x)}" for x in ex.get("lines", [])]
@@ -231,19 +434,21 @@ def build_txt(cv):
 
 
 def main():
+    console_safe()
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("variant", nargs="?", help="variant JSON with overrides for one application")
     ap.add_argument("--base", default=DEFAULT_BASE, help="base CV JSON (default: me/cv.json)")
     a = ap.parse_args()
     cv, _ = resolve(a.base, a.variant)
-    if not cv.get("name") or cv["name"].startswith("TODO"):
-        sys.exit("me/cv.json has no name yet. Run the setup interview first (ask Claude: 'set me up').")
     out_dir = out_dir_for(a.base)
     os.makedirs(out_dir, exist_ok=True)
-    stem = os.path.splitext(cv.get("output") or re.sub(r"\W+", "_", cv["name"]) + "_CV")[0]
+    stem = output_stem(cv)
     pdf = os.path.join(out_dir, stem + ".pdf")
+    bad = unsupported_chars(cv)
+    if bad:
+        print("Warning: " + font_advice(bad), file=sys.stderr)
     pages = build_pdf(cv, pdf)
-    with open(os.path.join(out_dir, stem + ".txt"), "w", encoding="utf-8") as f:
+    with open(os.path.join(out_dir, stem + ".txt"), "w", encoding="utf-8", newline="\n") as f:
         f.write(build_txt(cv))
     print(pdf)
     print(f"pages: {pages}" + ("  (aim for one full page, two at most)" if pages > 1 else ""))

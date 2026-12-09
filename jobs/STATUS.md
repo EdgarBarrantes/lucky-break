@@ -4,6 +4,7 @@
      The tracker (jobs/applications.csv) is the record of applications; this file holds what the tracker can't. -->
 
 Last updated: never
+<!-- write the date as YYYY-MM-DD; you can write the rest of this file in your own language -->
 
 ## In flight
 <!-- Interviews booked, offers, anything with a date. -->

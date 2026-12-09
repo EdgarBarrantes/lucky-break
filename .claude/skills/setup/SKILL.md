@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboarding interview for the lucky-break job-search kit. Chats with the person, imports their existing CV or LinkedIn export, and builds their profile, fact bank, voice notes and a first CV. Use when me/profile.md says setup is not done, or when they ask to set up, redo or update their profile, or share a big batch of new career facts.
+description: Onboarding interview for the lucky-break job-search kit. Chats with the person, imports their existing CV or LinkedIn export, and builds their profile, fact bank, voice notes and a first CV. Use when me/profile.md says setup is not done, or when they ask to set up, redo or update their profile, or share a big batch of new career facts. The person may write in any language; answer in theirs.
 ---
 
 # Setup: from a chat to a fact bank and a first CV
@@ -9,7 +9,7 @@ Paths are relative to the person's lucky-break repository (the folder with `me/p
 
 Aim: a usable base CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
 
-Before starting, read `kit/playbook/setup-interview.md` (question bank and how to write facts) and look at `examples/maya/me/` for what finished files look like.
+Before starting, read `kit/playbook/setup-interview.md` (question bank and how to write facts) and look at the example closest to the person's field and language in `examples/` (for instance `examples/maya/me/`) for what finished files look like. Talk to the person in their own language from your first message, and ask the questions in it.
 
 ## How to run the interview
 
@@ -22,19 +22,20 @@ Before starting, read `kit/playbook/setup-interview.md` (question bank and how t
 ## Phases
 
 ### 0. Ground rules (one message)
-- Check the repository is private (`git remote -v`, and if possible the GitHub visibility). If it's public, warn them: it will hold personal data.
-- `pip install -r requirements.txt` if `reportlab` is missing.
+- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` (`git remote -v`, `gh repo view --json visibility`). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push.
+- Python packages: `pip install -r requirements.txt` if `reportlab` or `pypdf` is missing (`python3 -m pip ...`, or `py -m pip ...` on Windows, where the command is `python` or `py` instead of `python3`). If Python is not available, carry on with the interview and the files, and say that the PDF step needs Python.
+- Languages: detect the language they write in and the language(s) their CVs and applications will be in, and confirm both in one question. Write them into "How Claude works with me" in `me/profile.md` ("Language Claude talks to me in", "Language(s) for CVs and applications"). If they need CVs in two languages, plan one base CV per language (phase 7).
 - Tell them what will happen: import what they have, a short interview, then a first CV.
 
 ### 1. Import what exists (fastest path)
-Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Read everything you get. Draft:
+Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Draft:
 - `me/profile.md` identity lines.
 - One fact per role, project, award or notable thing in `me/facts.md`, all with `status: check` (you drafted them).
 - A list of what's unclear or missing, to ask in phase 3.
 If they have nothing, skip to phase 2 and build from the conversation.
 
 ### 2. Targets and logistics
-Fill "Work rights", "What I'm looking for", "Never say publicly" and "How Claude works with me" in `me/profile.md`. Cover: target titles (offer 2 or 3 options based on their history), work setup and cities, employment types, pay floor and target, urgency, right to work and sponsorship, notice period, anything that must stay off public pages.
+Fill "Work rights", "What I'm looking for", "Never say publicly" and "How Claude works with me" in `me/profile.md`. Cover: target titles (offer 2 or 3 options based on their history), work setup and cities, employment types, pay floor and target, urgency, right to work and sponsorship, notice period, anything that must stay off public pages, CV paper size.
 For pay, if they don't know their market, say you'll research it per application, and record their floor.
 
 ### 3. Walk through the work
@@ -45,7 +46,7 @@ For each role, newest first (older or less relevant roles get less time):
 Each answer becomes a fact (or improves one). Write the `cv` bullet and `story` for each.
 
 ### 4. Everything else
-Education, certifications, languages, side projects, volunteering, awards, talks, publications. Anything they're proud of that isn't on a CV yet. Also what they never want mentioned (`status: private`, and a line in "Never say publicly").
+Education, certifications, licences and registrations (exact names, registering body, dates; essential in regulated jobs such as nursing, teaching, trades, law or driving), languages and levels, side projects, volunteering, awards, talks, publications. Anything they're proud of that isn't on a CV yet. Also what they never want mentioned (`status: private`, and a line in "Never say publicly").
 
 ### 5. Voice
 Ask for one or two things they wrote and liked (a message, a cover letter, a post), and which phrases make them cringe. Fill `me/voice.md`.
@@ -54,12 +55,16 @@ Ask for one or two things they wrote and liked (a message, a cover letter, a pos
 Draft their standing form answers in `me/profile.md`: location, right to work, sponsorship, availability, salary rule, how they heard about roles (if they have a default), pronouns only if they want. Confirm them in one batch.
 
 ### 7. First CV
-- Build `me/cv.json` from the facts (shape: `examples/maya/me/cv.json`): headline from their top target title, a 3 to 4 sentence summary, roles newest first with 2 to 4 bullets each (best first), older roles compacted, skills grouped, education.
-- `python3 kit/scripts/cv.py` then `python3 kit/scripts/check.py`. Fix what's flagged. Read the result as a recruiter skimming for ten seconds and improve the top third.
+- Build `me/cv.json` from the facts (shape: `examples/maya/me/cv.json`; also look at the example closest to their field and language in `examples/`): headline from their top target title, a 3 to 4 sentence summary, roles newest first with 2 to 4 bullets each (best first), older roles compacted, skills grouped, education.
+- Fit it to their field, not to software: for regulated or non-software work follow "Other fields" in `kit/playbook/cv.md` (licences and registrations near the top, certifications with dates, honest scope such as shift patterns, ward or class size, no "Projects" if the field doesn't use it, Education higher for new graduates and regulated professions, career changers and returners with gaps stated plainly and truthfully). No invented content: all of it from the facts.
+- Copy the paper size from the profile into cv.json `"page"`: `"Letter"` for US and Canada, `"A4"` elsewhere (the default guess if they didn't say).
+- Set `"lang"` in cv.json (`"en"`, `"es"`, `"fr"` or `"de"`) to the CV's language; this sets the section headings in the PDF, the text copy and the checker. For another language, set every heading by hand in `"headings"`. Scripts such as Chinese, Japanese, Arabic or Hebrew need a font file named in `"font"` (see `kit/playbook/cv.md`). Local conventions (photo, personal details, length, letter): `kit/playbook/languages.md`; follow the person and the posting over it.
+- If they need CVs in a second language, make `me/cv.<code>.json` (for example `me/cv.es.json`) with its own `"output"` and `"lang"`, and build it with `--base me/cv.<code>.json`.
+- `python3 kit/scripts/cv.py` then `python3 kit/scripts/check.py` (add `--base me/cv.<code>.json` for another base). Fix what's flagged. Read the result as a recruiter skimming for ten seconds and improve the top third.
 - Share the PDF with them and ask for corrections. Corrections to facts go to `me/facts.md` too.
 
 ### 8. Done
 - Set `setup: done` in `me/profile.md`. Write `jobs/STATUS.md` (decisions made, next moves).
 - Run `python3 kit/scripts/facts.py --lint`.
-- Commit and push.
+- Commit, and push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
 - Offer the next step: run `scout` for openings, or `apply` if they have a link. Mention they can share a job link any time, and that every new fact they mention will be saved.

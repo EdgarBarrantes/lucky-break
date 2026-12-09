@@ -15,8 +15,8 @@ Senior Backend Engineer, Parcelwise (Mar 2021 to Present, Lisbon)
 Backend Engineer, Kestrel Health (Jan 2018 to Feb 2021, Porto)
 - Built the clinic appointment booking API (Django, PostgreSQL) and its HL7 FHIR integrations with two hospital systems, with GDPR-compliant access logging.
 
-Web Developer, Brightcode (2015 to 2018)
-- client websites and small web apps in PHP and JavaScript.
+Earlier roles
+- Web Developer, Brightcode, 2015 to 2018: client websites and small web apps in PHP and JavaScript.
 
 PROJECTS
 

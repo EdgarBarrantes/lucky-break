@@ -1,6 +1,6 @@
 {
   "name": "lucky-break",
-  "description": "lucky-break: a job-search kit run by Claude",
+  "description": "lucky-break: a job-search kit run by Claude, that talks to you in your language",
   "owner": { "name": "Edgar Barrantes", "url": "https://edgar.barrantes.dev" },
   "plugins": [
     {

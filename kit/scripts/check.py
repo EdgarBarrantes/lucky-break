@@ -3,11 +3,12 @@
 Usage:
     python3 kit/scripts/check.py                         # base CV
     python3 kit/scripts/check.py jobs/cv/acme.json       # a variant (build it first with cv.py)
-    python3 kit/scripts/check.py --base examples/maya/me/cv.json examples/maya/jobs/cv/northwind.json
+    python3 kit/scripts/check.py --base examples/maya/me/cv.json examples/maya/jobs/cv/tidewater.json
 
 Extracts the PDF's text (pdftotext if installed, else pypdf) and reports:
   - page count, and a mostly empty last page
-  - standard headings present, in order
+  - standard headings present, in order (in the CV's "lang", see cv.py)
+  - characters the PDF font cannot show (they would print as empty boxes)
   - characters some parsers mangle (em/en dashes, curly quotes)
   - contact details present as text
   - the variant's "keywords" (the posting's must-have terms): present, and in the top third?
@@ -18,32 +19,37 @@ Exit code 0 = pass, 1 = fix the flagged items.
 import argparse
 import os
 import re
+import shutil
 import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from cv import DEFAULT_BASE, DEFAULT_HEADINGS, DEFAULT_ORDER, contact_lines, out_dir_for, resolve  # noqa: E402
+from cv import (DEFAULT_BASE, DEFAULT_ORDER, console_safe, contact_lines, font_advice, headings_for,  # noqa: E402
+                out_dir_for, output_stem, require, resolve, unsupported_chars)
 
 BAD_CHARS = {"—": "em dash", "–": "en dash", "“": "curly quote", "”": "curly quote",
              "‘": "curly apostrophe", "’": "curly apostrophe"}
 
 
 def pdf_text(path):
-    try:
-        return subprocess.run(["pdftotext", "-layout", path, "-"], capture_output=True, text=True, check=True).stdout
-    except (FileNotFoundError, subprocess.CalledProcessError):
-        from pypdf import PdfReader
-        return "\f".join(p.extract_text() or "" for p in PdfReader(path).pages)
+    if shutil.which("pdftotext"):
+        try:
+            return subprocess.run(["pdftotext", "-layout", "-enc", "UTF-8", path, "-"], capture_output=True,
+                                  encoding="utf-8", errors="replace", check=True).stdout
+        except (OSError, subprocess.CalledProcessError):
+            pass
+    reader = require("pypdf").PdfReader(path)
+    return "\f".join(p.extract_text() or "" for p in reader.pages)
 
 
 def main():
+    console_safe()
     ap = argparse.ArgumentParser()
     ap.add_argument("variant", nargs="?")
     ap.add_argument("--base", default=DEFAULT_BASE)
     a = ap.parse_args()
     cv, variant = resolve(a.base, a.variant)
-    stem = os.path.splitext(cv.get("output") or re.sub(r"\W+", "_", cv["name"]) + "_CV")[0]
-    pdf = os.path.join(out_dir_for(a.base), stem + ".pdf")
+    pdf = os.path.join(out_dir_for(a.base), output_stem(cv) + ".pdf")
     if not os.path.exists(pdf):
         sys.exit(f"{pdf} not found: build it first with kit/scripts/cv.py")
     text = pdf_text(pdf)
@@ -60,7 +66,7 @@ def main():
             print(f"  Last page has only {len(last)} lines: tighten to one page, or fill two")
             ok = False
 
-    heads = {**DEFAULT_HEADINGS, **cv.get("headings", {})}
+    heads = headings_for(cv)
     expected = []
     for key in cv.get("section_order", DEFAULT_ORDER):
         if key in ("experience", "projects") and not (cv.get(key) or {}).get("order"):
@@ -78,6 +84,18 @@ def main():
     order_ok = found == expected
     print(f"Headings: {' > '.join(found)}" + ("" if order_ok else f"  <-- expected {' > '.join(expected)}"))
     ok &= order_ok
+
+    for key in ("experience", "projects"):
+        sec = cv.get(key) or {}
+        if any(k in sec.get("order", []) for k in sec.get("compact", [])) and heads["compact"] not in text:
+            print(f'  Label "{heads["compact"]}" for the short earlier roles is missing from the PDF')
+            ok = False
+
+    missing_glyphs = unsupported_chars(cv)
+    print("Characters the font cannot show: " + ("none" if not missing_glyphs else "YES"))
+    if missing_glyphs:
+        print("  " + font_advice(missing_glyphs))
+        ok = False
 
     bad = sorted({name for ch, name in BAD_CHARS.items() if ch in text})
     print("Risky characters: " + (", ".join(bad) if bad else "none"))
@@ -106,8 +124,9 @@ def main():
     if criteria:
         print("Criteria (is there quotable evidence?):")
         for c in criteria:
-            hits = [e for e in c.get("evidence", []) if e.lower() in flat]
-            print(f"  [{'meets' if hits else 'NO EVIDENCE'}] {c['criterion']}" + (f'  <- "{hits[0]}"' if hits else ""))
+            evidence = c.get("evidence", [])
+            hits = [e for e in ([evidence] if isinstance(evidence, str) else evidence) if e.lower() in flat]
+            print(f"  [{'meets' if hits else 'NO EVIDENCE'}] {c.get('criterion', '?')}" + (f'  <- "{hits[0]}"' if hits else ""))
             ok &= bool(hits)
 
     print("RESULT: " + ("pass" if ok else "fix the flagged items"))

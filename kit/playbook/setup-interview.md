@@ -2,6 +2,12 @@
 
 Pick from these; don't ask them all. Small batches, most useful first. Skip what the imported CV already answers clearly.
 
+Ask in the person's language; the bank below is in English only because the kit is. Translate the questions naturally, and store their answers in their language (keep the field keys and the `setup:` line in English).
+
+## Languages (ask first, in one question if you can)
+0a. Which language should I talk to you in? (Detect it from how they write and confirm.)
+0b. Which language(s) will your CVs and applications be in? Do you need CVs in more than one? (If two or more, plan one base CV per language, see `cv.md`.)
+
 ## Targets and logistics
 1. Which job titles would you be happy to see on an offer? Which would you take to get income soon?
 2. Remote, hybrid or on-site? Which cities? How much travel is fine?
@@ -30,8 +36,8 @@ Pick from these; don't ask them all. Small batches, most useful first. Skip what
 21. Praise you got (reviews, recommendations, awards) that you'd be happy to have quoted.
 
 ## Everything else
-22. Education, certifications, licences (with years only if you want them shown).
-23. Languages and levels.
+22. Education, certifications, licences and registrations (with years only if you want them shown; for regulated jobs, the exact name and registering body).
+23. Languages and levels (CEFR A1 to C2 if they know it, or their own words).
 24. Side projects, volunteering, talks, writing, open source, competitions.
 25. Gaps in your history and how you'd like them described.
 
@@ -55,7 +61,8 @@ One section per thing, id in kebab-case:
 - story: New hires kept asking the same 30 questions. I wrote them down and built the plan around them. Learned to measure before changing things.
 ```
 
-- `tags` are the words a posting would use: tools, skills, domains, soft skills. They drive search, so be generous.
+- `tags` are the words a posting would use: tools, skills, domains, soft skills. They drive search, so be generous. Include the terms in each language the person will apply in (for example `onboarding, incorporación, accueil des nouveaux`).
 - `fact` is the plain truth with context; `cv` is the polished bullet; `story` is the interview version.
 - Things they said: `confirmed`. Things you drafted from a document or inferred: `check` until they confirm. True but not for public use: `private`.
+- Fields for people outside software: shift pattern, ward or class size, caseload and licence names are honest scope; put them in `fact` and `numbers`.
 - Extra fields are fine (`answer:` for a reusable form answer, `public:` for how to phrase it publicly).

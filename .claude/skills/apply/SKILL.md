@@ -1,11 +1,11 @@
 ---
 name: apply
-description: Handle a job opening end to end for the lucky-break kit. Reads the posting, checks eligibility, gives an honest fit verdict, adds it to the tracker, and prepares the application (tailored CV, form answers, optional cover letter), filling the form in the browser if possible and stopping before Submit. Use when the person shares a job link or posting, or says they want to apply somewhere.
+description: Handle a job opening end to end for the lucky-break kit. Reads the posting, checks eligibility, gives an honest fit verdict, adds it to the tracker, and prepares the application (tailored CV, form answers, optional cover letter), filling the form in the browser if possible and stopping before Submit. Use when the person shares a job link or posting, or says they want to apply somewhere. The person may write in any language.
 ---
 
 # Apply: a job link arrives
 
-Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you haven't this session. Rules for forms, letters, salary and recruiters: `kit/playbook/applying.md`.
+Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). Reply in the person's language; write the CV, answers and letter in the posting's language unless the profile says otherwise (`CLAUDE.md`, "Language"; conventions in `kit/playbook/languages.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you haven't this session. Rules for forms, letters, salary and recruiters: `kit/playbook/applying.md`.
 
 ## 1. Read the posting
 - WebFetch first. Pages that need JavaScript or a sign-in (LinkedIn, some Ashby or Workday pages) need a browser tool; if none is available, ask them to paste the text.
@@ -15,7 +15,7 @@ Paths are relative to the person's lucky-break repository (the folder with `me/p
 - Check against `me/profile.md`: location and right to work, work setup, employment type, pay floor, deal-breakers. Note time-zone overlap demands.
 - Run `python3 kit/scripts/facts.py --file jobs/postings/<file>.md` to see what evidence exists.
 - Give a verdict in a few lines: why it fits, real gaps (be honest), pay if listed, the hiring process if stated, and a recommendation (apply now, apply with caveats, skip).
-- Add it to the tracker as a prospect if they're not applying right away: `python3 kit/scripts/tracker.py prospect add ...` (`--added-by "me (chat)"` for links they brought). If the profile names a Google Sheet, update that instead.
+- Add it to the tracker as a prospect if they're not applying right away: `python3 kit/scripts/tracker.py prospect add --company ... --role ... --link ... --added-by "me (chat)"` for links they brought. If the profile names a Google Sheet, update that instead.
 
 ## 3. Prepare the application (when they want to apply)
 1. **CV**: run the `cv` skill to make `jobs/cv/<company>.json` and the PDF. Never skip tailoring; generic CVs lose at the first screen.
@@ -31,10 +31,10 @@ Paths are relative to the person's lucky-break repository (the folder with `me/p
 - No browser tool: give them the answers in a copy-ready block, and the CV file.
 
 ## 5. After they submit
-- `python3 kit/scripts/tracker.py add --company ... --role ... --link ... --cv <variant> --status Applied --next "..." --next-date YYYY-MM-DD --note "<process, key answers, salary given>"`.
+- `python3 kit/scripts/tracker.py add --company ... --role ... --link ... --source ... --location ... --cv <variant> --status Applied --next "..." --next-date YYYY-MM-DD --note "<process, key answers, salary given>"` (dates are always `YYYY-MM-DD`; if it was a prospect, `add` marks it Applied).
 - Next step: with a named contact, a follow-up about 2 weeks out if there's something new to say; for job forms and general inboxes, "Mark No reply if nothing by <about 4 weeks out>".
-- Update `jobs/STATUS.md`, commit and push.
+- Update `jobs/STATUS.md` and commit; push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
 
 ## Later stages
-- A reply comes in: update the status (`First call`, `Interviewing`, `Offer`; endings in `kit/playbook/applying.md`), draft the reply in their voice, and offer the `prep` skill for any call.
+- A reply comes in: update the status (`tracker.py update --company ... --status "First call"`, then `Interviewing` or `Offer`; endings in `kit/playbook/applying.md`), draft the reply in their voice, and offer the `prep` skill for any call.
 - A rejection: mark it, then write two or three lines in `me/lessons.md` on the likely reason and what changes. One rejection says little; patterns say a lot.

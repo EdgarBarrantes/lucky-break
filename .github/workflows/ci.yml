@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    # Copies made from the template skip this, so they do not use their owner's Actions minutes.
+    if: github.repository == 'EdgarBarrantes/lucky-break'
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install -r requirements.txt
+      - run: python kit/tests/run.py
+      - name: No em or en dashes outside check.py and the tests
+        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
+        run: |
+          if git grep -nI -e "$(printf '\xe2\x80\x94')" -e "$(printf '\xe2\x80\x93')" -- . ':!kit/scripts/check.py' ':!kit/tests' ':!*.pdf'; then
+            echo "Found em or en dashes (listed above). Use commas, colons or 'to' instead."
+            exit 1
+          fi

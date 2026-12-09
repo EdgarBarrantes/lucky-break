@@ -1,7 +1,7 @@
 # Profile
 
 <!-- Claude fills this in during setup; edit it freely. Everything here counts as true and wins over any other source.
-     Leave a line blank if it doesn't apply. -->
+     Leave a line blank if it doesn't apply. The labels stay in English; your answers can be in any language. -->
 
 setup: not started
 <!-- not started | in progress | done -->
@@ -47,3 +47,6 @@ setup: not started
 <!-- csv = jobs/applications.csv and jobs/prospects.csv; or "google-sheet <sheet id>" if the Google Sheets connector is set up -->
 - Browser Claude can use to fill forms (Claude in Chrome, built-in browser, none):
 - CV paper size (A4 or Letter):
+- Language Claude talks to me in:
+- Language(s) for CVs and applications:
+<!-- more than one is fine, for example "Spanish and English"; Claude keeps one base CV per language -->

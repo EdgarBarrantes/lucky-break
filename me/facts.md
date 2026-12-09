@@ -8,6 +8,8 @@ Rules:
 - `numbers`: only real ones. No number is fine; a made-up one is not.
 - `tags`: the words a job posting would use for this (skills, tools, domains, soft skills).
 
+You can write facts in your own language. The field names below (`when`, `where`, `tags`, `status`, `fact`, `cv`, `story`, `numbers`) and the status words stay in English because the scripts read them. Add tags in each language you will apply in.
+
 Fields: `when`, `where`, `tags`, `status`, `fact` (what happened, plainly), `cv` (a ready bullet), `story` (the interview version: situation, what you did, what changed, what you learned), `numbers`.
 
 <!-- Example (copy the shape, delete this comment):

@@ -8,7 +8,7 @@
 
 ## Rules
 - One tailored variant per application. The headline mirrors the posting's title where true.
-- Order: Summary, Experience, (Projects), Skills, Education, then extras (certifications, languages, publications) as the field expects. Career changers or new graduates can put Projects or Education higher.
+- Order: Summary, Experience, (Projects), Skills, Education, then extras (certifications, languages, publications) as the field expects. Career changers or new graduates can put Projects or Education higher. For fields that differ a lot, see "Other fields" below.
 - The summary and first role carry the posting's must-haves. Check with `keywords` in the variant.
 - Each bullet: action + what it was for + how (tools, methods), in the posting's words. Lead each role with its most relevant bullet for this posting.
 - Honest scope beats invented metrics: "a team of eight", "200 workshop participants", "used by about a thousand developers". No number is fine. A polished, metric-stuffed CV reads as AI-written, and every number gets asked about.
@@ -18,6 +18,23 @@
 - File name `<Name>_CV_<Company>.pdf`.
 - The CV must match LinkedIn and any public site. Screeners cross-check.
 - Every claim comes from `me/facts.md`. Reword and reorder freely; never add.
+
+## Other fields (not software)
+The structure above fits any field, but the content does not. Look at the example closest to the person's field and language in `examples/`, and ask what a hiring manager in their field looks for first.
+- **Licences and registrations near the top** where the field requires them (nursing, teaching, trades, law, driving, security, childcare, food handling, and similar): the exact name, the registering body or country if it matters, the number only if the person wants it shown, and the dates. Put them in the contact area, the summary or a short block under it, whichever the field's CVs do. Nobody in a regulated job gets read without them.
+- **Certifications with dates**, including renewals and expiry where relevant (first aid, forklift, a safety card, a language exam).
+- **Honest scope instead of metrics.** Shift patterns, ward or unit size, number of beds, class size and age group, caseload, covers or tables served, size of crew or fleet, budget handled, number of customers per day. These are real numbers the person knows; ask for them.
+- **Leave out "Projects"** when the field does not use it. Use the space for training, placements, volunteering or professional memberships if the field values them.
+- **Education placement.** Regulated professions and new graduates often put Education and placements (clinical, teaching practice, apprenticeship) high, above or right after the summary. Experienced people put it after Experience.
+- **Career changers.** Lead with the transferable evidence, say plainly in the summary what they are moving to and why, and name the training that backs it. Do not hide the old field or dress it up as the new one.
+- **Returners and gaps.** State a gap plainly and truthfully in one line (caring for family, illness, study, travel, relocation, redundancy), only as much as the person is happy to share, and follow with what they did or kept up. Never stretch dates to hide a gap. Formats, dates and whether to mention it at all vary by country: `languages.md`.
+
+## Language and headings
+- `"lang"` at the top level of cv.json sets the section headings in the PDF, the text copy and the checker: `"en"` (default), `"es"`, `"fr"`, `"de"`. Set it from the language the CV is written in.
+- `"headings"` overrides single headings and wins over `"lang"`. It is also how any other language is supported today: set every heading by hand, for example `"headings": {"summary": "...", "experience": "...", "projects": "...", "skills": "...", "education": "...", "compact": "..."}`.
+- Someone who needs two languages keeps one base CV per language (`me/cv.json`, `me/cv.es.json`, each with its own `"output"` and `"lang"`) and builds with `--base`: `python3 kit/scripts/cv.py --base me/cv.es.json jobs/cv/<company>.json`, then `check.py` with the same arguments. Variants are written in the language of the base they are built on.
+- Names with characters outside Western European alphabets (Polish, Greek, Cyrillic and others) work automatically with a bundled font. Scripts such as Chinese, Japanese, Arabic or Hebrew need a font file that has those characters: name it in cv.json as `"font": {"regular": "path/to/Font-Regular.ttf", "bold": "path/to/Font-Bold.ttf", "italic": "path/to/Font-Italic.ttf"}`.
+- Country conventions (photo, date of birth, length, letter, language levels) are in `languages.md`. Keywords in the posting's own language matter as much as in English.
 
 ## Variant JSON (overrides only)
 ```json

@@ -1,8 +1,8 @@
 {
   "name": "lucky-break",
   "displayName": "lucky-break",
-  "version": "0.1.0",
-  "description": "A job-search kit run by Claude: an onboarding interview builds your fact bank, then tailored CVs, applications, a tracker, scouting and interview prep, all from true facts.",
+  "version": "0.2.0",
+  "description": "A job-search kit run by Claude: an onboarding interview builds your fact bank, then tailored CVs, applications, a tracker, scouting and interview prep, all from true facts. Talks to you in your language; CV headings in English, Spanish, French and German.",
   "author": { "name": "Edgar Barrantes", "url": "https://edgar.barrantes.dev" },
   "homepage": "https://github.com/EdgarBarrantes/lucky-break",
   "repository": "https://github.com/EdgarBarrantes/lucky-break",
