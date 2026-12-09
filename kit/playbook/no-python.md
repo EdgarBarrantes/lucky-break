@@ -4,28 +4,29 @@ Many Windows and Mac computers have no Python. The person must still get a CV th
 
 ## When the CV is due and Python is missing
 1. Write the CV yourself as one HTML file, `jobs/cv/pdf/<Name>_CV.html` (a variant: `<Name>_CV_<Company>.html`), from `me/cv.json` (or the variant merged over it). Same section order and headings as the PDF (`"lang"` or `"headings"`, see `cv.md`), same facts, nothing added.
-2. Open it for them: Windows `start "" file`, macOS `open file`, Linux `xdg-open file`.
-3. Say: "I have opened your CV in your browser. To save it as a PDF: press Ctrl+P (Cmd+P on a Mac) and choose Save as PDF." Say "I have opened" only if the command worked; otherwise say where the file is (as in `CLAUDE.md`, "Language") and give the Ctrl+P sentence.
+2. Open it for them: Windows `cmd /c start "" "<file>"`, macOS `open "<file>"`, Linux `xdg-open "<file>"`.
+3. Say: "I have opened your CV in your browser. To save it as a PDF: press Ctrl+P (Cmd+P on a Mac), choose Save as PDF and save it in the same folder." Say "I have opened" only if the command succeeded; otherwise say where the file is (as in `CLAUDE.md`, "Language") and give the Ctrl+P sentence.
 4. Review it by reading it against the checklist in `cv.md` ("Self-review"), because `check.py` cannot run.
-5. A letter is the same method: one page, the name and contact line on top, the text in paragraphs, saved as `jobs/cv/pdf/<Name>_Letter_<Company>.html` (use the word for "letter" in the posting's language).
+5. A letter is the same method: one page, the name and contact line on top, the text in paragraphs, saved as `jobs/cv/pdf/<Name>_<word for letter>_<Company>.html` (words: `applying.md`). Also keep the letter text in `jobs/postings/<company>-letter.txt`, as `applying.md` says.
 
-The tracker and the fact search also need Python. Without it, edit the two CSV files and read `me/facts.md` directly. Say nothing about that.
+The tracker and the fact search also need Python. Without it, edit the two CSV files (`jobs/applications.csv`, `jobs/prospects.csv`) and read `me/facts.md` directly. Say nothing about that.
+A `python3` that prints nothing useful or opens the Windows Store counts as Python missing.
 
 ## The one offer
-After they have their CV, say once: a free program called Python would let you make the PDF directly and check it automatically. If a standard installer is available (Windows: `winget install -e --id Python.Python.3.12`), offer to run it, and run it only after they say yes. Otherwise say in one plain sentence that it is on python.org/downloads. Write `offered: install Python (YYYY-MM-DD)` under Decisions in `jobs/STATUS.md` and never mention it again unless they ask.
+After they have their CV, say once: a free program called Python would let you make the PDF directly and check it automatically. Offer it only where you can run an installer after their yes (Windows: `winget install -e --id Python.Python.3.12 --accept-package-agreements --accept-source-agreements`); afterwards a new chat is needed, so tell them to open one. Where you cannot, say nothing about Python. Write `offered: install Python (YYYY-MM-DD)` under Decisions in `jobs/STATUS.md` and never mention it again unless they ask.
 
 ## HTML skeleton
-Fill it in. One column, system fonts, no images, no scripts, no external files. Set `lang` to the CV's language. Page size: `A4`, or `Letter` for the US and Canada (the profile's paper size). Leave out sections that are empty.
+Fill it in. One column, system fonts, no images, no scripts, no external files. Set `lang` to the CV's language. Page size: `A4`, or `Letter` for the US and Canada (the profile's paper size). `<title>` is the file name without `.html` (so the saved PDF gets that name). Leave out sections that are empty.
 
 ```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Name CV</title>
+<title>Name_CV</title>
 <style>
-@page { size: A4; margin: 14mm 17mm 12mm 17mm; }
-body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #1a1a1a; margin: 0 auto; max-width: 170mm; }
+@page { size: A4; margin: 0; }
+body { font-family: Arial, Helvetica, sans-serif; font-size: 10pt; line-height: 1.35; color: #1a1a1a; margin: 0; padding: 14mm 17mm 12mm 17mm; }
 h1 { font-size: 20pt; margin: 0; }
 .tag { color: #0b6fa4; font-size: 10.5pt; margin: 2px 0; }
 .contact { color: #555; font-size: 9pt; margin: 2px 0 6px; }
@@ -58,4 +59,4 @@ li, h3 { page-break-inside: avoid; }
 </html>
 ```
 
-Order: summary, experience, projects, skills, education, then extra sections, as in `cv.json`. For a letter, drop the sections: name and contact line, then the paragraphs, with `font-size: 11pt` and wider margins (`@page` margin 20mm 24mm). Escape `&`, `<` and `>` in the text. No em dashes, en dashes or curly quotes.
+Order: summary, experience, projects, skills, education, then extra sections, as in `cv.json`. For a letter, drop the sections: name and contact line, then the paragraphs, with `font-size: 11pt` and wider body padding (20mm 24mm). Escape `&`, `<` and `>` in the text. No em dashes, en dashes or curly quotes.

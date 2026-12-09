@@ -10,7 +10,7 @@ Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, 
 
 - Einen bezahlten Claude-Tarif, der [Claude Code](https://claude.com/claude-code) enthält.
 - Etwa 30 Minuten für das erste Gespräch. Dein aktueller Lebenslauf oder ein LinkedIn-PDF-Export hilft, aber du kannst auch ohne beides anfangen.
-- Python auf deinem Computer, um das PDF deines Lebenslaufs zu erstellen. Claude installiert die zwei kleinen Pakete, die es dafür braucht, selbst. Fehlt Python selbst, sagt Claude dir Bescheid; es ist ein kostenloser Download auf python.org.
+- Python auf deinem Computer, um das PDF deines Lebenslaufs zu erstellen. Claude installiert die zwei kleinen Pakete, die es dafür braucht, selbst. Fehlt Python selbst, erstellt Claude deinen Lebenslauf trotzdem (er öffnet sich in deinem Browser, wo du ihn als PDF speichern kannst) und kann anbieten, Python für dich zu installieren.
 - Ein kostenloses GitHub-Konto (github.com), aber nur für den zweiten Weg unten.
 
 Du musst nicht programmieren können.

@@ -10,7 +10,7 @@ Lo creé durante mi propia búsqueda de empleo en 2026. Me ayudó a conseguir un
 
 - Un plan de pago de Claude que incluya [Claude Code](https://claude.com/claude-code).
 - Unos 30 minutos para la primera conversación. Tu CV actual o una exportación de LinkedIn en PDF ayudan, pero puedes empezar sin ellos.
-- Python en tu ordenador, para generar el PDF de tu CV. Claude instala por su cuenta los dos paquetes pequeños que necesita. Si falta Python, Claude te lo dice; es una descarga gratuita en python.org.
+- Python en tu ordenador, para generar el PDF de tu CV. Claude instala por su cuenta los dos paquetes pequeños que necesita. Si falta Python, Claude te hace el CV igualmente (se abre en tu navegador, donde puedes guardarlo como PDF) y puede ofrecerse a instalar Python por ti.
 - Una cuenta gratuita de GitHub (github.com), pero solo para la segunda vía de más abajo.
 
 No hace falta saber programar.

@@ -10,7 +10,7 @@ J'ai créé ce kit pendant ma propre recherche d'emploi en 2026. Il m'a aidé à
 
 - Un abonnement payant à Claude qui inclut [Claude Code](https://claude.com/claude-code).
 - Environ 30 minutes pour la première conversation. Votre CV actuel ou un export PDF de LinkedIn aide, mais vous pouvez commencer sans.
-- Python sur votre ordinateur, pour fabriquer le PDF de votre CV. Claude installe lui-même les deux petits paquets nécessaires. Si Python lui-même manque, Claude vous le dit ; c'est un téléchargement gratuit sur python.org.
+- Python sur votre ordinateur, pour fabriquer le PDF de votre CV. Claude installe lui-même les deux petits paquets nécessaires. Si Python lui-même manque, Claude fabrique quand même votre CV (il s'ouvre dans votre navigateur, où vous pouvez l'enregistrer en PDF) et peut proposer d'installer Python pour vous.
 - Un compte GitHub gratuit (github.com), mais seulement pour la deuxième voie ci-dessous.
 
 Pas besoin de savoir programmer.

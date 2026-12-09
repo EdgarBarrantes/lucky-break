@@ -38,6 +38,41 @@ def fold(s):
     return "".join(c for c in s if not unicodedata.combining(c))
 
 
+# Month names (accents folded) for the languages that write them in lower case; see cv.md.
+MONTHS = {
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre setiembre octubre noviembre diciembre",
+    "fr": "janvier fevrier mars avril mai juin juillet aout septembre octobre novembre decembre",
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
+    "pt": "janeiro fevereiro marco abril maio junho julho agosto setembro outubro novembro dezembro",
+    "nl": "januari februari maart april mei juni juli augustus september oktober november december",
+}
+DATE_KEYS = ("when", "years", "dates")
+
+
+def date_fields(node):
+    """Every date field (when, years, dates) anywhere in the CV content."""
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k in DATE_KEYS and isinstance(v, str):
+                yield v
+            else:
+                yield from date_fields(v)
+    elif isinstance(node, list):
+        for v in node:
+            yield from date_fields(v)
+
+
+def capitalised_months(cv):
+    """Capitalised month names in date fields, for the languages that write months in lower case."""
+    months = set(MONTHS.get(cv.get("lang", "en"), "").split())
+    found = []
+    for field in date_fields(cv):
+        for word in re.findall(r"[^\W\d_]+", field):
+            if word[0].isupper() and fold(word) in months and word not in found:
+                found.append(word)
+    return found
+
+
 def pdf_text(path):
     if shutil.which("pdftotext"):
         try:
@@ -135,6 +170,11 @@ def main():
             hits = [e for e in ([evidence] if isinstance(evidence, str) else evidence) if fold(e) in flat]
             print(f"  [{'meets' if hits else 'NO EVIDENCE'}] {c.get('criterion', '?')}" + (f'  <- "{hits[0]}"' if hits else ""))
             ok &= bool(hits)
+
+    caps = capitalised_months(cv)
+    if caps:
+        print("Warning: months are lower case in this language; in the dates write " +
+              ", ".join(f'"{w.lower()}" for "{w}"' for w in caps))
 
     print("RESULT: " + ("pass" if ok else "fix the flagged items"))
     return 0 if ok else 1

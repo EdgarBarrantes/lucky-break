@@ -2,16 +2,18 @@
 
 Usage:
     python3 kit/scripts/letter.py jobs/postings/acme-letter.txt
-    python3 kit/scripts/letter.py LETTER.txt [--base me/cv.json] [--out Name_Letter_Acme] [--open]
+    python3 kit/scripts/letter.py LETTER.txt [--base me/cv.json] [--out Name_Letter_Acme] [--force] [--open]
 
 LETTER.txt is plain text: paragraphs separated by blank lines (single line breaks inside a paragraph are kept,
 for an address or a sign-off). Put the date, greeting and closing in the text yourself. The name and contact line
 come from the base CV (default me/cv.json), so the letter and the CV match.
 
+Name: <Name>_<word for letter in the posting's language>_<Company> (words: kit/playbook/applying.md). An empty
+name or one starting with "." is refused, and so is replacing a PDF whose name has no such word (use --force).
 Output: jobs/cv/pdf/<name>.pdf next to the base file's me/ folder. The name is --out, else the letter file's name.
 Keep the text file as the source, but not in the pdf folder (for example in jobs/postings/).
 Fonts, page size (the base CV's "page") and the font fallback work as in cv.py. If the text does not fit one page
-the script stops with a message and writes nothing. With --open the last line is "opened: yes" or "opened: no".
+the script stops with a message and writes nothing. A "where:" line gives the folders to click through; with --open the last line is "opened: yes" or "opened: no".
 Needs: pip install -r requirements.txt
 """
 import argparse
@@ -22,8 +24,9 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cv import (DEFAULT_BASE, console_safe, contact_item, contact_lines, font_advice, markup,  # noqa: E402
-                out_dir_for, page_size, register_fonts, report_open, require, resolve, unsupported_chars)
+                out_dir_for, page_size, register_fonts, report_open, require, resolve, unsupported_chars, where_line)
 
+LETTER_WORDS = ("letter", "carta", "lettre", "anschreiben", "lettera", "brief")
 BAD = {"—": "em dash", "–": "en dash", "“": "curly quote", "”": "curly quote",
        "‘": "curly apostrophe", "’": "curly apostrophe"}
 
@@ -82,6 +85,7 @@ def main():
     ap.add_argument("letter", help="the letter as plain text")
     ap.add_argument("--base", default=DEFAULT_BASE, help="base CV JSON for the name and contact line (default: me/cv.json)")
     ap.add_argument("--out", help="name of the PDF without .pdf (default: the letter file's name)")
+    ap.add_argument("--force", action="store_true", help="replace an existing PDF even if it does not look like a letter")
     ap.add_argument("--open", action="store_true", help="after building, open the PDF on screen (best effort)")
     a = ap.parse_args()
     cv, _ = resolve(a.base)
@@ -100,12 +104,18 @@ def main():
                  "nothing was written.")
     out_dir = out_dir_for(a.base)
     os.makedirs(out_dir, exist_ok=True)
-    stem = stem_of(a.out) if a.out else stem_of(a.letter)
+    stem = stem_of(a.out) if a.out is not None else stem_of(a.letter)
+    if not stem or stem.startswith("."):
+        sys.exit("--out needs a name that does not start with a dot, for example Maya_Ortiz_Letter_Acme.")
     pdf = os.path.join(out_dir, stem + ".pdf")
+    if os.path.exists(pdf) and not a.force and not any(w in stem.lower() for w in LETTER_WORDS):
+        sys.exit(f"{os.path.basename(pdf)} already exists and does not look like a letter (its name has no "
+                 f"{'/'.join(LETTER_WORDS)}), so it was not replaced. Pick another --out name, or add --force.")
     with open(pdf, "wb") as f:
         f.write(data)
     print(pdf)
     print("pages: 1")
+    print(where_line(pdf))
     if a.open:
         report_open(pdf)
 

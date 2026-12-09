@@ -25,3 +25,8 @@ Add one entry to the `LANGS` table in `kit/scripts/cv.py` with the headings a re
 
 ## Changing what Claude does
 Instructions in `CLAUDE.md` are read in every session, so keep them short. Details belong in the skill or the playbook file for that step. If you change behaviour, say in the pull request how you tried it (which fictional person, what you said, what Claude did).
+
+## Ideas for later
+- A table-layout CV with the dates in a left column.
+- Keep the examples out of the person's folder.
+- A shorter set of instructions per chat.

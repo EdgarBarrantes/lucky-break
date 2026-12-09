@@ -10,7 +10,7 @@ I built this during my own job search in 2026. It helped me land an offer in les
 
 - A paid Claude plan that includes [Claude Code](https://claude.com/claude-code).
 - About 30 minutes for the first chat. Your current CV or a LinkedIn PDF export helps, but you can start without them.
-- Python on your computer, to build the PDF of your CV. Claude installs the two small packages it needs itself. If Python itself is missing, Claude tells you; it is a free download from python.org.
+- Python on your computer, to build the PDF of your CV. Claude installs the two small packages it needs itself. If Python itself is missing, Claude still makes your CV (it opens in your browser, where you can save it as a PDF) and can offer to install Python for you.
 - A free GitHub account (github.com), but only for the second route below.
 
 You do not need to know how to code.

@@ -14,7 +14,8 @@ Usage:
     python3 kit/scripts/cv.py --open                       # also show the PDF on screen (best effort)
 
 Output goes next to the base file's me/ folder: jobs/cv/pdf/<output>.pdf and jobs/cv/text/<output>.txt.
-With --open the last line printed is "opened: yes" or "opened: no": say "I have opened" only on yes.
+A "where:" line gives the folders to click through to the file. With --open the last line printed is
+"opened: yes" or "opened: no": say "I have opened" only on yes.
 Needs: pip install -r requirements.txt
 
 Language: "lang" in cv.json ("en", "es", "fr", "de", "it", "pt", "nl") sets the default section headings.
@@ -518,8 +519,40 @@ def open_file(path):
         return False
 
 
+def where_line(path):
+    """Folders to click through, from the folder the person opened (the parent when the work is in job-search)."""
+    here = os.getcwd()
+    if os.path.basename(here) == "job-search":
+        try:
+            with open(os.path.join(os.path.dirname(here), "CLAUDE.md"), encoding="utf-8") as f:
+                if f.read(60).startswith("# Job search (lucky-break)"):
+                    here = os.path.dirname(here)
+        except OSError:
+            pass
+    path = os.path.abspath(path)
+    try:
+        rel = os.path.relpath(path, here)
+    except ValueError:  # another drive on Windows
+        rel = ".."
+    if rel.startswith(".."):
+        rel = os.path.relpath(path, os.path.dirname(os.path.dirname(os.path.dirname(os.path.dirname(path)))))
+    return "where: " + " > ".join(rel.replace("\\", "/").split("/"))
+
+
 def report_open(path):
     print("opened: " + ("yes" if open_file(path) else "no"))
+
+
+def profile_note(base_path):
+    """A line when me/profile.md next to the base still says setup: not started (never an error)."""
+    try:
+        with open(os.path.join(os.path.dirname(os.path.abspath(base_path)), "profile.md"), encoding="utf-8") as f:
+            for line in f:
+                if line.strip().lower() == "setup: not started":
+                    return 'note: me/profile.md still says "setup: not started": update it now'
+    except OSError:
+        pass
+    return None
 
 
 def main():
@@ -544,6 +577,10 @@ def main():
         f.write(build_txt(cv))
     print(pdf)
     print(f"pages: {pages}" + ("  (aim for one full page, two at most)" if pages > 1 else ""))
+    note = profile_note(a.base)
+    if note:
+        print(note)
+    print(where_line(pdf))
     if a.open:
         report_open(pdf)
 

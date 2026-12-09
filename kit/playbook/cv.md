@@ -58,4 +58,5 @@ Dicts merge key by key; lists replace whole. A role can keep stock bullets in `l
 - Does each role open with its most relevant bullet for this posting?
 - Anything that could read as stale or unexplained: a gap, a "Present" role with nothing current, a long stint in an unrelated field? Address it with a true line or leave it for the form.
 - Any claim they couldn't defend for five minutes in an interview? Cut it.
+- Does "years of experience" match the dates (count from the earliest relevant role)? Never round up.
 - Any noise for this role (old tools, unrelated skills)? Cut it to make room.

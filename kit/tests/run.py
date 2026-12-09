@@ -1871,6 +1871,127 @@ def letter_too_long_is_a_clear_error_and_writes_nothing():
 
 
 @test
+def letter_out_name_and_overwrite_rules():
+    w = Work(base_cv())
+    try:
+        for bad in ("", ".hidden", ".pdf"):
+            rc, out, err = letter_run(w, LETTER, "--out", bad)
+            ok(rc == 1 and "--out" in err and "Traceback" not in err, (bad, rc, err))
+        existing = os.path.join(w.pdf_dir, "Test_Person_CV.pdf")
+        os.makedirs(w.pdf_dir, exist_ok=True)
+        with open(existing, "wb") as f:
+            f.write(b"%PDF cv")
+        rc, out, err = letter_run(w, LETTER, "--out", "Test_Person_CV")
+        ok(rc == 1 and "already exists" in err, (rc, err))
+        with open(existing, "rb") as f:
+            ok(f.read() == b"%PDF cv", "the CV was overwritten")
+        rc, out, err = letter_run(w, LETTER, "--out", "Test_Person_CV", "--force")
+        ok(rc == 0, err)
+        for word in ("Anschreiben", "Lettre"):
+            for _ in range(2):  # the second run replaces the first letter
+                rc, out, err = letter_run(w, LETTER, "--out", f"Test_Person_{word}_Acme")
+                ok(rc == 0, (word, err))
+    finally:
+        w.done()
+
+
+@test
+def letter_keeps_short_lines_and_bold_subject():
+    w = Work(base_cv())
+    try:
+        text = ("Acme GmbH\nFrau Muster\nBerlin\n\nBerlin, 10. Dezember 2026\n\n**Bewerbung als Logistiker**\n\n"
+                "Sehr geehrte Frau Muster,\n\nich bewerbe mich.\n\nMit freundlichen Gr\u00fc\u00dfen\nTest Person\n")
+        rc, out, err = letter_run(w, text, "--out", "Test_Person_Anschreiben_Acme")
+        ok(rc == 0, err)
+        lines = [ln.strip() for ln in check.pdf_text(os.path.join(w.pdf_dir, "Test_Person_Anschreiben_Acme.pdf")).splitlines()]
+        ok("Frau Muster" in lines and "Berlin" in lines and "Test Person" in lines, lines)
+        ok("Bewerbung als Logistiker" in lines and not any("**" in ln for ln in lines), lines)
+    finally:
+        w.done()
+
+
+@test
+def where_line_shows_the_folders_to_click_through():
+    w = Work(base_cv())
+    try:
+        # plain case: run in the folder that was opened
+        rc, out, err = run("cv.py", "--base", w.base, "--open", cwd=w.tmp)
+        lines = out.strip().splitlines()
+        ok(lines[-2] == "where: jobs > cv > pdf > Test_Person_CV.pdf" and lines[-1] == "opened: no", out)
+        rc, out, err = letter_run(w, LETTER, "--out", "Test_Person_Carta_Acme")
+        ok("where: jobs > cv > pdf > Test_Person_Carta_Acme.pdf" in out, out)
+        # the work is in job-search and the parent holds the kit's pointer
+        parent = tempfile.mkdtemp(prefix="lb-where-")
+        try:
+            sub = os.path.join(parent, "job-search")
+            shutil.copytree(w.tmp, sub)
+            rc, out, err = run("cv.py", "--base", os.path.join(sub, "me", "cv.json"), cwd=sub)
+            ok("where: jobs > cv > pdf > Test_Person_CV.pdf" in out, out)  # no pointer yet: from job-search
+            with open(os.path.join(parent, "CLAUDE.md"), "w", encoding="utf-8") as f:
+                f.write("# Job search (lucky-break)\n\nThe folder `job-search` here holds a job search.\n")
+            rc, out, err = run("cv.py", "--base", os.path.join(sub, "me", "cv.json"), cwd=sub)
+            ok("where: job-search > jobs > cv > pdf > Test_Person_CV.pdf" in out, out)
+            letter = os.path.join(sub, "jobs", "postings", "acme-letter.txt")
+            os.makedirs(os.path.dirname(letter), exist_ok=True)
+            with open(letter, "w", encoding="utf-8") as f:
+                f.write(LETTER)
+            rc, out, err = run("letter.py", letter, "--base", os.path.join(sub, "me", "cv.json"),
+                               "--out", "Test_Person_Carta_Acme", cwd=sub)
+            ok("where: job-search > jobs > cv > pdf > Test_Person_Carta_Acme.pdf" in out, out)
+        finally:
+            shutil.rmtree(parent, ignore_errors=True)
+    finally:
+        w.done()
+
+
+@test
+def cv_notes_a_profile_that_still_says_not_started():
+    w = Work(base_cv())
+    try:
+        profile = os.path.join(w.tmp, "me", "profile.md")
+        rc, out, err = w.build()
+        ok(rc == 0 and "note:" not in out, out)  # no profile file: no note
+        w.write(profile, "# Profile\n\nsetup: not started\n")
+        rc, out, err = w.build()
+        ok(rc == 0 and 'note: me/profile.md still says "setup: not started": update it now' in out, out)
+        w.write(profile, "# Profile\n\nsetup: in progress (next: 3)\n")
+        rc, out, err = w.build()
+        ok(rc == 0 and "note:" not in out, out)
+    finally:
+        w.done()
+
+
+@test
+def check_warns_about_capitalised_months_per_language():
+    cases = {"es": ("Marzo 2021 a la actualidad", "marzo 2021 a la actualidad"),
+             "fr": ("Mars 2021 \u00e0 aujourd'hui", "mars 2021 \u00e0 aujourd'hui"),
+             "it": ("Giugno-settembre 2016", "giugno-settembre 2016"),
+             "pt": ("Mar\u00e7o de 2021 - atual", "mar\u00e7o de 2021 - atual"),
+             "nl": ("Maart 2021 - heden", "maart 2021 - heden")}
+    for lang, (bad, good) in cases.items():
+        for when, flagged in ((bad, True), (good, False)):
+            body = {"experience": {"order": ["a"], "items": {"a": {"title": "Role, Firm", "when": when,
+                                                                  "bullets": ["Did the work."]}}}}
+            # the start of a sentence in body text is never flagged
+            w = built(base_cv(lang=lang, summary="Marzo, Mars, Giugno, Maart: una frase.", **body))
+            try:
+                rc, out, err = w.check()
+                warned = "Warning: months are lower case" in out
+                ok(warned == flagged and rc == 0, (lang, when, rc, out))
+            finally:
+                w.done()
+
+
+@test
+def facts_example_and_no_python_details_are_in_the_instructions():
+    ok("- when:" in read_file(ROOT, "CLAUDE.md") and "## short-id" in read_file(ROOT, "CLAUDE.md"), "fact format in CLAUDE.md")
+    page = read_file(ROOT, "kit/playbook/no-python.md")
+    for want in ('cmd /c start ""', "--accept-package-agreements", "--accept-source-agreements", "margin: 0", "same folder"):
+        ok(want in page, f"no-python.md lacks {want}")
+    ok("python.org" not in page, "no-python.md must not send the person to python.org")
+
+
+@test
 def tracker_update_takes_the_day_it_was_sent():
     tmp = tempfile.mkdtemp(prefix="lb-trk-")
     try:
