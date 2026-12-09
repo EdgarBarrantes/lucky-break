@@ -9,21 +9,32 @@ Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, 
 ## Was du brauchst
 
 - Einen bezahlten Claude-Tarif, der [Claude Code](https://claude.com/claude-code) enthält.
-- Ein kostenloses GitHub-Konto (github.com). Dort liegt deine eigene private Kopie des Kits.
 - Etwa 30 Minuten für das erste Gespräch. Dein aktueller Lebenslauf oder ein LinkedIn-PDF-Export hilft, aber du kannst auch ohne beides anfangen.
+- Python auf deinem Computer, um das PDF deines Lebenslaufs zu erstellen. Claude installiert die zwei kleinen Pakete, die es dafür braucht, selbst. Fehlt Python selbst, sagt Claude dir Bescheid; es ist ein kostenloser Download auf python.org.
+- Ein kostenloses GitHub-Konto (github.com), aber nur für den zweiten Weg unten.
 
-Du musst nicht programmieren können, und um im Web zu starten, musst du nichts installieren.
+Du musst nicht programmieren können.
 
-## In drei Schritten starten
+## Starten (der einfache Weg): das Plugin
 
-1. **Lege deine private Kopie an.** Klicke auf dieser Seite auf den grünen Button **Use this template** (diese Vorlage verwenden) und dann auf **Create a new repository** (neues Repository erstellen). Gib ihm einen beliebigen Namen, wähle **Private** (privat) und klicke auf **Create repository** (Repository erstellen). Benutze nicht **Fork**: Ein Fork eines öffentlichen Repositorys lässt sich nicht privat machen, und diese Kopie enthält deine persönlichen Daten (deine Telefonnummer, deine Gehaltsvorstellung, deine privaten Notizen).
-2. **Öffne deine Kopie in Claude Code.** Eine dieser Möglichkeiten reicht:
-   - Im Web: Gehe auf claude.ai/code und wähle dein neues Repository (du wirst gebeten, dein GitHub-Konto zu verbinden).
-   - In der Claude-Desktop-App: Öffne den Tab Code und wähle dein Repository oder dessen Ordner.
-   - In einem Terminal: Klone dein Repository mit `git clone`, wechsle mit `cd` hinein und starte `claude`.
-3. **Sag "Richte alles für mich ein"** (in deiner Sprache). Den Rest übernimmt Claude.
+1. **Füge das Plugin hinzu.**
+   - In der Claude-Desktop-App oder auf claude.ai: **Customize** (anpassen), dann **Plugins**, dann **Add** (hinzufügen) und **Add marketplace** (Marketplace hinzufügen). Gib `EdgarBarrantes/lucky-break` ein und installiere **lucky-break**.
+   - In Claude Code im Terminal: `/plugin marketplace add EdgarBarrantes/lucky-break`, dann `/plugin install lucky-break@lucky-break`.
+   - Die Namen der Menüs können sich ändern; das Plugin findest du immer unter dem Namen dieses Repositorys, EdgarBarrantes/lucky-break.
+2. **Lege einen neuen, leeren Ordner an** für deine Jobsuche (zum Beispiel "job-search" in Dokumente) und öffne ihn in Claude. In der Desktop-App: der Tab Code, dann den Ordner wählen. Im Terminal: mit `cd` in den Ordner wechseln und `claude` starten.
+3. **Sag "Richte alles für mich ein"** (in deiner Sprache). Claude legt alles, was es braucht, in diesen Ordner und übernimmt den Rest.
 
 Nach etwa 30 Minuten Gespräch hast du ein Profil, eine Faktensammlung und einen ersten Lebenslauf. Danach fügst du einen Link zu einer Stelle ein und sagst "Hilf mir bei der Bewerbung", oder du fragst, auf welche Stellen du dich heute bewerben solltest.
+
+Was getestet wurde: Claude Code im Terminal unter Linux sowie automatische Tests unter Windows und Linux. Cowork und die Desktop-App nutzen dasselbe Plugin-System, wurden aber weniger getestet. Rückmeldungen sind willkommen auf der [Issues-Seite](https://github.com/EdgarBarrantes/lucky-break/issues).
+
+## Der andere Weg: deine private Kopie auf GitHub (Vorlage)
+
+Wähle diesen Weg, wenn du Claude Code im Web nutzen willst (dafür braucht es ein GitHub-Repository, also einen auf GitHub gespeicherten Projektordner), oder wenn deine Jobsuche in deinem eigenen privaten GitHub-Repository gesichert sein soll.
+
+1. **Lege deine private Kopie an.** Klicke auf dieser Seite auf den grünen Button **Use this template** (diese Vorlage verwenden) und dann auf **Create a new repository** (neues Repository erstellen). Gib ihm einen beliebigen Namen, wähle **Private** (privat) und klicke auf **Create repository** (Repository erstellen). Verwende nicht **Fork**: Ein Fork eines öffentlichen Repositorys lässt sich nicht privat machen, und diese Kopie wird deine persönlichen Daten enthalten (deine Telefonnummer, deine Gehaltsvorstellungen, deine privaten Notizen).
+2. **Öffne deine Kopie in Claude Code**: im Web unter claude.ai/code (du wirst gebeten, dein GitHub-Konto zu verbinden), in der Desktop-App (Tab Code) oder im Terminal (`git clone` deines Repositorys, `cd`, dann `claude`).
+3. **Sag "Richte alles für mich ein"** (in deiner Sprache).
 
 Im Web und in manchen anderen Umgebungen kann Claudes Arbeit auf einem separaten Branch (einer parallelen Version deiner Dateien) gespeichert werden. Am Ende des Gesprächs sagt Claude dir das und bittet dich, ihn zu mergen (oder einen Pull Request zu öffnen und zu mergen), damit dein nächstes Gespräch dort weitermacht.
 
@@ -49,9 +60,9 @@ Claude spricht mit dir in der Sprache, in der du schreibst. Lebenslauf, Anschrei
 - Dein LinkedIn-Profil oder andere öffentliche Profile ändern, ohne dass du den genauen Text freigegeben hast.
 - Deine Daten in ein öffentliches Repository hochladen. Bevor Claude deine Arbeit auf GitHub speichert, prüft es, ob dein Repository privat ist. Kann es das nicht bestätigen, lädt es nichts hoch und sagt dir, wie du das behebst; es kann dich bitten, die Seite deines Repositorys anzusehen und ihm zu sagen, was du dort siehst. Im Web geht Arbeit, die nicht hochgeladen wurde, am Ende der Sitzung verloren, deshalb klärt Claude das gleich am Anfang, vor dem Gespräch.
 
-## Datenschutz
+## Wo deine Daten liegen
 
-Deine Daten liegen nur in deinem eigenen privaten Repository, in den Ordnern `me/` und `jobs/`. An den Autor dieses Kits wird nichts gesendet. Claude liest deine Dateien in deiner Claude-Sitzung, mit deinen eigenen Claude- und GitHub-Konten, wie bei jedem anderen Gespräch mit ihm.
+Alles liegt in `me/` und `jobs/`: in dem Ordner, den du geöffnet hast (Plugin-Weg), oder in deinem privaten Repository (Vorlagen-Weg). An den Autor dieses Kits wird nichts gesendet. Claude liest deine Dateien in deiner eigenen Claude-Sitzung, nach den Bedingungen von Anthropic für deinen Tarif, wie bei jedem anderen Gespräch mit ihm. Beim Plugin-Weg verlässt nichts deinen Computer, außer über diese Claude-Sitzung. Es gibt kein automatisches Backup: Kopiere den Ordner ab und zu an einen sicheren Ort. Mehr in [PRIVACY.md](PRIVACY.md) (auf Englisch).
 
 ## Was du bekommst
 
@@ -59,26 +70,35 @@ Deine Daten liegen nur in deinem eigenen privaten Repository, in den Ordnern `me
 me/          deine Daten: Profil, Faktensammlung, Schreibstil, Basis-Lebenslauf (cv.json), Erkenntnisse, Dateien, die du geteilt hast
 jobs/        STATUS.md (Notizen zwischen den Gesprächen), Tracker-CSVs, Lebenslauf-Varianten und PDFs, Anzeigen, Firmennotizen, Vorbereitung
 kit/         die Skripte (cv, check, Faktensuche, Tracker) und das Regelwerk, dem Claude folgt
-.claude/     die Skills: setup, apply, cv, scout, prep
+.claude/     die Skills: setup, apply, cv, scout, prep (nur in der Kopie aus der Vorlage)
 examples/    vollständige, erfundene Beispiele: Maya (Backend-Entwicklerin, Englisch), Lucía (Krankenpflegerin, Spanisch), Claire (Assistentin der Geschäftsleitung, Französisch), Jonas (Industriemechaniker, Deutsch)
 ```
+
+In einem Plugin-Ordner gibt es kein `.claude/`: Die Skills kommen vom Plugin.
 
 Die Skripte sind schlichtes Python (`pip install -r requirements.txt`; Claude erledigt das für dich): `kit/scripts/cv.py` erzeugt ein einspaltiges, ATS-taugliches PDF plus eine Textkopie; `check.py` prüft die Stellen, an denen ATS-Parser und KI-Filter häufig scheitern; `facts.py` durchsucht deine Faktensammlung nach dem, was eine Anzeige verlangt; `tracker.py` führt die CSV-Dateien für Bewerbungen und vorgemerkte Stellen, die du auch in einer Tabellenkalkulation öffnen kannst (Kopfzeile behalten, als CSV speichern). Du möchtest Google Sheets für den Tracker? Sag es bei der Einrichtung.
 
 ## Updates
 
-Von Zeit zu Zeit erscheinen neue Versionen des Kits (siehe `CHANGELOG.md`). Um eine zu bekommen, bitte Claude, das Kit zu aktualisieren, oder führe selbst `sh kit/update.sh` aus. Der Befehl lädt die neueste Version des Kits herunter und ersetzt die kiteigenen Dateien (Anleitungen, Skills, Skripte, Regelwerk, Beispiele und diese README) durch die neue Version; Kit-Dateien, die es in der neuen Version nicht mehr gibt, entfernt er. Dateien, die du selbst hinzugefügt hast, bleiben erhalten, und deine Ordner `me/` und `jobs/` fasst er nie an. Er bricht ab, wenn Kit-Dateien ungespeicherte Änderungen haben. Änderungen, die du an Kit-Dateien (etwa `CLAUDE.md` oder den Skills) per Commit festgehalten hast, werden durch die neue Version ersetzt; schreibe eigene Regeln deshalb in `me/profile.md`. Das Ergebnis ist vorgemerkt, aber noch nicht committet: Bitte Claude oder führe `git diff --cached` aus, um zu sehen, was sich geändert hat, und committe dann. Stammt deine Kopie nicht aus diesem Repository, kannst du die Adresse (oder einen Ordnerpfad) hinter den Befehl schreiben: `sh kit/update.sh <Adresse>`.
+Von Zeit zu Zeit erscheinen neue Versionen des Kits (siehe `CHANGELOG.md`).
 
-## Als Plugin
+- **Plugin-Weg:** Aktualisiere das Plugin in Claude (**Customize**, dann **Plugins**, oder `/plugin update lucky-break@lucky-break` im Terminal). Wenn du das nächste Mal in deinem Ordner chattest, bringt Claude die Kit-Dateien von selbst auf den neuesten Stand. Deine Ordner `me/` und `jobs/` werden nie angefasst.
+- **Vorlagen-Weg:** Bitte Claude, das Kit zu aktualisieren, oder führe selbst `sh kit/update.sh` aus. Der Befehl ersetzt die kiteigenen Dateien durch die neueste Version und behält Dateien, die du hinzugefügt hast. Deine Ordner `me/` und `jobs/` werden nie angefasst. Änderungen, die du an Kit-Dateien gemacht hast (etwa an `CLAUDE.md` oder den Skills), werden ersetzt, also schreibe eigene Regeln in `me/profile.md`. Der Befehl stoppt, wenn Kit-Dateien ungespeicherte Änderungen haben, und lässt das Ergebnis zum Prüfen und Bestätigen bereit (frag Claude oder führe `git diff --cached` aus). Stammt deine Kopie von einem anderen Ort, gib die Adresse hinter dem Befehl an: `sh kit/update.sh <Adresse>`.
 
-Du kannst dieses Repository auch als Plugin-Marketplace in Claude Code hinzufügen. Dann stehen die Skills (`setup`, `apply`, `cv`, `scout`, `prep`) in jeder Claude-Code-Sitzung zur Verfügung:
+## Ist das etwas für mich?
 
-```
-/plugin marketplace add EdgarBarrantes/lucky-break
-/plugin install lucky-break@lucky-break
-```
+- Du brauchst einen bezahlten Claude-Tarif, der Claude Code enthält.
+- Claude kann sich irren. Lies alles, was es entwirft, bevor du es abschickst.
+- Es bewirbt sich nicht für dich und klickt nicht auf Absenden. Das machst du selbst.
+- Die Überschriften des Lebenslaufs gibt es fertig in vier Sprachen (Englisch, Spanisch, Französisch, Deutsch); für andere Sprachen lassen sie sich von Hand festlegen.
 
-Danach `/lucky-break:setup`, `/lucky-break:apply` und so weiter. Wichtig zu wissen, was das bewirkt und was nicht: Das Plugin liefert nur die Skills. Deine Daten bleiben in deiner eigenen Kopie der Vorlage, und das Regelwerk und die Skripte liegen in dieser Kopie. In deiner Kopie brauchst du das Plugin gar nicht, denn die Skills sind dort schon vorhanden. Jeder Skill trägt die Grundregeln selbst (nichts erfunden, nichts in ein öffentliches Repository hochgeladen, auf Absenden klickst du), die vollständigen Regeln stehen aber in der `CLAUDE.md` deiner Kopie; führe deine Jobsuche deshalb in deiner Kopie.
+## Fragen, Probleme, Ideen
+
+Eröffne ein Issue auf der [Issues-Seite](https://github.com/EdgarBarrantes/lucky-break/issues). Issues sind öffentlich: Füge weder deinen Lebenslauf noch persönliche Daten ein. Ein Sicherheitsproblem meldest du privat, siehe [SECURITY.md](SECURITY.md).
+
+## Mitwirken
+
+Siehe [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Lizenz
 

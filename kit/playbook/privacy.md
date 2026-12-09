@@ -1,6 +1,6 @@
 # Privacy: checking and fixing repository visibility
 
-The person's repository holds personal data. Nothing may be pushed to it until it is confirmed private. `CLAUDE.md`, "Publishing safety", has the rule; this is the detail.
+The person's folder holds personal data. A plain folder with no remote has nothing to check and nothing to push. If it has a remote, nothing may be pushed until the remote is confirmed private. `CLAUDE.md`, "Publishing safety", has the rule; this is the detail.
 
 ## Checking, in order
 1. `gh repo view --json visibility` (needs the GitHub CLI, often missing in cloud sessions).

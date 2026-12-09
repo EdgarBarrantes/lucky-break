@@ -9,21 +9,32 @@ I built this during my own job search in 2026. It helped me land an offer in les
 ## What you need
 
 - A paid Claude plan that includes [Claude Code](https://claude.com/claude-code).
-- A free GitHub account (github.com). It is where your own private copy of the kit lives.
 - About 30 minutes for the first chat. Your current CV or a LinkedIn PDF export helps, but you can start without them.
+- Python on your computer, to build the PDF of your CV. Claude installs the two small packages it needs itself. If Python itself is missing, Claude tells you; it is a free download from python.org.
+- A free GitHub account (github.com), but only for the second route below.
 
-You do not need to know how to code, and you do not need to install anything to start on the web.
+You do not need to know how to code.
 
-## Start in three steps
+## Start (the easy way): the plugin
 
-1. **Make your own private copy.** On this page, click the green **Use this template** button, then **Create a new repository**. Give it any name, choose **Private**, and click **Create repository**. Do not use **Fork**: a fork of a public repository cannot be made private, and this copy will hold your personal data (your phone number, your pay expectations, your private notes).
-2. **Open your copy in Claude Code.** Any one of these works:
-   - In the Claude desktop app: open the Code tab and choose your repository or its folder.
-   - In the Claude desktop app: start a Code session and choose your repository.
-   - In a terminal: `git clone` your repository, `cd` into it and run `claude`.
-3. **Say "set me up"** (in your own language). Claude takes it from there.
+1. **Add the plugin.**
+   - In the Claude desktop app or on claude.ai: **Customize**, then **Plugins**, then **Add**, then **Add marketplace**. Enter `EdgarBarrantes/lucky-break`, then install **lucky-break**.
+   - In Claude Code in a terminal: `/plugin marketplace add EdgarBarrantes/lucky-break`, then `/plugin install lucky-break@lucky-break`.
+   - Menu names can change; you can always find the plugin by the name of this repository, EdgarBarrantes/lucky-break.
+2. **Make a new, empty folder** for your job search (for example "job-search" in Documents) and open it in Claude. In the desktop app: the Code tab, then choose the folder. In a terminal: `cd` into the folder and run `claude`.
+3. **Say "set me up"** (in your own language). Claude puts everything it needs into that folder and takes it from there.
 
 After about 30 minutes of chatting you will have a profile, a fact bank and a first CV. From then on, paste a job link and say "apply", or ask what to apply to today.
+
+What has been tested: Claude Code in a terminal on Linux, and automated tests on Windows and Linux. Cowork and the desktop app follow the same plugin system but have had less testing. Reports are welcome on the [issues page](https://github.com/EdgarBarrantes/lucky-break/issues).
+
+## The other way: your own private copy on GitHub (template)
+
+Pick this if you want to use Claude Code on the web (it needs a GitHub repository, which is a project folder stored on GitHub), or if you want your job search backed up in your own private GitHub repository.
+
+1. **Make your own private copy.** On this page, click the green **Use this template** button, then **Create a new repository**. Give it any name, choose **Private**, and click **Create repository**. Do not use **Fork**: a fork of a public repository cannot be made private, and this copy will hold your personal data (your phone number, your pay expectations, your private notes).
+2. **Open your copy in Claude Code**: on the web at claude.ai/code (it asks you to connect your GitHub account), in the desktop app (Code tab), or in a terminal (`git clone` your repository, `cd` into it, run `claude`).
+3. **Say "set me up"** (in your own language).
 
 On the web, and in some other environments, Claude's work may be saved to a separate branch (a parallel version of your files). At the end of a chat Claude will say so and ask you to merge it (or to open and merge a pull request), so your next chat starts from it.
 
@@ -49,9 +60,9 @@ Claude talks to you in the language you write in. It writes your CV, letters and
 - Change your LinkedIn or other public profiles without you approving the exact text.
 - Push your data to a public repository. Before it saves your work to GitHub, Claude checks that your repository is private. If it cannot confirm that, it does not push and tells you how to fix it. It may ask you to look at your repository page and tell it what you see. On the web, work that has not been pushed is lost when the session ends, so Claude settles this at the start, before the interview.
 
-## Privacy
+## Where your data lives
 
-Your data lives only in your own private repository, in the folders `me/` and `jobs/`. Nothing is sent to the author of this kit. Claude reads your files in your Claude session, under your own Claude and GitHub accounts, like any other conversation you have with it.
+Everything is in `me/` and `jobs/`: in the folder you opened (plugin route) or in your private repository (template route). Nothing is sent to the author of this kit. Claude reads your files inside your own Claude session, under Anthropic's terms for your plan, like any other conversation you have with it. With the plugin route nothing leaves your computer except through that Claude session. There is no automatic backup: copy the folder somewhere safe now and then. More in [PRIVACY.md](PRIVACY.md).
 
 ## What you get
 
@@ -59,26 +70,35 @@ Your data lives only in your own private repository, in the folders `me/` and `j
 me/          your data: profile, fact bank, voice, base CV (cv.json), lessons, source files you shared
 jobs/        STATUS.md (notes between chats), tracker CSVs, CV variants and PDFs, postings, company notes, prep
 kit/         scripts (cv, check, facts search, tracker) and the playbook Claude follows
-.claude/     the skills: setup, apply, cv, scout, prep
+.claude/     the skills: setup, apply, cv, scout, prep (template copy only)
 examples/    complete fictional examples: Maya (backend engineer, English), Lucía (nurse, Spanish), Claire (executive assistant, French), Jonas (industrial mechanic, German)
 ```
+
+In a plugin folder there is no `.claude/`: the skills come from the plugin.
 
 The scripts are plain Python (`pip install -r requirements.txt`; Claude does this for you): `kit/scripts/cv.py` builds a one-column, ATS-friendly PDF plus a text copy; `check.py` checks the things ATS parsers and AI screeners commonly trip on; `facts.py` searches your fact bank against a posting; `tracker.py` keeps the applications and prospects CSVs, which you can also open in a spreadsheet app (keep the header row and save as CSV). Prefer Google Sheets for the tracker? Say so during setup.
 
 ## Updates
 
-New versions of the kit are released from time to time (see `CHANGELOG.md`). To get one, ask Claude to update the kit, or run `sh kit/update.sh` yourself. It downloads the latest kit and replaces the kit's own files (instructions, skills, scripts, playbook, examples and this README) with the new version, and removes kit files the new version dropped. Files you added yourself are kept, and your `me/` and `jobs/` folders are never touched. It stops if kit files have unsaved changes. Edits you committed to kit files (such as `CLAUDE.md` or the skills) are replaced by the new version, so put your own rules in `me/profile.md`. The result is staged but not committed: ask Claude, or run `git diff --cached`, to see what changed, then commit. If your copy came from a different place than this repository, you can give the address (or a folder path) after the command: `sh kit/update.sh <address>`.
+New versions of the kit are released from time to time (see `CHANGELOG.md`).
 
-## As a plugin
+- **Plugin route:** update the plugin in Claude (**Customize**, then **Plugins**, or `/plugin update lucky-break@lucky-break` in the terminal). The next time you chat in your folder, Claude brings the kit files up to date on its own. Your `me/` and `jobs/` are never touched.
+- **Template route:** ask Claude to update the kit, or run `sh kit/update.sh` yourself. It replaces the kit's own files with the latest version and keeps files you added. Your `me/` and `jobs/` are never touched. Edits you made to kit files (such as `CLAUDE.md` or the skills) are replaced, so put your own rules in `me/profile.md`. It stops if kit files have unsaved changes, and leaves the result staged for you to review and commit (ask Claude, or run `git diff --cached`). If your copy came from a different place, give the address after the command: `sh kit/update.sh <address>`.
 
-You can also add this repository as a Claude Code plugin marketplace, which makes the skills (`setup`, `apply`, `cv`, `scout`, `prep`) available in any Claude Code session:
+## Is this for me?
 
-```
-/plugin marketplace add EdgarBarrantes/lucky-break
-/plugin install lucky-break@lucky-break
-```
+- It needs a paid Claude plan that includes Claude Code.
+- Claude can be wrong. Read everything it drafts before you send it.
+- It does not apply for you or press Submit. You do that.
+- CV headings come ready in four languages (English, Spanish, French, German); for other languages they can be set by hand.
 
-Then `/lucky-break:setup`, `/lucky-break:apply` and so on. Be aware of what this does and does not do: the plugin gives you the skills only. Your data still lives in your own copy of the template, and the playbook and scripts are in that copy. Inside your copy you do not need the plugin at all, because the skills are already there. Each skill carries the core rules itself (nothing invented, nothing pushed to a public repository, you press Submit), but the full rules are in `CLAUDE.md` in your copy, so do your job search inside your copy.
+## Questions, problems, ideas
+
+Open an issue on the [issues page](https://github.com/EdgarBarrantes/lucky-break/issues). Issues are public: do not paste your CV or any personal data. To report a security problem privately, see [SECURITY.md](SECURITY.md).
+
+## Contributing
+
+See [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## License
 

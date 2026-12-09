@@ -937,7 +937,7 @@ def tracker_never_touches_real_jobs_folder():
 
 # The kit's own files. Same list as PATHS in kit/update.sh. me/ and jobs/ are the person's and never listed.
 KIT_PATHS = ["kit", ".claude", ".claude-plugin", ".github", "examples", "CLAUDE.md", "AGENTS.md", "README.md",
-             "README.es.md", "README.fr.md", "README.de.md", "CHANGELOG.md", "LICENSE", "requirements.txt",
+             "README.es.md", "README.fr.md", "README.de.md", "PRIVACY.md", "SECURITY.md", "CHANGELOG.md", "LICENSE", "requirements.txt",
              ".gitignore", ".gitattributes"]
 MANIFEST = os.path.join(ROOT, "kit", "MANIFEST")
 
@@ -1157,6 +1157,511 @@ def autocrlf_checkout_keeps_pdfs_and_script_intact():
                     ok(a == b, f"{rel} was changed by an autocrlf clone")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
+
+
+# ---------- install.py (the plugin route) ----------
+
+INSTALL = os.path.join(SCRIPTS, "install.py")
+BARE_TOP = ["CLAUDE.md", "AGENTS.md", "requirements.txt"]
+
+
+def install(target, *args, script=INSTALL, path=None, extra_env=None):
+    """Run install.py like a skill would. path replaces PATH when given. Returns (code, stdout, stderr)."""
+    e = dict(os.environ, PYTHONIOENCODING="utf-8")
+    if path is not None:
+        e["PATH"] = path
+    e.update(extra_env or {})
+    p = subprocess.run([sys.executable, script, str(target)] + list(args), env=e,
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return p.returncode, p.stdout.decode("utf-8", "replace").strip(), p.stderr.decode("utf-8", "replace").strip()
+
+
+def snapshot(folder):
+    """Every file under folder (except .git) as {relative path: bytes}."""
+    out = {}
+    for dirpath, dirs, files in os.walk(folder):
+        dirs[:] = [d for d in dirs if d != ".git"]
+        for fn in files:
+            p = os.path.join(dirpath, fn)
+            with open(p, "rb") as fh:
+                out[os.path.relpath(p, folder).replace(os.sep, "/")] = fh.read()
+    return out
+
+
+def write_file(folder, rel, text):
+    p = os.path.join(folder, *rel.split("/"))
+    os.makedirs(os.path.dirname(p), exist_ok=True)
+    with open(p, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+
+
+def read_file(folder, rel):
+    with open(os.path.join(folder, *rel.split("/")), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def make_source(tmp, name, version, manifest_extra=(), files=None):
+    """A small stand-in kit (own install.py inside) so refresh tests can use two versions."""
+    src = os.path.join(tmp, name)
+    shutil.copytree(os.path.join(ROOT, "kit"), os.path.join(src, "kit"), ignore=shutil.ignore_patterns("__pycache__", "fonts"))
+    for d in ("me", "jobs"):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(src, d))
+    for fn in BARE_TOP:
+        shutil.copy(os.path.join(ROOT, fn), os.path.join(src, fn))
+    for rel, text in (files or {}).items():
+        write_file(src, rel, text)
+    write_file(src, "kit/VERSION", version + "\n")
+    with open(os.path.join(ROOT, "kit", "MANIFEST"), encoding="utf-8") as fh:
+        lines = [ln for ln in fh.read().splitlines() if not ln.startswith("examples/") and "fonts/" not in ln]
+    write_file(src, "kit/MANIFEST", "\n".join(sorted(set(lines) | set(manifest_extra))) + "\n")
+    return src
+
+
+@test
+def install_sets_up_an_empty_folder():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        target = os.path.join(tmp, "work")
+        os.makedirs(target)
+        write_file(target, ".DS_Store", "x")
+        write_file(target, ".claude/settings.local.json", "{}")
+        code, out, err = install(target)
+        ok(code == 0 and out.startswith("set up: lucky-break 0.3.0 in "), (code, out, err))
+        snap = snapshot(target)
+        for rel in ("CLAUDE.md", "AGENTS.md", "requirements.txt", "kit/scripts/cv.py", "kit/scripts/install.py",
+                    "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "examples/maya/me/profile.md",
+                    ".gitignore", ".gitattributes", "me/profile.md", "me/facts.md", "me/source/.gitkeep",
+                    "jobs/STATUS.md", "jobs/applications.csv", "jobs/cv/pdf/.gitkeep"):
+            ok(rel in snap, f"{rel} missing after set-up")
+        ok(snap["me/profile.md"] == open(os.path.join(ROOT, "me", "profile.md"), "rb").read(), "me/profile.md is the template")
+        ok(read_file(target, "kit/VERSION").strip() == "0.3.0", "kit/VERSION")
+        for rel in snap:
+            ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github")) and rel not in ("LICENSE", "CHANGELOG.md")
+               and not rel.startswith("README") and "__pycache__" not in rel, f"{rel} must not be copied")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_is_idempotent():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        install(tmp)
+        write_file(tmp, "me/profile.md", "my own profile\n")
+        before = snapshot(tmp)
+        code, out, _ = install(tmp)
+        ok(code == 0 and out == "ok: up to date (0.3.0)", (code, out))
+        ok(snapshot(tmp) == before, "a second run changed files")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_not_empty_changes_nothing():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "notes/todo.txt", "buy milk\n")
+        before = snapshot(tmp)
+        code, out, _ = install(tmp)
+        ok(code == 3 and out.startswith("NOT_EMPTY:"), (code, out))
+        ok(snapshot(tmp) == before, "files changed or added")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_here_never_overwrites():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "notes/todo.txt", "buy milk\n")
+        write_file(tmp, "me/facts.md", "mine\n")
+        write_file(tmp, "requirements.txt", "mine\n")
+        write_file(tmp, ".gitignore", "mine\n")
+        write_file(tmp, "kit/scripts/cv.py", "mine\n")
+        code, out, err = install(tmp, "--here")
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        for rel, want in (("notes/todo.txt", "buy milk\n"), ("me/facts.md", "mine\n"), ("requirements.txt", "mine\n"),
+                          (".gitignore", "mine\n"), ("kit/scripts/cv.py", "mine\n")):
+            ok(read_file(tmp, rel) == want, f"{rel} was overwritten")
+        ok(os.path.exists(os.path.join(tmp, "me", "profile.md")) and os.path.exists(os.path.join(tmp, "CLAUDE.md")), "kit not added")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_refuses_a_folder_with_its_own_claude_md():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        for name in ("CLAUDE.md", "AGENTS.md"):
+            folder = os.path.join(tmp, name)
+            write_file(folder, name, "their rules\n")
+            before = snapshot(folder)
+            code, out, _ = install(folder, "--here")
+            ok(code == 4 and out.startswith("HAS_CLAUDE_MD:"), (code, out))
+            ok(snapshot(folder) == before, "files changed")
+            code, out, _ = install(folder)
+            ok(code == 3, "without --here it is NOT_EMPTY")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_in_the_kit_folder_or_a_template_copy_is_a_no_op():
+    code, out, _ = install(ROOT)
+    ok(code == 0 and out == "ok: this folder is the kit", (code, out))
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, ".claude/skills/setup/SKILL.md", "x\n")
+        write_file(tmp, "me/profile.md", "mine\n")
+        before = snapshot(tmp)
+        code, out, _ = install(tmp)
+        ok(code == 0 and "template copy" in out and "update.sh" in out and "\n" not in out, (code, out))
+        ok(snapshot(tmp) == before, "a template copy was changed")
+        code, out, _ = install(tmp, "--here")
+        ok(code == 0 and snapshot(tmp) == before, "a template copy was changed with --here")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_refresh_keeps_the_persons_files():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        old = make_source(tmp, "old", "0.2.9", manifest_extra=["kit/gone.txt"], files={"kit/gone.txt": "old\n"})
+        new = make_source(tmp, "new", "0.3.9", files={"kit/playbook/cv.md": "NEW PLAYBOOK\n"})
+        target = os.path.join(tmp, "work")
+        code, out, err = install(target, script=os.path.join(old, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("set up: lucky-break 0.2.9"), (code, out, err))
+        ok(os.path.exists(os.path.join(target, "kit", "gone.txt")), "old file installed")
+        write_file(target, "me/profile.md", "my profile\n")
+        write_file(target, "me/facts.md", "my facts\n")
+        write_file(target, "jobs/cv/acme.json", "{}\n")
+        write_file(target, "jobs/STATUS.md", "my status\n")
+        write_file(target, "kit/mine.txt", "added by the person\n")
+        write_file(target, "kit/playbook/cv.md", "edited by the person\n")
+        keep = {k: v for k, v in snapshot(target).items() if k.startswith(("me/", "jobs/"))}
+        code, out, err = install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out == "updated: 0.2.9 -> 0.3.9", (code, out, err))
+        ok({k: v for k, v in snapshot(target).items() if k.startswith(("me/", "jobs/"))} == keep, "me/ or jobs/ changed")
+        ok(read_file(target, "kit/mine.txt") == "added by the person\n", "a person's file in kit/ was removed")
+        ok(not os.path.exists(os.path.join(target, "kit", "gone.txt")), "a dropped kit file stayed")
+        ok(read_file(target, "kit/playbook/cv.md") == "NEW PLAYBOOK\n", "a changed kit file was not updated")
+        ok(read_file(target, "kit/VERSION").strip() == "0.3.9", "version not updated")
+        code, out, _ = install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(out == "ok: up to date (0.3.9)", out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_ignorable_entries_count_as_empty():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        for name in (".git", ".claude"):
+            os.makedirs(os.path.join(tmp, name))
+        for name in (".DS_Store", "Thumbs.db", "desktop.ini"):
+            write_file(tmp, name, "x")
+        write_file(tmp, ".claude/settings.local.json", "{}")
+        code, out, err = install(tmp)
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        other = os.path.join(tmp, "other")
+        write_file(other, ".claude/commands/x.md", "x\n")
+        code, out, _ = install(other)
+        ok(code == 0 and read_file(other, ".claude/commands/x.md") == "x\n", "anything under .claude still counts as empty")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_works_without_git_and_sets_up_git_when_present():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        nogit = os.path.join(tmp, "nogit")
+        code, out, err = install(nogit, path=tmp)  # PATH has no git
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        ok(not os.path.exists(os.path.join(nogit, ".git")), "git folder made without git")
+        if shutil.which("git"):
+            withgit = os.path.join(tmp, "withgit")
+            iso = {"HOME": tmp, "USERPROFILE": tmp, "GIT_CONFIG_GLOBAL": os.path.join(tmp, "nogitconfig"), "GIT_CONFIG_NOSYSTEM": "1"}
+            code, out, err = install(withgit, extra_env=iso)
+            ok(code == 0, (code, out, err))
+            ok(os.path.isdir(os.path.join(withgit, ".git")), "git init not run")
+            name = subprocess.run(["git", "config", "user.name"], cwd=withgit, env=dict(os.environ, **iso),
+                                  stdout=subprocess.PIPE).stdout.decode().strip()
+            ok(name == "lucky-break", f"user.name is {name!r}")
+            ok(subprocess.run(["git", "status", "--short"], cwd=withgit, env=dict(os.environ, **iso),
+                              stdout=subprocess.PIPE).returncode == 0, "git status fails")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_gives_friendly_errors():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "afile", "x")
+        code, out, err = install(os.path.join(tmp, "afile"))
+        ok(code == 2 and err.startswith("error:") and "Traceback" not in err, (code, err))
+        code, out, err = install(tmp, "--bogus")
+        ok(code == 2 and "usage" in err, (code, err))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_sets_up_around_a_cv_and_claude_settings():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, ".claude/settings.json", "{}\n")
+        with open(os.path.join(tmp, "My CV.PDF"), "wb") as fh:
+            fh.write(b"%PDF-1.4 old cv\n")
+        write_file(tmp, "notes.txt", "n\n")
+        code, out, err = install(tmp)
+        ok(code == 0 and out.startswith("set up:") and "found documents: My CV.PDF, notes.txt" in out, (code, out, err))
+        with open(os.path.join(tmp, "My CV.PDF"), "rb") as fh:
+            ok(fh.read() == b"%PDF-1.4 old cv\n", "the CV was touched")
+        ok(read_file(tmp, ".claude/settings.json") == "{}\n" and os.path.exists(os.path.join(tmp, "me", "profile.md")), "set-up")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_folder_with_a_subfolder_is_not_empty():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        write_file(tmp, "cv.pdf", "x")
+        os.makedirs(os.path.join(tmp, "Old"))
+        before = snapshot(tmp)
+        code, out, _ = install(tmp)
+        ok(code == 3 and out.startswith("NOT_EMPTY:") and snapshot(tmp) == before, (code, out))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_remembers_the_job_search_subfolder():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        old = make_source(tmp, "old", "0.2.9")
+        new = make_source(tmp, "new", "0.3.9", files={"kit/playbook/cv.md": "NEW PLAYBOOK\n"})
+        parent = os.path.join(tmp, "parent")
+        write_file(parent, "notes/todo.txt", "x\n")
+        sub = os.path.join(parent, "job-search")
+        code, out, err = install(sub, script=os.path.join(old, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        write_file(sub, "me/profile.md", "mine\n")
+        code, out, err = install(parent, script=os.path.join(old, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.splitlines()[-1].startswith("USE_SUBFOLDER: job-search"), (code, out, err))
+        code, out, err = install(parent, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and "updated: 0.2.9 -> 0.3.9" in out and out.splitlines()[-1].startswith("USE_SUBFOLDER: job-search"), (code, out, err))
+        ok(read_file(sub, "kit/playbook/cv.md") == "NEW PLAYBOOK\n" and read_file(sub, "kit/VERSION").strip() == "0.3.9", "subfolder not refreshed")
+        ok(read_file(sub, "me/profile.md") == "mine\n" and not os.path.exists(os.path.join(parent, "CLAUDE.md")), "wrong folder touched")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_never_downgrades():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        old = make_source(tmp, "old", "0.2.9")
+        new = make_source(tmp, "new", "0.10.0")
+        target = os.path.join(tmp, "work")
+        install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        before = snapshot(target)
+        code, out, _ = install(target, script=os.path.join(old, "kit", "scripts", "install.py"))
+        ok(code == 0 and out == "ok: folder kit is newer (0.10.0 > 0.2.9)", (code, out))
+        ok(snapshot(target) == before, "a downgrade changed files")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_nested_git_leaves_the_parent_repository_alone():
+    if not shutil.which("git"):
+        raise Skip("needs git")
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        iso = dict(os.environ, HOME=tmp, USERPROFILE=tmp, GIT_CONFIG_GLOBAL=os.path.join(tmp, "nogitconfig"), GIT_CONFIG_NOSYSTEM="1")
+        parent = os.path.join(tmp, "parent")
+        os.makedirs(parent)
+        subprocess.run(["git", "init", "-q"], cwd=parent, env=iso, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        cfg = os.path.join(parent, ".git", "config")
+        with open(cfg, "rb") as fh:
+            before = fh.read()
+        target = os.path.join(parent, "job-search")
+        code, out, err = install(target, extra_env=iso)
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        with open(cfg, "rb") as fh:
+            ok(fh.read() == before, "the parent repository config changed")
+        ok(os.path.isdir(os.path.join(target, ".git")), "the target has no .git of its own")
+        # an existing repository of the person's is left alone, identity included
+        own = os.path.join(tmp, "own")
+        os.makedirs(own)
+        subprocess.run(["git", "init", "-q"], cwd=own, env=iso, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        with open(os.path.join(own, ".git", "config"), "rb") as fh:
+            own_before = fh.read()
+        code, out, err = install(own, extra_env=iso)
+        ok(code == 0, (code, out, err))
+        with open(os.path.join(own, ".git", "config"), "rb") as fh:
+            ok(fh.read() == own_before, "an existing repository config changed")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_handles_spaces_and_non_ascii_in_the_path():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        target = os.path.join(tmp, "Mi búsqueda de trabajo ñ")
+        code, out, err = install(target)
+        ok(code == 0 and out.startswith("set up:"), (code, out, err))
+        ok(os.path.exists(os.path.join(target, "me", "profile.md")), "no profile")
+        code, out, _ = install(target)
+        ok(out == "ok: up to date (0.3.0)", out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_refresh_ignores_hostile_manifest_lines():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        new = make_source(tmp, "new", "0.3.9")
+        target = os.path.join(tmp, "work")
+        install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        write_file(target, "kit/VERSION", "0.1.0\n")
+        write_file(tmp, "victim.txt", "keep\n")
+        write_file(target, "me/keep.md", "keep\n")
+        write_file(target, "keep-top.txt", "keep\n")
+        outside = os.path.join(tmp, "victim.txt").replace(os.sep, "/")
+        with open(os.path.join(target, "kit", "MANIFEST"), "a", encoding="utf-8", newline="\n") as fh:
+            fh.write("kit/../../victim.txt\n../victim.txt\nexamples/../../victim.txt\n" + outside + "\nme/keep.md\nkeep-top.txt\n")
+        code, out, err = install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("updated:"), (code, out, err))
+        ok(read_file(tmp, "victim.txt") == "keep\n" and read_file(target, "me/keep.md") == "keep\n"
+           and read_file(target, "keep-top.txt") == "keep\n", "a hostile manifest line deleted a file")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_copies_are_writable_when_the_source_is_read_only():
+    if os.name == "nt":
+        raise Skip("POSIX permissions")
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        src = make_source(tmp, "src", "0.3.9")
+        for rel in ("kit/playbook/cv.md", "kit/update.sh", "CLAUDE.md"):
+            os.chmod(os.path.join(src, *rel.split("/")), 0o444 if rel != "kit/update.sh" else 0o555)
+        target = os.path.join(tmp, "work")
+        script = os.path.join(src, "kit", "scripts", "install.py")
+        code, out, err = install(target, script=script)
+        ok(code == 0, (code, out, err))
+        for rel in ("kit/playbook/cv.md", "kit/update.sh", "CLAUDE.md"):
+            ok(os.access(os.path.join(target, *rel.split("/")), os.W_OK), f"{rel} is not writable")
+        ok(os.access(os.path.join(target, "kit", "update.sh"), os.X_OK), "update.sh lost its executable bit")
+        write_file(src, "kit/VERSION", "0.4.0\n")
+        code, out, err = install(target, script=script)
+        ok(code == 0 and out.startswith("updated:"), (code, out, err))
+        ok(os.access(os.path.join(target, "kit", "playbook", "cv.md"), os.W_OK), "refreshed copy not writable")
+    finally:
+        for dp, dns, fns in os.walk(tmp):
+            for n in dns + fns:
+                try:
+                    os.chmod(os.path.join(dp, n), 0o755)
+                except OSError:
+                    pass
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_refresh_writes_the_version_last():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        old = make_source(tmp, "old", "0.2.9")
+        new = make_source(tmp, "new", "0.3.9", files={"kit/playbook/cv.md": "NEW PLAYBOOK\n", "kit/playbook/zz.md": "ZZ\n"},
+                          manifest_extra=["kit/playbook/zz.md"])
+        target = os.path.join(tmp, "work")
+        install(target, script=os.path.join(old, "kit", "scripts", "install.py"))
+        blocker = os.path.join(target, "kit", "playbook", "zz.md")
+        os.makedirs(blocker)  # a folder where a file must go: that copy fails
+        code, out, err = install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 2 and "Traceback" not in err, (code, out, err))
+        ok(read_file(target, "kit/VERSION").strip() == "0.2.9", "VERSION moved before the refresh finished")
+        os.rmdir(blocker)
+        code, out, err = install(target, script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out == "updated: 0.2.9 -> 0.3.9", (code, out, err))
+        ok(read_file(target, "kit/playbook/zz.md") == "ZZ\n" and read_file(target, "kit/playbook/cv.md") == "NEW PLAYBOOK\n", "redo incomplete")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def kit_version_matches_the_plugin():
+    with open(os.path.join(ROOT, ".claude-plugin", "plugin.json"), encoding="utf-8") as fh:
+        plugin = json.load(fh)["version"]
+    ok(read_file(ROOT, "kit/VERSION") == plugin + "\n", "kit/VERSION must equal the version in .claude-plugin/plugin.json")
+    with open(MANIFEST, encoding="utf-8") as fh:
+        lines = fh.read().splitlines()
+    ok("kit/VERSION" in lines and "kit/scripts/install.py" in lines, "kit/VERSION and install.py must be in kit/MANIFEST")
+    for rel in ("lucky-break.zip", "lucky-break-brief.md", "Maya_Ortiz_CV_Tidewater.pdf"):
+        ok(rel not in lines, f"{rel} must never be in kit/MANIFEST")
+    ok("## " + plugin + " (" in read_file(ROOT, "CHANGELOG.md"), "CHANGELOG.md has no section for this version")
+
+
+@test
+def skills_share_the_folder_first_paragraph():
+    found = set()
+    for name in ("setup", "apply", "cv", "scout", "prep"):
+        text = read_file(ROOT, f".claude/skills/{name}/SKILL.md")
+        ok(text.count("**Folder first.**") == 1, f"{name}: needs exactly one Folder first paragraph")
+        para = text[text.index("**Folder first.**"):].split("\n\n")[0]
+        ok('${CLAUDE_SKILL_DIR}/../../../kit/scripts/install.py' in para, f"{name}: install.py command")
+        ok("lucky-break repository" not in text and "Use this template" not in text, f"{name}: old wording left")
+        ok("`CLAUDE.md` in the person's job-search folder" in text, f"{name}: core rules wording")
+        found.add(para)
+    ok(len(found) == 1, "the Folder first paragraph differs between skills")
+    ok(len(next(iter(found)).split()) <= 200, "Folder first is too long")
+
+
+@test
+def update_sh_stops_in_a_plugin_copy():
+    if not shutil.which("sh") or os.name == "nt":
+        raise Skip("needs sh")
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        install(tmp)
+        before = snapshot(tmp)
+        p = subprocess.run(["sh", os.path.join(tmp, "kit", "update.sh")], cwd=tmp, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        out = p.stdout.decode()
+        ok(p.returncode == 0 and "plugin" in out and len(out.strip().splitlines()) == 1, (p.returncode, out))
+        ok(snapshot(tmp) == before, "update.sh changed a plugin copy")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def scripts_run_in_a_set_up_folder():
+    tmp = tempfile.mkdtemp(prefix="lb-inst-")
+    try:
+        install(tmp)
+        e = dict(os.environ, PYTHONIOENCODING="utf-8")
+        for args in (["kit/scripts/tracker.py", "due"], ["kit/scripts/facts.py", "--lint"],
+                     ["kit/scripts/tracker.py", "prospect", "list"]):
+            p = subprocess.run([sys.executable] + args, cwd=tmp, env=e, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+            ok(p.returncode == 0, f"{' '.join(args)}: {p.stdout.decode()[-300:]} {p.stderr.decode()[-300:]}")
+        p = subprocess.run([sys.executable, "kit/scripts/cv.py"], cwd=tmp, env=e, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        ok(b"Traceback" not in p.stderr, "cv.py crashed in a set-up folder")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_script_has_no_dashes():
+    with open(INSTALL, encoding="utf-8") as fh:
+        text = fh.read()
+    ok("\u2014" not in text and "\u2013" not in text, "install.py has an em or en dash")
 
 
 # ---------- runner ----------

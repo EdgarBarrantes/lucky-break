@@ -9,23 +9,34 @@ J'ai créé ce kit pendant ma propre recherche d'emploi en 2026. Il m'a aidé à
 ## Ce qu'il vous faut
 
 - Un abonnement payant à Claude qui inclut [Claude Code](https://claude.com/claude-code).
-- Un compte GitHub gratuit (github.com). C'est là que vit votre copie privée du kit.
 - Environ 30 minutes pour la première conversation. Votre CV actuel ou un export PDF de LinkedIn aide, mais vous pouvez commencer sans.
+- Python sur votre ordinateur, pour fabriquer le PDF de votre CV. Claude installe lui-même les deux petits paquets nécessaires. Si Python lui-même manque, Claude vous le dit ; c'est un téléchargement gratuit sur python.org.
+- Un compte GitHub gratuit (github.com), mais seulement pour la deuxième voie ci-dessous.
 
-Pas besoin de savoir programmer, et pour commencer sur le web il n'y a rien à installer.
+Pas besoin de savoir programmer.
 
-## Démarrer en trois étapes
+## Démarrer (la voie facile) : le plugin
 
-1. **Créez votre copie privée.** Sur cette page, cliquez sur le bouton vert **Use this template** (utiliser ce modèle), puis sur **Create a new repository** (créer un nouveau dépôt). Donnez-lui le nom que vous voulez, choisissez **Private** (privé) et cliquez sur **Create repository** (créer le dépôt). N'utilisez pas **Fork** : un fork d'un dépôt public ne peut pas être rendu privé, et cette copie contiendra vos données personnelles (votre téléphone, vos prétentions salariales, vos notes privées).
-2. **Ouvrez votre copie dans Claude Code.** L'une de ces options convient :
-   - Sur le web : allez sur claude.ai/code et choisissez votre nouveau dépôt (il vous demandera de connecter votre compte GitHub).
-   - Dans l'application de bureau Claude : ouvrez l'onglet Code et choisissez votre dépôt ou son dossier.
-   - Dans un terminal : faites un `git clone` de votre dépôt, entrez-y avec `cd` et lancez `claude`.
-3. **Dites « aide-moi à démarrer »** (dans votre langue). Claude prend le relais.
+1. **Ajoutez le plugin.**
+   - Dans l'application de bureau Claude ou sur claude.ai : **Customize** (personnaliser), puis **Plugins**, puis **Add** (ajouter), puis **Add marketplace** (ajouter une marketplace). Saisissez `EdgarBarrantes/lucky-break`, puis installez **lucky-break**.
+   - Dans Claude Code, dans un terminal : `/plugin marketplace add EdgarBarrantes/lucky-break`, puis `/plugin install lucky-break@lucky-break`.
+   - Les noms des menus peuvent changer ; vous retrouverez toujours le plugin grâce au nom de ce dépôt, EdgarBarrantes/lucky-break.
+2. **Créez un dossier neuf et vide** pour votre recherche d'emploi (par exemple « job-search » dans Documents) et ouvrez-le dans Claude. Dans l'application de bureau : l'onglet Code, puis choisissez le dossier. Dans un terminal : placez-vous dans le dossier avec `cd` et lancez `claude`.
+3. **Dites « aide-moi à démarrer »** (dans votre langue). Claude met dans ce dossier tout ce dont il a besoin et prend le relais.
 
 Après environ 30 minutes de discussion, vous aurez un profil, une banque de faits et un premier CV. Ensuite, collez le lien d'une offre et dites « aide-moi à postuler », ou demandez à quelles offres postuler aujourd'hui.
 
-Sur le web, et dans certains autres environnements, le travail de Claude peut être enregistré sur une branche à part (une version parallèle de vos fichiers). À la fin de la conversation, Claude vous le dira et vous demandera de la fusionner (ou d'ouvrir et de fusionner une pull request), pour que votre prochaine conversation reparte de là.
+Ce qui a été testé : Claude Code dans un terminal sous Linux, et des tests automatiques sous Windows et Linux. Cowork et l'application de bureau utilisent le même système de plugins, mais ont été moins testés. Vos retours sont les bienvenus sur la [page des issues](https://github.com/EdgarBarrantes/lucky-break/issues).
+
+## L'autre voie : votre copie privée sur GitHub (modèle)
+
+Choisissez-la si vous voulez utiliser Claude Code sur le web (il lui faut un dépôt GitHub, c'est-à-dire un dossier de projet stocké sur GitHub), ou si vous voulez que votre recherche d'emploi soit sauvegardée dans votre propre dépôt GitHub privé.
+
+1. **Créez votre copie privée.** Sur cette page, cliquez sur le bouton vert **Use this template** (utiliser ce modèle), puis sur **Create a new repository** (créer un nouveau dépôt). Donnez-lui le nom que vous voulez, choisissez **Private** (privé) et cliquez sur **Create repository** (créer le dépôt). N'utilisez pas **Fork** : un fork d'un dépôt public ne peut pas être rendu privé, et cette copie contiendra vos données personnelles (votre numéro de téléphone, vos prétentions salariales, vos notes privées).
+2. **Ouvrez votre copie dans Claude Code** : sur le web, à l'adresse claude.ai/code (il vous demandera de connecter votre compte GitHub), dans l'application de bureau (onglet Code), ou dans un terminal (`git clone` de votre dépôt, `cd`, puis `claude`).
+3. **Dites « aide-moi à démarrer »** (dans votre langue).
+
+Sur le web, et dans certains autres environnements, le travail de Claude peut être enregistré sur une branche à part (une version parallèle de vos fichiers). À la fin de la conversation, Claude vous le dira et vous demandera de la fusionner (ou d'ouvrir et de fusionner une pull request), pour que votre prochaine conversation parte de là.
 
 ## Langues
 
@@ -49,9 +60,9 @@ Claude vous parle dans la langue dans laquelle vous lui écrivez. Il rédige vot
 - Modifier votre LinkedIn ou d'autres profils publics sans que vous ayez approuvé le texte exact.
 - Envoyer vos données vers un dépôt public. Avant d'enregistrer votre travail sur GitHub, Claude vérifie que votre dépôt est privé. S'il ne peut pas le confirmer, il n'envoie rien et vous explique comment corriger cela ; il peut vous demander de regarder la page de votre dépôt et de lui dire ce que vous y voyez. Sur le web, le travail qui n'a pas été envoyé est perdu à la fin de la session : Claude règle donc ce point au début, avant l'entretien.
 
-## Confidentialité
+## Où vivent vos données
 
-Vos données ne vivent que dans votre propre dépôt privé, dans les dossiers `me/` et `jobs/`. Rien n'est envoyé à l'auteur de ce kit. Claude lit vos fichiers dans votre session Claude, avec vos propres comptes Claude et GitHub, comme dans n'importe quelle autre conversation avec lui.
+Tout se trouve dans `me/` et `jobs/` : dans le dossier que vous avez ouvert (voie plugin) ou dans votre dépôt privé (voie modèle). Rien n'est envoyé à l'auteur de ce kit. Claude lit vos fichiers dans votre propre session Claude, selon les conditions d'Anthropic pour votre abonnement, comme dans n'importe quelle autre conversation avec lui. Avec la voie plugin, rien ne quitte votre ordinateur sauf par cette session Claude. Il n'y a pas de sauvegarde automatique : copiez le dossier dans un endroit sûr de temps en temps. Plus de détails dans [PRIVACY.md](PRIVACY.md) (en anglais).
 
 ## Ce que vous obtenez
 
@@ -59,26 +70,35 @@ Vos données ne vivent que dans votre propre dépôt privé, dans les dossiers `
 me/          vos données : profil, banque de faits, style d'écriture, CV de base (cv.json), leçons, fichiers que vous avez partagés
 jobs/        STATUS.md (notes entre deux conversations), CSV de suivi, variantes de CV et PDF, offres, notes sur les entreprises, préparation
 kit/         les scripts (cv, check, recherche de faits, suivi) et le guide que suit Claude
-.claude/     les skills : setup, apply, cv, scout, prep
+.claude/     les skills : setup, apply, cv, scout, prep (copie issue du modèle uniquement)
 examples/    des exemples complets et fictifs : Maya (ingénieure backend, anglais), Lucía (infirmière, espagnol), Claire (assistante de direction, français), Jonas (mécanicien industriel, allemand)
 ```
+
+Dans un dossier de plugin, il n'y a pas de `.claude/` : les skills viennent du plugin.
 
 Les scripts sont du Python simple (`pip install -r requirements.txt` ; Claude le fait pour vous) : `kit/scripts/cv.py` produit un PDF à une colonne, compatible avec les logiciels de recrutement (ATS), et une copie texte ; `check.py` vérifie les points sur lesquels les logiciels ATS et les filtres IA butent souvent ; `facts.py` cherche dans votre banque de faits ce que demande une offre ; `tracker.py` tient les CSV des candidatures et des offres à regarder, que vous pouvez aussi ouvrir dans un tableur (gardez la ligne d'en-tête et enregistrez au format CSV). Vous préférez Google Sheets pour le suivi ? Dites-le pendant la configuration.
 
 ## Mises à jour
 
-De nouvelles versions du kit sont publiées de temps en temps (voir `CHANGELOG.md`). Pour en obtenir une, demandez à Claude de mettre le kit à jour, ou lancez vous-même `sh kit/update.sh`. La commande télécharge la dernière version du kit et remplace les fichiers propres au kit (instructions, skills, scripts, guide, exemples et ce README) par la nouvelle version, et supprime les fichiers du kit que la nouvelle version ne contient plus. Les fichiers que vous avez ajoutés vous-même sont conservés, et vos dossiers `me/` et `jobs/` ne sont jamais touchés. Elle s'arrête si des fichiers du kit ont des modifications non enregistrées. Les modifications que vous avez validées par un commit dans des fichiers du kit (comme `CLAUDE.md` ou les skills) sont remplacées par la nouvelle version : écrivez vos propres règles dans `me/profile.md`. Le résultat est préparé mais pas validé : demandez à Claude, ou lancez `git diff --cached`, pour voir ce qui a changé, puis faites un commit. Si votre copie ne vient pas de ce dépôt, vous pouvez donner l'adresse (ou le chemin d'un dossier) après la commande : `sh kit/update.sh <adresse>`.
+De nouvelles versions du kit sont publiées de temps en temps (voir `CHANGELOG.md`).
 
-## Comme plugin
+- **Voie plugin :** mettez le plugin à jour dans Claude (**Customize**, puis **Plugins**, ou `/plugin update lucky-break@lucky-break` dans le terminal). La prochaine fois que vous discutez dans votre dossier, Claude met lui-même à jour les fichiers du kit. Vos dossiers `me/` et `jobs/` ne sont jamais touchés.
+- **Voie modèle :** demandez à Claude de mettre le kit à jour, ou lancez vous-même `sh kit/update.sh`. La commande remplace les fichiers propres au kit par la dernière version et conserve ceux que vous avez ajoutés. Vos dossiers `me/` et `jobs/` ne sont jamais touchés. Les modifications que vous avez faites dans des fichiers du kit (comme `CLAUDE.md` ou les skills) sont remplacées : mettez vos propres règles dans `me/profile.md`. La commande s'arrête si des fichiers du kit ont des modifications non enregistrées, et laisse le résultat prêt à être relu et validé (demandez à Claude, ou lancez `git diff --cached`). Si votre copie vient d'ailleurs, indiquez l'adresse après la commande : `sh kit/update.sh <adresse>`.
 
-Vous pouvez aussi ajouter ce dépôt comme marketplace de plugins Claude Code, ce qui rend les skills (`setup`, `apply`, `cv`, `scout`, `prep`) disponibles dans n'importe quelle session Claude Code :
+## Est-ce pour moi ?
 
-```
-/plugin marketplace add EdgarBarrantes/lucky-break
-/plugin install lucky-break@lucky-break
-```
+- Il faut un abonnement payant à Claude qui inclut Claude Code.
+- Claude peut se tromper. Relisez tout ce qu'il rédige avant de l'envoyer.
+- Il ne postule pas à votre place et ne clique pas sur le bouton d'envoi. Cela, c'est à vous de le faire.
+- Les titres de rubriques du CV existent déjà en quatre langues (anglais, espagnol, français, allemand) ; pour les autres langues, ils peuvent être fixés à la main.
 
-Ensuite, `/lucky-break:setup`, `/lucky-break:apply`, etc. Sachez bien ce que cela fait et ne fait pas : le plugin ne vous donne que les skills. Vos données restent dans votre propre copie du modèle, et le guide et les scripts sont dans cette copie. Dans votre copie, vous n'avez pas besoin du plugin, car les skills y sont déjà. Chaque skill porte elle-même les règles de base (rien d'inventé, rien envoyé vers un dépôt public, c'est vous qui cliquez sur le bouton d'envoi), mais les règles complètes sont dans `CLAUDE.md` de votre copie : faites donc votre recherche d'emploi dans votre copie.
+## Questions, problèmes, idées
+
+Ouvrez une issue sur la [page des issues](https://github.com/EdgarBarrantes/lucky-break/issues). Les issues sont publiques : ne collez ni votre CV ni aucune donnée personnelle. Pour signaler un problème de sécurité en privé, voir [SECURITY.md](SECURITY.md).
+
+## Contribuer
+
+Voir [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md).
 
 ## Licence
 

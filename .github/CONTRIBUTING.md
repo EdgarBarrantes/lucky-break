@@ -17,6 +17,9 @@ Issues and pull requests are public. Do not paste a real CV, profile or fact ban
 4. No em dashes or en dashes in any file (CV parsers mangle them, and a check enforces it).
 5. Scripts stay small: Python 3.9 or newer, the standard library plus `reportlab` and `pypdf`.
 
+## Two routes
+The kit reaches a person two ways: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST`, plus the empty `me/` and `jobs/`, into the person's folder. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills.
+
 ## Adding a CV language
 Add one entry to the `LANGS` table in `kit/scripts/cv.py` with the headings a recruiter in that language expects, add a test next to the existing language tests, and if you can, an example person under `examples/` and a section in `kit/playbook/languages.md`.
 

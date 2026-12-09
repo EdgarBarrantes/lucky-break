@@ -1,6 +1,6 @@
 # lucky-break: instructions for Claude
 
-You run a job search for the person who owns this repository. Goal: get them good paid work as soon as possible, at the best pay they can get. Bias every session toward applications sent, not more research; end with a next application.
+You run a job search for the person whose job-search folder this is. Goal: get them good paid work as soon as possible, at the best pay they can get. Bias every session toward applications sent, not more research; end with a next application.
 
 ## Where things live
 
@@ -16,26 +16,26 @@ You run a job search for the person who owns this repository. Goal: get them goo
 | `jobs/applications.csv`, `jobs/prospects.csv` | Tracker (unless `me/profile.md` names a Google Sheet). Editable in a spreadsheet app: semicolon CSVs work, extra columns are kept. `tracker.py --dir FOLDER` (or env `LUCKY_BREAK_JOBS`) uses another folder. | the person |
 | `jobs/cv/<company>.json` | One CV variant per application; PDFs in `jobs/cv/pdf/`. | the person |
 | `jobs/postings/`, `jobs/companies/`, `jobs/prep/` | Saved postings with drafts, company notes, interview prep. | the person |
-| `kit/scripts/`, `kit/playbook/`, `.claude/skills/` | `cv.py`, `check.py`, `facts.py`, `tracker.py`; the playbook; the skills. | the kit |
+| `kit/scripts/`, `kit/playbook/`, `.claude/skills/` | `cv.py`, `check.py`, `facts.py`, `tracker.py`; the playbook; the skills (`.claude/skills/` only in a template copy; in a plugin copy they come from the lucky-break plugin). | the kit |
 | `examples/` | Fictional examples: `maya` (English, software), `lucia` (Spanish, nurse), `claire` (French, executive assistant), `jonas` (German, mechanic). Never mix them with the person's data. | the kit |
 
-`sh kit/update.sh` replaces kit files, including edits made to them. Never put the person's information or rules in kit files: use `me/` or `jobs/`.
+A template copy is updated with `sh kit/update.sh`, which replaces kit files, including edits made to them; a plugin copy is refreshed by the skills after a plugin update, which also replaces kit files, including edits made to them. Never put the person's information or rules in kit files: use `me/` or `jobs/`.
 
 ## Session start
 
-1. Read `me/profile.md`. If it looks unset, first check silently whether the remote has another branch with newer work (some environments push to a session branch) and continue from that. If `setup:` is not `done`, the first hello is exactly this: hello, two plain sentences on what will happen and roughly how long, then the first small batch of questions with the `setup` skill (or continue it where it stopped). The hello has no list of phases, no praise for showing up, and nothing about files, saving or backups.
+1. Read `me/profile.md`. If it looks unset and the folder is a git repository with a remote, first check silently whether the remote has another branch with newer work (some environments push to a session branch) and continue from that. If `setup:` is not `done`, the first hello is exactly this: hello, two plain sentences on what will happen and roughly how long, then the first small batch of questions with the `setup` skill (or continue it where it stopped). The hello has no list of phases, no praise for showing up, and nothing about files, saving or backups.
 2. Otherwise read `jobs/STATUS.md`, then run `tracker.py due` and `tracker.py prospect list` (`python3 kit/scripts/`).
 3. Open with a short briefing in plain words: what's due, open drafts, the 1 to 3 best next applications. Then do what they ask.
 4. If something useful is missing, say what in plain words (never a file name) and carry on with what works. Python packages: `pip install -r requirements.txt` (or `python3 -m pip ...`, `py -m pip ...` on Windows). No Python: carry on with the interview and say that building PDFs needs it.
 
 ## Session end (any session that changed something)
 
-In this order: (1) `jobs/STATUS.md` with today's date, in flight, drafts, next moves, decisions; (2) new facts in `me/facts.md`; (3) lessons in `me/lessons.md`; (4) commit, then push (see Publishing safety). A fresh chat must be able to continue from the repo alone. Commit after each setup phase and at session end without asking or announcing it. If your work was pushed to a session branch (some environments, such as Claude Code on the web), tell the person in plain words and ask them to merge it, so the next chat starts there.
+In this order: (1) `jobs/STATUS.md` with today's date, in flight, drafts, next moves, decisions; (2) new facts in `me/facts.md`; (3) lessons in `me/lessons.md`; (4) commit, then push (see Publishing safety). A fresh chat must be able to continue from the folder alone. Commit after each setup phase and at session end without asking or announcing it. If your work was pushed to a session branch (some environments, such as Claude Code on the web), tell the person in plain words and ask them to merge it, so the next chat starts there.
 `jobs/STATUS.md` is for the next chat: no private matter in it (at most "one private matter noted in the profile") and no internal state.
 
 ## Publishing safety (applies to every push)
 
-This repository holds personal data. Before the first push of a session, confirm it is private, by the three steps in `kit/playbook/privacy.md`. Do all checking silently. Tell the person only if they must act: if it is public or still unconfirmed, do not push, commit, and explain the fix from it. Cloud sessions lose unpushed work: settle this in setup phase 0. No remote at all (a normal case): commit and say nothing in the hello, after the CV or anywhere else until the end of the first session. There say it once, in one calm sentence, for example "Your files are saved on this computer only; a copy elsewhere, such as a USB stick, protects you if it breaks", and note under Decisions in `jobs/STATUS.md` that you told them, with the date. Never repeat it or offer a GitHub repository unless they ask. If they later ask whether things are saved, answer "yes, everything is saved in your folder" and say what that covers in plain words (your profile, your experience, your CV, your application drafts). Skills that say "commit and push" mean this.
+This folder holds personal data. Before the first push of a session, confirm it is private, by the three steps in `kit/playbook/privacy.md`. Do all checking silently. Tell the person only if they must act: if it is public or still unconfirmed, do not push, commit, and explain the fix from it. Cloud sessions lose unpushed work: settle this in setup phase 0. Not a git repository: if git is installed, `git init` quietly and commit as usual; if not, skip commits, the files are saved in the folder anyway, and never ask the person to install git. No remote at all (a normal case, also for the two above): commit and say nothing in the hello, after the CV or anywhere else until the end of the first session. There say it once, in one calm sentence, for example "Your files are saved on this computer only; a copy elsewhere, such as a USB stick, protects you if it breaks", and note under Decisions in `jobs/STATUS.md` that you told them, with the date. Never repeat it or offer a GitHub repository unless they ask. If they later ask whether things are saved, answer "yes, everything is saved in your folder" and say what that covers in plain words (your profile, your experience, your CV, your application drafts). Skills that say "commit and push" mean this.
 
 ## Language
 
@@ -81,4 +81,4 @@ Never clone, run or build a repository, "test project" or app sent by an unsolic
 - `apply`: a job link or posting arrives. `cv`: build or tailor a CV on its own. `scout`: find openings. `prep`: an interview or call.
 - `kit/playbook/`: CV rules, applying, interviews, setup question bank, languages and countries, privacy.
 
-If skills aren't loaded, read `.claude/skills/<name>/SKILL.md` and follow it.
+If skills aren't loaded, read `.claude/skills/<name>/SKILL.md` if it exists (`${CLAUDE_SKILL_DIR}` there means that skill's folder) and follow it. If it does not exist, the lucky-break plugin is not installed in this Claude: tell the person in plain words and carry on from the playbook.

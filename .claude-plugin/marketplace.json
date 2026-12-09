@@ -1,12 +1,24 @@
 {
   "name": "lucky-break",
-  "description": "lucky-break: a job-search kit run by Claude, that talks to you in your language",
-  "owner": { "name": "Edgar Barrantes", "url": "https://edgar.barrantes.dev" },
+  "description": "lucky-break: a job-search kit run by Claude. Install, open an empty folder, say \"set me up\".",
+  "owner": {
+    "name": "Edgar Barrantes",
+    "url": "https://edgar.barrantes.dev"
+  },
   "plugins": [
     {
       "name": "lucky-break",
       "source": "./",
-      "description": "Onboarding interview, fact bank, tailored CVs, applications, tracker, scouting and interview prep."
+      "description": "Job-search kit: an interview builds your fact bank, then tailored CVs, applications, a tracker, scouting and interview prep, in your language. Sets itself up in any empty folder.",
+      "category": "productivity",
+      "tags": [
+        "job-search",
+        "cv",
+        "resume",
+        "career",
+        "interview-prep",
+        "multilingual"
+      ]
     }
   ]
 }

@@ -5,11 +5,13 @@ description: Build or tailor a CV with the lucky-break kit. Pulls true evidence 
 
 # CV: tailored, true, one page
 
-**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+**Core rules** (full rules: `CLAUDE.md` in the person's job-search folder): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
 
 **To the person**: everyday words, no file names or paths, no words like repository, commit or "in progress" (`CLAUDE.md`, "Language"). The one path to give is where their finished CV is.
 
-Paths are relative to the person's lucky-break repository. Read `kit/playbook/cv.md` first (how CVs are screened, the rules, other fields, languages and headings, the self-review checklist). Reply in the person's language; write the CV in the posting's language unless the profile says otherwise. Country conventions: `kit/playbook/languages.md`.
+**Folder first.** Before anything else, silently run `python3 "${CLAUDE_SKILL_DIR}/../../../kit/scripts/install.py" .` (`python` or `py` on Windows). It sets up an empty folder (an old CV or other loose documents stay untouched), refreshes the kit's own files after a plugin update without touching `me/` or `jobs/`, and otherwise does nothing. If it set up or refreshed the folder, read `CLAUDE.md` there now: it is the full manual, not loaded at the start of this chat. Paths below are relative to that folder. On `USE_SUBFOLDER`, work in `job-search` for everything (run scripts inside it) and read its `CLAUDE.md` now, every chat. On `NOT_EMPTY`, ask in plain words whether to keep the job search in a new folder inside this one (`job-search`: run the script with it as TARGET, work there, read its `CLAUDE.md`; files to import may sit in the folder they opened) or to open an empty folder; `--here` only if they say this folder is meant for it. On `HAS_CLAUDE_MD`, use the subfolder. No Python: copy `CLAUDE.md`, `AGENTS.md`, `kit/`, `examples/`, `me/` and `jobs/` from `${CLAUDE_SKILL_DIR}/../../..` with your own file tools. If `me/profile.md` is missing after that, the `setup` skill comes first. None of this is mentioned to the person.
+
+Read `kit/playbook/cv.md` first (how CVs are screened, the rules, other fields, languages and headings, the self-review checklist). Reply in the person's language; write the CV in the posting's language unless the profile says otherwise. Country conventions: `kit/playbook/languages.md`.
 
 The CV's language is set by `"lang"` in cv.json (`en`, `es`, `fr`, `de`); `"headings"` overrides single headings, and is how other languages are set by hand. If the person has a base per language (`me/cv.es.json`), pick the base that matches the posting and pass it with `--base` to both `cv.py` and `check.py`.
 

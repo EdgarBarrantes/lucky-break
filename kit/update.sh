@@ -3,6 +3,7 @@
 # Usage: sh kit/update.sh [upstream-git-url-or-folder]
 #
 # What it does:
+# - For template copies. In a plugin copy (no .claude/skills/setup, but kit/VERSION) it says so and does nothing.
 # - Works from any folder inside your lucky-break repository.
 # - Stops if kit files have uncommitted changes. Commit or undo them first.
 # - Downloads the latest release from the address you give, else from the saved one
@@ -20,10 +21,16 @@ set -f
 
 DEFAULT=https://github.com/EdgarBarrantes/lucky-break.git
 # Only used to find kit files when there is no old MANIFEST.
-PATHS="kit .claude .claude-plugin .github examples CLAUDE.md AGENTS.md README.md README.es.md README.fr.md README.de.md CHANGELOG.md LICENSE requirements.txt .gitignore .gitattributes"
+PATHS="kit .claude .claude-plugin .github examples CLAUDE.md AGENTS.md README.md README.es.md README.fr.md README.de.md PRIVACY.md SECURITY.md CHANGELOG.md LICENSE requirements.txt .gitignore .gitattributes"
 
 # A folder given as the address must still work after we change directory.
 if [ -n "$1" ] && [ -d "$1" ]; then GIVEN=$(cd "$1" && pwd); else GIVEN=$1; fi
+
+HOME_DIR=$(cd "$(dirname "$0")/.." && pwd)
+if [ ! -f "$HOME_DIR/.claude/skills/setup/SKILL.md" ] && [ -f "$HOME_DIR/kit/VERSION" ]; then
+  echo "This copy is updated through the lucky-break plugin, not with update.sh. Nothing changed."
+  exit 0
+fi
 
 TOP=$(git rev-parse --show-toplevel 2>/dev/null) || { echo "This is not a git folder. Run the update from your lucky-break folder."; exit 1; }
 cd "$TOP"

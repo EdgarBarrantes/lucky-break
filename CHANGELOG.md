@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 (2026-12-09)
+
+- The plugin is self-contained. Install it, open any empty folder in Claude Code and say "set me up": the skills run `kit/scripts/install.py`, which puts the manual, scripts, playbook and empty `me/` and `jobs/` into that folder. No GitHub account, git or template needed. After a plugin update the same script refreshes the kit's own files and never touches `me/` or `jobs/`. The template route works as before.
+- A folder with other files in it is never filled silently: Claude proposes a `job-search` subfolder (or an empty folder), and a folder that already has its own `CLAUDE.md` or `AGENTS.md` is never used.
+- `kit/VERSION` holds the kit version. `kit/update.sh` now says so and does nothing in a plugin copy.
+- Folders that are not git repositories: Claude starts git quietly if it is installed and skips commits if not; the files are saved either way.
+- Tests for `install.py` and the skills' "Folder first" paragraph.
+
 ## 0.2.0 (2026-12-09)
 
 - Languages: Claude talks to the person in their language; CVs and applications are in the posting's language; one base CV per language (`--base`). `"lang"` in cv.json sets CV headings in English, Spanish, French and German (French uses "Expérience professionnelle" and a space before the colon in labels), and `"headings"` sets any other language by hand. New playbook `kit/playbook/languages.md` with CV and application conventions by country and language. The README is also in Spanish, French and German, and the scout skill points to national and regional job boards.

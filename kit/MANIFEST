@@ -17,10 +17,12 @@ AGENTS.md
 CHANGELOG.md
 CLAUDE.md
 LICENSE
+PRIVACY.md
 README.de.md
 README.es.md
 README.fr.md
 README.md
+SECURITY.md
 examples/claire/jobs/cv/helianthe.json
 examples/claire/jobs/cv/pdf/Claire_Lefevre_CV.pdf
 examples/claire/jobs/cv/pdf/Claire_Lefevre_CV.txt
@@ -62,6 +64,7 @@ examples/maya/me/facts.md
 examples/maya/me/profile.md
 examples/maya/me/voice.md
 kit/MANIFEST
+kit/VERSION
 kit/fonts/DejaVuSans-Bold.ttf
 kit/fonts/DejaVuSans-Oblique.ttf
 kit/fonts/DejaVuSans.ttf
@@ -75,6 +78,7 @@ kit/playbook/setup-interview.md
 kit/scripts/check.py
 kit/scripts/cv.py
 kit/scripts/facts.py
+kit/scripts/install.py
 kit/scripts/tracker.py
 kit/tests/run.py
 kit/update.sh
