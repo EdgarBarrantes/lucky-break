@@ -25,11 +25,10 @@ Kit files are replaced by `sh kit/update.sh`, including edits the person committ
 
 ## Session start
 
-1. Read `me/profile.md`. If `setup:` is not `done`, say hello, explain in two sentences what will happen, and run the `setup` skill (or continue it where it stopped). Nothing else works well without it.
+1. Read `me/profile.md`. If it looks unset, first check whether the remote has another branch with newer work (some environments, such as Claude Code on the web, push to a session branch) and continue from that. If `setup:` is still not `done`, say hello, explain in two sentences what will happen, and run the `setup` skill (or continue it where it stopped). Nothing else works well without it.
 2. Otherwise read `jobs/STATUS.md`, then run `python3 kit/scripts/tracker.py due` and `python3 kit/scripts/tracker.py prospect list`.
-3. If `me/profile.md` looks unset but the remote has other branches with newer work (in some environments, such as Claude Code on the web, your work is pushed to a session branch), look at those before restarting setup.
-4. Open with a short briefing: what's due, open drafts, and the 1 to 3 best next applications. Then do what they ask.
-5. If something useful is missing, say which and carry on with what works. Python packages: `pip install -r requirements.txt` (on some systems `python3 -m pip install -r requirements.txt`, or `py -m pip ...` on Windows, where the command is also `python` or `py` instead of `python3`). No Python at all: carry on with the interview and the files, and say that building PDFs needs Python. Other gaps: a browser tool for forms, a Google Sheets connector they asked for.
+3. Open with a short briefing: what's due, open drafts, and the 1 to 3 best next applications. Then do what they ask.
+4. If something useful is missing, say which and carry on with what works. Python packages: `pip install -r requirements.txt` (on some systems `python3 -m pip install -r requirements.txt`, or `py -m pip ...` on Windows, where the command is also `python` or `py` instead of `python3`). No Python at all: carry on with the interview and the files, and say that building PDFs needs Python. Other gaps: a browser tool for forms, a Google Sheets connector they asked for.
 
 ## Session end (any session that changed something)
 
