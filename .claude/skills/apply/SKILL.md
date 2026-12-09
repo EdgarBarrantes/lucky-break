@@ -17,14 +17,14 @@ Paths are relative to the person's lucky-break repository (the folder with `me/p
 - Check against `me/profile.md`: location and right to work, work setup, employment type, pay floor, deal-breakers. Note time-zone overlap demands.
 - Run `python3 kit/scripts/facts.py --file jobs/postings/<file>.md` to see what evidence exists.
 - Give a verdict in a few lines: why it fits, real gaps (be honest), pay if listed, the hiring process if stated, and a recommendation (apply now, apply with caveats, skip).
-- Add it to the tracker as a prospect if they're not applying right away: `python3 kit/scripts/tracker.py prospect add --company ... --role ... --link ... --added-by "me (chat)"` for links they brought. If the profile names a Google Sheet, update that instead.
+- Add it to the tracker as a prospect if they're not applying right away: `python3 kit/scripts/tracker.py prospect add --company ... --role ... --link <url> --location ... --pay ... --why "<why it fits>" --gaps "<unmet requirement>" --added-by "me (chat)"`. Fill location, pay, why and gaps from the posting. `--link` takes a URL only (leave it empty if the posting has none); how to apply (an email address) and the deadline go in the posting file and `jobs/STATUS.md`. If the profile names a Google Sheet, update that instead.
 
 ## 3. Prepare the application (when they want to apply)
 1. **CV**: run the `cv` skill to make `jobs/cv/<company>.json` and the PDF. Never skip tailoring; generic CVs lose at the first screen.
 2. **Company**: skim their site, blog or careers page for one specific detail worth mentioning (a product decision, an engineering post, a value they act on). Note it in `jobs/companies/<company>.md`.
 3. **Form answers**: draft every question in their voice, from facts only. 3 or 4 sentences each, leading with strengths. Standing answers come from `me/profile.md`. Salary: follow the rule in `me/profile.md`; if it says to research, use the listed band's middle, else a quick look at company size, location and published ranges, and propose a number with one line of reasoning.
 4. **Cover letter** (only if asked for or clearly helpful): under about 150 words. Why this company specifically, one proof story, one line on logistics.
-5. Save all drafts in the posting file.
+5. Save all drafts in the posting file, and update `jobs/STATUS.md` now, not only after submission: the open draft, where it lives, what is missing, the deadline. Commit.
 
 ## 4. Fill the form (if a browser tool is available)
 - Open the application in a new tab, fill fields, upload the CV to the resume input (not the cover-letter input) and check it took.

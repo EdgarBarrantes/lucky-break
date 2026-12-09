@@ -5,7 +5,7 @@ Pick from these; don't ask them all. Small batches, most useful first. Skip what
 Ask in the person's language; the bank below is in English only because the kit is. Translate the questions naturally, and store their answers in their language (keep the field keys and the `setup:` line in English).
 
 ## Languages (ask first, in one question if you can)
-0a. Which language should I talk to you in? (Detect it from how they write and confirm.)
+0a. The language to talk in is the one they write in; don't ask when it is obvious.
 0b. Which language(s) will your CVs and applications be in? Do you need CVs in more than one? (If two or more, plan one base CV per language, see `cv.md`.)
 
 ## Targets and logistics
@@ -61,8 +61,9 @@ One section per thing, id in kebab-case:
 - story: New hires kept asking the same 30 questions. I wrote them down and built the plan around them. Learned to measure before changing things.
 ```
 
-- `tags` are the words a posting would use: tools, skills, domains, soft skills. They drive search, so be generous. Include the terms in each language the person will apply in (for example `onboarding, incorporación, accueil des nouveaux`).
+- `tags` are the words a posting would use: tools, skills, domains, soft skills. They drive search, so be generous, but each tag must still be true of the fact. Tags are not claims: CV text, skills lists and answers come only from `fact`, `cv`, `numbers` and `story`. Include the terms in each language the person will apply in (for example `onboarding, incorporación, accueil des nouveaux`).
 - `fact` is the plain truth with context; `cv` is the polished bullet; `story` is the interview version.
+- `facts.py --lint` needs `when`, `where`, `tags`, `status` and `fact` on every fact. Never write a placeholder such as "(to confirm)" in a field: use the best true value they gave ("ongoing" for something current), or leave an optional field out and mark the fact `check`.
 - Things they said: `confirmed`. Things you drafted from a document or inferred: `check` until they confirm. True but not for public use: `private`.
 - Fields for people outside software: shift pattern, ward or class size, caseload and licence names are honest scope; put them in `fact` and `numbers`.
 - Extra fields are fine (`answer:` for a reusable form answer, `public:` for how to phrase it publicly).

@@ -792,6 +792,8 @@ def tracker_prospect_flow():
         ok("Acme" in out, out)
         rc, out, err = t("prospect", "add", "--company", "B", "--role", "r", "--cv", "x")
         ok(rc != 0 and "unrecognized" in err, "unused option must be an error")
+        with open(os.path.join(t.dir, "prospects.csv"), "rb") as f:
+            ok(b"\r" not in f.read(), "prospects.csv was written with carriage returns")
     finally:
         shutil.rmtree(t.dir, ignore_errors=True)
 

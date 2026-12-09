@@ -89,7 +89,7 @@ def write(path, rows):
     tmp = path + ".tmp"
     try:
         with open(tmp, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=rows.cols, delimiter=rows.delim)
+            w = csv.DictWriter(f, fieldnames=rows.cols, delimiter=rows.delim, lineterminator="\n")
             w.writeheader()
             w.writerows(rows)
         os.replace(tmp, path)

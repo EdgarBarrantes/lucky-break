@@ -30,7 +30,7 @@ Edit `me/cv.json` (or the base for the language they want), then `python3 kit/sc
 6. Share the PDF. Commit; push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
 
 ## Never
-- Add a skill, tool, number or duty that isn't in the facts.
+- Add a skill, tool, number or duty that isn't in the facts. Take them from the `fact`, `cv`, `numbers` and `story` lines, never from `tags`: tags are search terms and may be broader than the truth.
 - Use a `check` fact without a yes, or name a `private` one.
 - Let the CV disagree with LinkedIn or their site.
 - Shrink fonts or margins to cram; cut words instead.

@@ -24,13 +24,13 @@ Before starting, read `kit/playbook/setup-interview.md` (question bank and how t
 ## Phases
 
 ### 0. Ground rules (one message)
-- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` and `kit/playbook/privacy.md` (`git remote -v`, then `gh repo view --json visibility`, else the anonymous GitHub API request, else ask them to look at their repository page and tell you; their clear yes counts). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push. In a cloud or web session, unpushed work disappears when the session ends, so settle this here, before the interview, and push after each phase once it is confirmed.
+- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` and `kit/playbook/privacy.md` (`git remote -v`, then `gh repo view --json visibility`, else the anonymous GitHub API request, else ask them to look at their repository page and tell you; their clear yes counts). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push. In a cloud or web session, unpushed work disappears when the session ends, so settle this here, before the interview, and after each phase commit without asking, and push once it is confirmed.
 - Python packages: `pip install -r requirements.txt` if `reportlab` or `pypdf` is missing (`python3 -m pip ...`, or `py -m pip ...` on Windows, where the command is `python` or `py` instead of `python3`). If Python is not available, carry on with the interview and the files, and say that the PDF step needs Python.
-- Languages: detect the language they write in and the language(s) their CVs and applications will be in, and confirm both in one question. Write them into "How Claude works with me" in `me/profile.md` ("Language Claude talks to me in", "Language(s) for CVs and applications"). If they need CVs in two languages, plan one base CV per language (phase 7).
-- Tell them what will happen: import what they have, a short interview, then a first CV.
+- Languages: the language to talk in is the one they write in; do not ask about it when it is obvious. Confirm only the language(s) for CVs and applications, as a yes/no proposal ("I'll write your CVs in Spanish, is that right?"). Write them into "How Claude works with me" in `me/profile.md` ("Language Claude talks to me in", "Language(s) for CVs and applications"). If they need CVs in two languages, plan one base CV per language (phase 7).
+- Say in two plain sentences what will happen (they share what they have, a short chat, then a first CV) and roughly how long (about 30 minutes), then go straight to the first small batch of questions. No list of phases, no technical remarks (remotes, branches) unless something needs their action.
 
 ### 1. Import what exists (fastest path)
-Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" (or "Resources"), then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Draft:
+Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" (or "Resources"), then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Keep job titles exactly as written, and add no employer descriptions or frequency words ("daily") the source lacks. Draft:
 - `me/profile.md` identity lines.
 - One fact per role, project, award or notable thing in `me/facts.md`, all with `status: check` (you drafted them).
 - A list of what's unclear or missing, to ask in phase 3.
@@ -42,7 +42,7 @@ For pay, if they don't know their market, say you'll research it per application
 
 ### 3. Walk through the work
 For each role, newest first (older or less relevant roles get less time):
-- Confirm the drafted facts (`check` to `confirmed`) or correct them.
+- Confirm the imported facts role by role (`check` to `confirmed`) or correct them. This must be done before phase 7 builds the CV.
 - Ask the role questions from the question bank: what they owned, proudest piece of work, tools, who they worked with, a problem they solved, any real numbers, why they left (a short neutral line).
 - Then the cross-cutting ones: a failure and what changed, a disagreement handled well, leading or mentoring, something they made faster, cheaper or simpler.
 Each answer becomes a fact (or improves one). Write the `cv` bullet and `story` for each.
@@ -57,6 +57,7 @@ Ask for one or two things they wrote and liked (a message, a cover letter, a pos
 Draft their standing form answers in `me/profile.md`: location, right to work, sponsorship, availability, salary rule, how they heard about roles (if they have a default), pronouns only if they want. Confirm them in one batch.
 
 ### 7. First CV
+- Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build. Anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed.
 - Build `me/cv.json` from the facts (shape: `examples/maya/me/cv.json`; also look at the example closest to their field and language in `examples/`): headline from their top target title, a 3 to 4 sentence summary, roles newest first with 2 to 4 bullets each (best first), older roles compacted, skills grouped, education.
 - Fit it to their field, not to software: for regulated or non-software work follow "Other fields" in `kit/playbook/cv.md` (licences and registrations near the top, certifications with dates, honest scope such as shift patterns, ward or class size, no "Projects" if the field doesn't use it, Education higher for new graduates and regulated professions, career changers and returners with gaps stated plainly and truthfully). No invented content: all of it from the facts.
 - Copy the paper size from the profile into cv.json `"page"`: `"Letter"` for US and Canada, `"A4"` elsewhere (the default guess if they didn't say).
@@ -66,7 +67,7 @@ Draft their standing form answers in `me/profile.md`: location, right to work, s
 - Share the PDF with them and ask for corrections. Corrections to facts go to `me/facts.md` too.
 
 ### 8. Done
-- Set `setup: done` in `me/profile.md`. Write `jobs/STATUS.md` (decisions made, next moves).
+- First write `jobs/STATUS.md`: today's date in "Last updated", decisions (including any backup choice), open drafts, next moves. Only then set `setup: done` in `me/profile.md`.
 - Run `python3 kit/scripts/facts.py --lint`.
-- Commit, and push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
+- Commit without asking, and push only if the repository is confirmed private (`CLAUDE.md`, "Publishing safety").
 - Offer the next step: run `scout` for openings, or `apply` if they have a link. Mention they can share a job link any time, and that every new fact they mention will be saved.

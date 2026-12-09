@@ -18,4 +18,4 @@ The person's repository holds personal data. Nothing may be pushed to it until i
 - In some environments, such as Claude Code on the web, your work is pushed to a session branch (for example `claude/...`), not the default branch. At the end of the session say so, and ask the person to merge it (or open and merge the pull request), so the next chat starts from it.
 
 ## No remote
-Commit locally and say once that nothing is backed up yet. Offer to connect the repository to GitHub.
+Commit locally and tell the person once, ever, that nothing is backed up yet (record it in `jobs/STATUS.md` under Decisions, with what they chose). Do not repeat it or offer to connect GitHub unless they ask.
