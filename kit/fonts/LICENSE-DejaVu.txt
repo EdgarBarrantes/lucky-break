@@ -1,6 +1,11 @@
 DejaVu fonts (DejaVuSans.ttf, DejaVuSans-Bold.ttf, DejaVuSans-Oblique.ttf)
 Source: https://github.com/dejavu-fonts/dejavu-fonts (file LICENSE)
 
+The three files here are subsets of DejaVu Sans 2.37, made with fontTools (pyftsubset) to keep
+them small: Latin (including Latin Extended and Vietnamese), Greek, Cyrillic, punctuation and
+currency signs, without hinting. No glyph outline was changed. For other scripts, name your own
+font files with "font" in cv.json.
+
 Fonts are (c) Bitstream (see below). DejaVu changes are in public domain.
 Glyphs imported from Arev fonts are (c) Tavmjong Bah (see below)
 

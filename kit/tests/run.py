@@ -2109,6 +2109,17 @@ def scripts_run_in_a_set_up_folder():
 
 
 @test
+def no_kit_file_is_over_256_kib():
+    big = []
+    for rel in read_file(ROOT, "kit/MANIFEST").splitlines():
+        rel = rel.strip()
+        path = os.path.join(ROOT, rel)
+        if rel and not rel.startswith("#") and os.path.isfile(path) and os.path.getsize(path) > 256 * 1024:
+            big.append(rel)
+    ok(not big, f"over 256 KiB: {big}")
+
+
+@test
 def install_script_has_no_dashes():
     with open(INSTALL, encoding="utf-8") as fh:
         text = fh.read()
