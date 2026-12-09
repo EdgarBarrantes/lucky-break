@@ -5,6 +5,8 @@ description: Onboarding interview for the lucky-break job-search kit. Chats with
 
 # Setup: from a chat to a fact bank and a first CV
 
+**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+
 Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). If the current folder isn't one, ask where it is, or offer to start one from the template (github.com/EdgarBarrantes/lucky-break, "Use this template", private).
 
 Aim: a usable base CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
@@ -22,13 +24,13 @@ Before starting, read `kit/playbook/setup-interview.md` (question bank and how t
 ## Phases
 
 ### 0. Ground rules (one message)
-- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` (`git remote -v`, `gh repo view --json visibility`). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push.
+- Check where the repository is stored and whether it is private, following "Publishing safety" in `CLAUDE.md` and `kit/playbook/privacy.md` (`git remote -v`, then `gh repo view --json visibility`, else the anonymous GitHub API request, else ask them to look at their repository page and tell you; their clear yes counts). If it is public or not confirmed private, tell them how to fix it now, before any personal data is written, and do not push. In a cloud or web session, unpushed work disappears when the session ends, so settle this here, before the interview, and push after each phase once it is confirmed.
 - Python packages: `pip install -r requirements.txt` if `reportlab` or `pypdf` is missing (`python3 -m pip ...`, or `py -m pip ...` on Windows, where the command is `python` or `py` instead of `python3`). If Python is not available, carry on with the interview and the files, and say that the PDF step needs Python.
 - Languages: detect the language they write in and the language(s) their CVs and applications will be in, and confirm both in one question. Write them into "How Claude works with me" in `me/profile.md` ("Language Claude talks to me in", "Language(s) for CVs and applications"). If they need CVs in two languages, plan one base CV per language (phase 7).
 - Tell them what will happen: import what they have, a short interview, then a first CV.
 
 ### 1. Import what exists (fastest path)
-Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Draft:
+Ask for any of: their current CV (PDF or Word), a LinkedIn profile export (on their profile: "More" (or "Resources"), then "Save to PDF"), a portfolio or personal site, GitHub or other public work. Save any file they give you under `me/source/` (their data, kept private) so later chats can re-read it. Read everything you get. Draft:
 - `me/profile.md` identity lines.
 - One fact per role, project, award or notable thing in `me/facts.md`, all with `status: check` (you drafted them).
 - A list of what's unclear or missing, to ask in phase 3.

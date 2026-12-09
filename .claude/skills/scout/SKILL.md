@@ -5,6 +5,8 @@ description: Find new job openings that match the person's lucky-break profile, 
 
 # Scout: find the next applications
 
+**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+
 Paths are relative to the person's lucky-break repository. Read `me/profile.md` (targets, location, setup, pay, deal-breakers) and `me/lessons.md`, and list current prospects and applications so you don't add duplicates (`python3 kit/scripts/tracker.py prospect list --all` and `list --all`).
 
 ## Search
@@ -34,4 +36,4 @@ For each keeper: `python3 kit/scripts/tracker.py prospect add --company ... --ro
 A short list: the top 1 to 3 to apply to today with one line each, then the rest. End with a concrete suggestion ("Want me to prepare Tidewater first?").
 
 ## As a scheduled task
-If they want a recurring scout and a scheduling tool is available, create one (for example weekday mornings) whose prompt says: open the lucky-break repo, run the `scout` skill, commit (push only if the repository is confirmed private, see `CLAUDE.md`, "Publishing safety"), and send a summary with a "Today: apply to" list. Mention that a cloud run can't reach their computer unless it's set up to.
+If they want a recurring scout and a scheduling tool is available, create one (for example weekday mornings) whose prompt says: open the lucky-break repo, run the `scout` skill, commit (push only if the repository is confirmed private, see `CLAUDE.md`, "Publishing safety"), and post a summary for the person with a "Today: apply to" list. Mention that a cloud run can't reach their computer unless it's set up to.

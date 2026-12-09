@@ -21,12 +21,15 @@ Status values are always in English, whatever language you write in.
 Another folder: add --dir FOLDER to any command (or set the environment variable LUCKY_BREAK_JOBS)
 to use FOLDER/applications.csv and FOLDER/prospects.csv instead of jobs/. The tests use this.
 
-Edit the CSVs by hand or in a spreadsheet app any time; keep the header row and save as CSV (UTF-8).
+Edit the CSVs by hand or in a spreadsheet app any time; keep the header row and save as CSV.
+Files with semicolons (what Excel writes in many countries) work and are saved back the same way; a file
+saved in the older Windows encoding is read and saved back as UTF-8; extra columns you add are kept.
 Close the file in the spreadsheet app before running a command that changes it.
 """
 import argparse
 import csv
 import datetime as dt
+import io
 import os
 import re
 import sys
@@ -47,24 +50,46 @@ def today():
     return dt.date.today().isoformat()
 
 
+class Table(list):
+    """Rows of one CSV, plus the columns (known ones first, then any the person added) and the delimiter."""
+    cols = None
+    delim = ","
+
+
 def read(path, cols):
+    table = Table()
+    table.cols = list(cols)
     if not os.path.exists(path):
-        return []
-    with open(path, newline="", encoding="utf-8-sig") as f:  # utf-8-sig: Excel adds a BOM
-        reader = csv.DictReader(f)
-        if reader.fieldnames is None:
-            return []
-        if "company" not in reader.fieldnames:
-            sys.exit(f"{path} has no header row (first line should be: {','.join(cols)}). Put it back and try again.")
-        return [{c: (r.get(c) or "").strip() for c in cols} for r in reader]
+        return table
+    with open(path, "rb") as f:
+        raw = f.read()
+    try:
+        text = raw.decode("utf-8-sig")  # utf-8-sig: Excel adds a BOM
+    except UnicodeDecodeError:
+        try:
+            text = raw.decode("cp1252")
+        except UnicodeDecodeError:
+            sys.exit(f"{path} is not saved as UTF-8 text. In your spreadsheet app, save it again as CSV UTF-8.")
+        print(f"Note: {path} was saved in the older Windows encoding; read it that way (it is saved as UTF-8 from now on).",
+              file=sys.stderr)
+    head = text.split("\n", 1)[0]
+    table.delim = max([",", ";", "\t"], key=head.count) if head.count(",") + head.count(";") + head.count("\t") else ","
+    reader = csv.DictReader(io.StringIO(text, newline=""), delimiter=table.delim)
+    if reader.fieldnames is None:
+        return table
+    if "company" not in reader.fieldnames:
+        sys.exit(f"{path} has no header row (first line should be: {','.join(cols)}). Put it back and try again.")
+    table.cols = list(cols) + [c for c in reader.fieldnames if c and c not in cols]
+    table.extend({c: (r.get(c) or "").strip() for c in table.cols} for r in reader)
+    return table
 
 
-def write(path, cols, rows):
+def write(path, rows):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     tmp = path + ".tmp"
     try:
         with open(tmp, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=cols)
+            w = csv.DictWriter(f, fieldnames=rows.cols, delimiter=rows.delim)
             w.writeheader()
             w.writerows(rows)
         os.replace(tmp, path)
@@ -73,8 +98,10 @@ def write(path, cols, rows):
 
 
 def find(rows, company, role=None):
-    hits = [r for r in rows if r["company"].lower() == company.lower()
-            and (not role or role.lower() in r["role"].lower())]
+    hits = [r for r in rows if r["company"].lower() == company.lower()]
+    if role:
+        exact = [r for r in hits if r["role"].lower() == role.lower()]
+        hits = exact or [r for r in hits if role.lower() in r["role"].lower()]
     if not hits:
         sys.exit(f"No row for {company}" + (f" / {role}" if role else ""))
     if len(hits) > 1:
@@ -85,14 +112,6 @@ def find(rows, company, role=None):
 def add_note(row, note):
     if note:
         row["notes"] = (row["notes"] + " | " if row["notes"] else "") + f"{today()}: {note}"
-
-
-def status_arg(allowed):
-    def check(s):
-        if s not in allowed:
-            raise argparse.ArgumentTypeError(f'"{s}" is not one of: {", ".join(allowed)}')
-        return s
-    return check
 
 
 def date_arg(s):
@@ -182,7 +201,8 @@ def main():
         print("Next steps due:" if due else "No next steps due.")
         show(due, ["company", "role", "status", "next_step", "next_step_date"])
         cutoff = (dt.date.today() - dt.timedelta(days=SILENT_DAYS)).isoformat()
-        silent = [r for r in apps if r["status"] == "Applied" and (r["last_update"] or r["date_applied"]) <= cutoff]
+        silent = [r for r in apps if r["status"] == "Applied"
+                  and (r["last_update"] or r["date_applied"]) and (r["last_update"] or r["date_applied"]) <= cutoff]
         if silent:
             print(f"Silent {SILENT_DAYS}+ days (suggest status 'No reply'):")
             show(silent, ["company", "role", "date_applied"])
@@ -200,9 +220,9 @@ def main():
         apps.append(row)
         for p in dup:  # the prospect became an application
             p["status"] = "Applied"
-        write(APPS, APP_COLS, apps)
+        write(APPS, apps)
         if dup:
-            write(PROS, PRO_COLS, pros)
+            write(PROS, pros)
         print(f"Added application: {a.company} / {a.role}")
 
     elif a.cmd == "update":
@@ -214,7 +234,7 @@ def main():
                 row[key] = val
         add_note(row, a.note)
         row["last_update"] = today()
-        write(APPS, APP_COLS, apps)
+        write(APPS, apps)
         print(f"Updated: {row['company']} / {row['role']} -> {row['status']}")
 
     elif a.sub == "add":
@@ -223,13 +243,13 @@ def main():
         pros.append(dict(added=today(), priority=a.priority or "2", company=a.company, role=a.role, link=a.link,
                          location=a.location, pay=a.pay, why=a.why, gaps=a.gaps, status="Open",
                          added_by=a.added_by or "Claude"))
-        write(PROS, PRO_COLS, pros)
+        write(PROS, pros)
         print(f"Added prospect: {a.company} / {a.role}")
 
     elif a.sub == "set":
         row = find(pros, a.company, a.role)
         row["status"] = a.status
-        write(PROS, PRO_COLS, pros)
+        write(PROS, pros)
         print(f"Prospect {row['company']} / {row['role']} -> {a.status}")
 
     else:  # prospect list

@@ -38,6 +38,9 @@
 - Details of a stage (who, when, booked or done) go in `next_step`, `next_step_date` and `notes`, never in `status`.
 - Prospects: `Open`, `Watch`, `Applied`, `Skipped`, `Closed`. `added_by` records who found it (`me (chat)`, `Claude (scout)`); it's history, not priority.
 
+## The CSV files
+The person can open `jobs/applications.csv` and `jobs/prospects.csv` in a spreadsheet app. Files saved with semicolons (Excel in many countries) work, and columns they add are kept. Keep the header row, save as CSV (UTF-8), and close the file in the app before a script changes it. `tracker.py --dir FOLDER` (or the environment variable `LUCKY_BREAK_JOBS`) uses another folder.
+
 ## Google Sheets instead of CSV (optional)
 If `me/profile.md` says `Tracker: google-sheet <id>` and a Google Sheets connector is available, keep the same columns as the CSVs in two tabs (Applications, Prospects) and update the sheet instead. Find rows by company right before writing; never reuse row numbers from an earlier read.
 

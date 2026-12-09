@@ -1,4 +1,4 @@
-"""Check a built CV the way an applicant tracking system (ATS) and an AI screener read it.
+"""Check a built CV for the things applicant tracking system (ATS) parsers and AI screeners commonly trip on.
 
 Usage:
     python3 kit/scripts/check.py                         # base CV
@@ -22,13 +22,20 @@ import re
 import shutil
 import subprocess
 import sys
+import unicodedata
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from cv import (DEFAULT_BASE, DEFAULT_ORDER, console_safe, contact_lines, font_advice, headings_for,  # noqa: E402
-                out_dir_for, output_stem, require, resolve, unsupported_chars)
+                out_dir_for, output_stem, plain, require, resolve, unsupported_chars)
 
 BAD_CHARS = {"—": "em dash", "–": "en dash", "“": "curly quote", "”": "curly quote",
-             "‘": "curly apostrophe", "’": "curly apostrophe"}
+             "‘": "curly apostrophe", "’": "curly apostrophe", "„": "low quote", "‚": "low quote"}
+
+
+def fold(s):
+    """Lower case without accents, so "Gestión" matches "gestion" (like facts.py does)."""
+    s = unicodedata.normalize("NFKD", str(s).casefold())
+    return "".join(c for c in s if not unicodedata.combining(c))
 
 
 def pdf_text(path):
@@ -53,7 +60,7 @@ def main():
     if not os.path.exists(pdf):
         sys.exit(f"{pdf} not found: build it first with kit/scripts/cv.py")
     text = pdf_text(pdf)
-    flat = re.sub(r"\s+", " ", text).lower()
+    flat = fold(re.sub(r"\s+", " ", text))
     ok = True
 
     pages = len([p for p in text.split("\f") if p.strip()]) or 1
@@ -101,8 +108,8 @@ def main():
     print("Risky characters: " + (", ".join(bad) if bad else "none"))
     ok &= not bad
 
-    contacts = [re.sub(r"^https?://(www\.)?", "", x).rstrip("/").lower() for line in contact_lines(cv) for x in line
-                if "@" in x or "." in x]
+    contacts = [fold(re.sub(r"^https?://(www\.)?", "", plain(x).strip()).rstrip("/")) for line in contact_lines(cv)
+                for x in line if "@" in plain(x) or "." in plain(x)]
     missing_contact = [c for c in contacts if c not in flat]
     print("Contact in text: " + ("yes" if not missing_contact else "MISSING " + ", ".join(missing_contact)))
     ok &= not missing_contact
@@ -110,8 +117,8 @@ def main():
     keywords = variant.get("keywords", [])
     if keywords:
         top = flat[: len(flat) // 3]
-        missing = [k for k in keywords if k.lower() not in flat]
-        low = [k for k in keywords if k.lower() in flat and k.lower() not in top]
+        missing = [k for k in keywords if fold(k) not in flat]
+        low = [k for k in keywords if fold(k) in flat and fold(k) not in top]
         print(f"Keywords: {len(keywords) - len(missing)}/{len(keywords)} present")
         if missing:
             print("  Missing (add only where true, or accept as a gap): " + ", ".join(missing))
@@ -125,7 +132,7 @@ def main():
         print("Criteria (is there quotable evidence?):")
         for c in criteria:
             evidence = c.get("evidence", [])
-            hits = [e for e in ([evidence] if isinstance(evidence, str) else evidence) if e.lower() in flat]
+            hits = [e for e in ([evidence] if isinstance(evidence, str) else evidence) if fold(e) in flat]
             print(f"  [{'meets' if hits else 'NO EVIDENCE'}] {c.get('criterion', '?')}" + (f'  <- "{hits[0]}"' if hits else ""))
             ok &= bool(hits)
 

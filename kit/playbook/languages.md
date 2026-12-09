@@ -34,6 +34,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Cover letter: "carta de presentación"; useful, short, not always required.
 - Dates: "marzo 2021 a la actualidad" or "03/2021 - actualidad". Numbers: decimal comma, thousands with a point or a space (1.234,56 EUR). Paper: A4.
 - Typical headings: Perfil (or Resumen), Experiencia profesional, Formación, Idiomas, Informática or Competencias, Otros datos.
+- Colegiación (registration with the professional body) is required to practise as a nurse and in several other regulated professions: put it near the top of the CV.
 - Degree names (Grado, Máster, Formación Profesional, "ciclo formativo de grado superior") stay as they are; add a short gloss only for a foreign reader.
 - Europass is accepted and sometimes asked for by public bodies and some large employers. Public-sector exams (oposiciones) work differently; do not guess, ask.
 - Pay expectation is often asked ("pretensiones salariales"), usually gross per year.
@@ -43,7 +44,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Words: "currículum" or "CV" in most countries; "hoja de vida" is the usual term in some (for example Colombia). In Brazil the language is Portuguese ("currículo"); these notes do not cover it, so check local examples.
 - Traditional local CVs often include a photo, date of birth, marital status and a national ID number. Multinationals and tech companies usually do without. Default to leaving them out, and follow the posting.
 - One to two pages. Cover letter is less standard than in Europe; a short message in the application form often does the job.
-- "Tú" or "usted" (and "vos" in some places, such as Argentina and Uruguay in speech) depends on country and company. In writing to a company, match the posting; if it is neutral and formal, "usted" is the safe choice.
+- "Tú" or "usted" (and "vos", which is normal in writing too in Argentina and Uruguay, including job postings such as "Sumate al equipo") depends on country and company. In writing to a company, match the posting; if it is neutral and formal, "usted" is the safe choice.
 - Pay expectation is often asked in the first form ("pretensión salarial"); say whether gross or net and the currency, since many employers hire in local currency and some in dollars.
 - Dates: day first (dd/mm/aaaa) in most countries. Number formats differ (some use a decimal point, some a comma); follow the posting.
 
@@ -63,9 +64,9 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Length: one to two pages. Reverse chronological, with dates as "03/2021 - heute". Gaps are noticed, so explain them in one honest line.
 - Photo, date of birth, nationality and marital status were traditionally on German CVs. Today they are optional, and many applicants and large or international employers leave them out; Germany's equal treatment act (AGG) is one reason employers do not ask. Switzerland and Austria tend to keep them a little more often. Default to leaving them out unless the person wants them or the posting asks; if the person is not an EU or Swiss citizen, work-permit status can matter and is better stated.
 - Address: "Sie" in applications and in first contact, "du" only if the employer uses it first (common in startups, where the posting itself says "du"). Match the posting's register.
-- Typical headings: Berufserfahrung, Ausbildung (or Studium), Kenntnisse (or Fähigkeiten), Sprachkenntnisse, Weiterbildung, Zertifikate.
+- Typical headings: Berufserfahrung, Ausbildung (or Studium; graduates often head the section "Ausbildung und Studium" or "Studium", set it via `"headings"`), Kenntnisse (or Fähigkeiten), Sprachkenntnisse, Weiterbildung, Zertifikate.
 - Qualifications: keep German names (Ausbildung, Bachelor, Master, Diplom, Staatsexamen, Meister). Reference letters (Arbeitszeugnis) carry weight; do not invent or summarise their wording, only cite what the person has.
-- Dates: "März 2021" or "03/2021". Numbers: decimal comma, point for thousands (45.000 EUR). Paper: A4.
+- Dates: "März 2021" or "03/2021". Numbers: decimal comma, point for thousands in Germany and Austria (45.000 EUR); in Switzerland an apostrophe for thousands and a decimal point (CHF 85'000). Paper: A4.
 - Pay: usually gross per year ("Jahresbruttogehalt"); a "Gehaltsvorstellung" (expected salary) is often asked in forms.
 - Job boards: StepStone, the Bundesagentur für Arbeit job board, XING (Germany, Austria, Switzerland); for Switzerland also local boards.
 - Language levels: use CEFR (see below). Phrases such as "verhandlungssicher" or "fließend" are used in German CVs but mean different things to different people; pair them with a level.
@@ -74,7 +75,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 Europe widely uses the CEFR scale: A1, A2 (basic), B1, B2 (independent), C1, C2 (proficient), plus "native" (mother tongue). Use it on a CV with the person's own honest estimate, and name a certificate and year if they have one (DELE, DELF or DALF, Goethe-Zertifikat, IELTS, TOEFL, Cambridge). In US CVs, "native", "fluent", "professional working proficiency" and "conversational" are more usual. A language claim is a claim: it must trace to the facts.
 
 ## Europass
-Europass is a European Union CV format with an online editor. Some public bodies, EU institutions and some employers ask for it; most private employers do not. It is multi-column and not ATS-friendly, so produce it only when it is asked for. This kit does not generate it; Claude can prepare the content from the facts for the person to enter into the Europass editor.
+Europass is a European Union CV format with an online editor. Some public bodies, EU institutions and some employers ask for it; most private employers do not. Its classic layout is two-column and many ATS parse it poorly, so produce it only when it is asked for. This kit does not generate it; Claude can prepare the content from the facts for the person to enter into the Europass editor.
 
 ## Anywhere else (fallback)
 - Check two or three local examples: postings in the same field, and, if the person has contacts, a CV that got someone hired there.

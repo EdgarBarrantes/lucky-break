@@ -2,7 +2,7 @@
 
 ## Who reads a CV, in order
 1. **Parser (ATS).** Pulls text into fields. Breaks on columns, tables, text boxes, headers and footers, creative headings, icons, and sometimes em dashes and curly quotes. `cv.py` makes a single-column, text-based PDF with contact details in the body and standard headings.
-2. **AI screen.** Many trackers (Ashby, Greenhouse, Workday and others) now turn the job description into criteria and mark each applicant meets / doesn't meet / unclear, citing lines from the CV. Every likely requirement needs explicit, quotable evidence in the posting's words. That is what `criteria` in a variant checks.
+2. **AI screen.** Some trackers now offer AI screening that turns the job description into criteria and marks each applicant as meets / doesn't meet / unclear, citing lines from the CV. Every likely requirement needs explicit, quotable evidence in the posting's words. That is what `criteria` in a variant checks.
 3. **Recruiter search.** Lists sort newest first and are filtered by keyword. Apply early and use exact terms ("Salesforce", not "a CRM"; "AWS", not "cloud").
 4. **Human skim.** Seconds per CV. The title, the current role and the top third decide it.
 
@@ -15,7 +15,7 @@
 - Projects: at most two or three, one bullet each, picked because they add evidence the work history lacks.
 - Older or less relevant roles go in `experience.compact` (one line each).
 - One full page is the target; two only if both are full. A near-empty second page looks like a slip (`check.py` flags it). Cut words, don't shrink fonts or margins.
-- File name `<Name>_CV_<Company>.pdf`.
+- File name: the base CV builds `<Name>_CV.pdf` unless cv.json sets `"output"`. A variant sets `"output"` to `<Name>_CV_<Company>`.
 - The CV must match LinkedIn and any public site. Screeners cross-check.
 - Every claim comes from `me/facts.md`. Reword and reorder freely; never add.
 
@@ -30,9 +30,9 @@ The structure above fits any field, but the content does not. Look at the exampl
 - **Returners and gaps.** State a gap plainly and truthfully in one line (caring for family, illness, study, travel, relocation, redundancy), only as much as the person is happy to share, and follow with what they did or kept up. Never stretch dates to hide a gap. Formats, dates and whether to mention it at all vary by country: `languages.md`.
 
 ## Language and headings
-- `"lang"` at the top level of cv.json sets the section headings in the PDF, the text copy and the checker: `"en"` (default), `"es"`, `"fr"`, `"de"`. Set it from the language the CV is written in.
+- `"lang"` at the top level of cv.json sets the section headings in the PDF, the text copy and the checker: `"en"` (default), `"es"`, `"fr"`, `"de"`. Set it from the language the CV is written in. With `"fr"` the headings are "Expérience professionnelle" and the like, and label separators get a space before the colon ("Outils : ...") automatically.
 - `"headings"` overrides single headings and wins over `"lang"`. It is also how any other language is supported today: set every heading by hand, for example `"headings": {"summary": "...", "experience": "...", "projects": "...", "skills": "...", "education": "...", "compact": "..."}`.
-- Someone who needs two languages keeps one base CV per language (`me/cv.json`, `me/cv.es.json`, each with its own `"output"` and `"lang"`) and builds with `--base`: `python3 kit/scripts/cv.py --base me/cv.es.json jobs/cv/<company>.json`, then `check.py` with the same arguments. Variants are written in the language of the base they are built on.
+- Someone who needs two languages keeps one base CV per language (`me/cv.json`, `me/cv.es.json`, each with its own `"output"` and `"lang"`; without `"output"` the PDF is named `<Name>_CV`, so give the second base a different one) and builds with `--base`: `python3 kit/scripts/cv.py --base me/cv.es.json jobs/cv/<company>.json`, then `check.py` with the same arguments. Variants are written in the language of the base they are built on.
 - Names with characters outside Western European alphabets (Polish, Greek, Cyrillic and others) work automatically with a bundled font. Scripts such as Chinese, Japanese, Arabic or Hebrew need a font file that has those characters: name it in cv.json as `"font": {"regular": "path/to/Font-Regular.ttf", "bold": "path/to/Font-Bold.ttf", "italic": "path/to/Font-Italic.ttf"}`.
 - Country conventions (photo, date of birth, length, letter, language levels) are in `languages.md`. Keywords in the posting's own language matter as much as in English.
 

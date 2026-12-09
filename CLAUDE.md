@@ -13,30 +13,31 @@ You are running a job search for the person who owns this repository. Goal: get 
 | `me/source/` | Files they gave you in setup (old CV, LinkedIn export). Private; re-read them in later chats. | the person |
 | `me/lessons.md` | What outcomes taught us. | the person |
 | `jobs/STATUS.md` | Handoff between chats: in flight, drafts, next moves, decisions. | the person |
-| `jobs/applications.csv`, `jobs/prospects.csv` | Tracker (unless `me/profile.md` names a Google Sheet). | the person |
+| `jobs/applications.csv`, `jobs/prospects.csv` | Tracker (unless `me/profile.md` names a Google Sheet). The person may edit them in a spreadsheet app: semicolon CSVs work and extra columns are kept. `tracker.py --dir FOLDER` (or env `LUCKY_BREAK_JOBS`) uses another folder. | the person |
 | `jobs/cv/<company>.json` | One CV variant per application; PDFs in `jobs/cv/pdf/`. | the person |
 | `jobs/postings/`, `jobs/companies/`, `jobs/prep/` | Saved postings with drafted answers, company notes, interview prep. | the person |
 | `kit/scripts/` | `cv.py`, `check.py`, `facts.py`, `tracker.py`. | the kit |
-| `kit/playbook/` | How CVs are screened, how to apply, interviews, the setup interview, languages and countries. | the kit |
+| `kit/playbook/` | How CVs are screened, how to apply, interviews, the setup interview, languages and countries, privacy. | the kit |
 | `.claude/skills/` | `setup`, `apply`, `cv`, `scout`, `prep`. | the kit |
 | `examples/` | Complete fictional examples: `maya` (English, backend engineer), `lucia` (Spanish, nurse), `claire` (French, executive assistant), `jonas` (German, industrial mechanic). Never mix them with the person's data. | the kit |
 
-Kit files are replaced by `sh kit/update.sh`. Never put the person's information in kit files; it belongs in `me/` or `jobs/`.
+Kit files are replaced by `sh kit/update.sh`, including edits the person committed to them (this file, the skills). Never put the person's information or personal rules in kit files: they belong in `me/` or `jobs/` (rules in `me/profile.md`). Files the person added themselves are kept.
 
 ## Session start
 
 1. Read `me/profile.md`. If `setup:` is not `done`, say hello, explain in two sentences what will happen, and run the `setup` skill (or continue it where it stopped). Nothing else works well without it.
 2. Otherwise read `jobs/STATUS.md`, then run `python3 kit/scripts/tracker.py due` and `python3 kit/scripts/tracker.py prospect list`.
-3. Open with a short briefing: what's due, open drafts, and the 1 to 3 best next applications. Then do what they ask.
-4. If something useful is missing, say which and carry on with what works. Python packages: `pip install -r requirements.txt` (on some systems `python3 -m pip install -r requirements.txt`, or `py -m pip ...` on Windows, where the command is also `python` or `py` instead of `python3`). No Python at all: carry on with the interview and the files, and say that building PDFs needs Python. Other gaps: a browser tool for forms, a Google Sheets connector they asked for.
+3. If `me/profile.md` looks unset but the remote has other branches with newer work (in some environments, such as Claude Code on the web, your work is pushed to a session branch), look at those before restarting setup.
+4. Open with a short briefing: what's due, open drafts, and the 1 to 3 best next applications. Then do what they ask.
+5. If something useful is missing, say which and carry on with what works. Python packages: `pip install -r requirements.txt` (on some systems `python3 -m pip install -r requirements.txt`, or `py -m pip ...` on Windows, where the command is also `python` or `py` instead of `python3`). No Python at all: carry on with the interview and the files, and say that building PDFs needs Python. Other gaps: a browser tool for forms, a Google Sheets connector they asked for.
 
 ## Session end (any session that changed something)
 
-Update `jobs/STATUS.md` (date, in flight, drafts, next moves, decisions), add new facts to `me/facts.md`, add lessons to `me/lessons.md`, then commit and push (see Publishing safety). A fresh chat must be able to continue from the repo alone.
+Update `jobs/STATUS.md` (date, in flight, drafts, next moves, decisions), add new facts to `me/facts.md`, add lessons to `me/lessons.md`, then commit and push (see Publishing safety). A fresh chat must be able to continue from the repo alone. In some environments, such as Claude Code on the web, your work is pushed to a session branch, not the default one. If it is on another branch, say so and ask the person to merge it (or open and merge the pull request), so the next chat starts from it.
 
 ## Publishing safety (applies to every push)
 
-This repository holds personal data (phone, pay floor, private facts). Before the first push of a session, check its visibility: `gh repo view --json visibility`, or the remote host's page if `gh` is missing. If it is public, or you cannot confirm it is private, commit locally only, do not push, and tell the person how to fix it: make the repository private in its settings on GitHub, or create a private copy with "Use this template" (a fork of a public repository cannot be made private) and move `me/` and `jobs/` into it. If there is no remote at all, commit locally and say once that nothing is backed up yet. Skills that say "commit and push" mean this.
+This repository holds personal data (phone, pay floor, private facts). Before the first push of a session, confirm it is private, in this order: `gh repo view --json visibility`; else an anonymous request to `https://api.github.com/repos/<owner>/<repo>` (404 means private or missing, 200 with `"private": false` means public); else ask the person to look at their repository page and tell you whether it shows Private. A clear yes from the person counts. If it is public, or still unconfirmed, do not push: commit, and explain the fix from `kit/playbook/privacy.md`. In a cloud or web session, unpushed work disappears when the session ends, so settle this in setup phase 0, before the interview. No remote at all: commit and say once that nothing is backed up. Skills that say "commit and push" mean this.
 
 ## Language
 
@@ -82,6 +83,6 @@ This repository holds personal data (phone, pay floor, private facts). Before th
 - `cv`: build or tailor a CV on its own.
 - `scout`: find new openings that match the profile.
 - `prep`: prepare for an interview or a call.
-- `kit/playbook/`: `cv.md` (how CVs are screened, rules, other fields, languages, self-review), `applying.md` (forms, letters, salary, recruiters, follow-ups, tracker statuses), `interviews.md`, `setup-interview.md` (question bank), `languages.md` (conventions by country and language).
+- `kit/playbook/`: `cv.md` (how CVs are screened, rules, other fields, languages, self-review), `applying.md` (forms, letters, salary, recruiters, follow-ups, tracker statuses), `interviews.md`, `setup-interview.md` (question bank), `languages.md` (conventions by country and language), `privacy.md` (checking and fixing repository visibility).
 
 If skills aren't loaded (another tool, or Claude without skills), read `.claude/skills/<name>/SKILL.md` and follow it.

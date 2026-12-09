@@ -5,6 +5,8 @@ description: Handle a job opening end to end for the lucky-break kit. Reads the 
 
 # Apply: a job link arrives
 
+**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+
 Paths are relative to the person's lucky-break repository (the folder with `me/profile.md`). Reply in the person's language; write the CV, answers and letter in the posting's language unless the profile says otherwise (`CLAUDE.md`, "Language"; conventions in `kit/playbook/languages.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you haven't this session. Rules for forms, letters, salary and recruiters: `kit/playbook/applying.md`.
 
 ## 1. Read the posting

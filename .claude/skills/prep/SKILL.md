@@ -5,6 +5,8 @@ description: Prepare the person for a recruiter call, interview round or offer c
 
 # Prep: walk in ready
 
+**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+
 Paths are relative to the person's lucky-break repository. Talk to the person in their language, and run the mock interview in the language of the interview. Read `kit/playbook/interviews.md`, the posting (`jobs/postings/`), company notes (`jobs/companies/`) and `me/profile.md` (pay, logistics).
 
 1. **Logistics first**: date, time and time zone, format (video, phone, on-site), who's on it, how long. Put it in the tracker (`tracker.py update --company ... --status "First call"` or `Interviewing`, with `--next "..."` and `--next-date YYYY-MM-DD`) and `jobs/STATUS.md`.

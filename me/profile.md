@@ -41,6 +41,10 @@ setup: not started
 ## Standing answers (Claude uses these in forms without asking)
 -
 
+## My own rules for Claude
+<!-- Anything you want Claude to always or never do. Put your rules here, not in CLAUDE.md: kit updates replace CLAUDE.md, never this file. -->
+-
+
 ## How Claude works with me
 - Draft first, or ask first:
 - Tracker: csv

@@ -19,7 +19,8 @@ Language: "lang" in cv.json ("en", "es", "fr", "de") sets the default section he
 "headings" overrides single ones. Fonts: Helvetica when every character fits it; otherwise
 the bundled DejaVu Sans (kit/fonts/). "font" in cv.json names your own .ttf files for
 scripts DejaVu lacks (Chinese, Japanese, Arabic, Hebrew...).
-PDFs are built reproducibly (fixed internal date), so rebuilding unchanged input gives identical files.
+The PDF carries the date it was built. To make a build reproducible (the examples and the tests do this),
+set the environment variable SOURCE_DATE_EPOCH to a fixed number of seconds, for example 1767268800.
 """
 import argparse
 import html
@@ -36,16 +37,17 @@ DEFAULT_BASE = os.path.join(ROOT, "me", "cv.json")
 FONT_DIR = os.path.join(ROOT, "kit", "fonts")
 
 # To add a language, add one entry here (and nothing else): the five section headings plus
-# "compact", the label above short earlier roles. check.py and the .txt copy read this table too.
+# "compact" (the label above short earlier roles) and "colon" (what follows a label such as "Skills";
+# French puts a space before it). check.py and the .txt copy read this table too.
 LANGS = {
     "en": {"summary": "Summary", "experience": "Experience", "projects": "Projects",
-           "skills": "Skills", "education": "Education", "compact": "Earlier roles"},
+           "skills": "Skills", "education": "Education", "compact": "Earlier roles", "colon": ":"},
     "es": {"summary": "Perfil profesional", "experience": "Experiencia profesional", "projects": "Proyectos",
-           "skills": "Competencias", "education": "Formación", "compact": "Experiencia anterior"},
-    "fr": {"summary": "Profil", "experience": "Expériences professionnelles", "projects": "Projets",
-           "skills": "Compétences", "education": "Formation", "compact": "Expériences antérieures"},
+           "skills": "Competencias", "education": "Formación", "compact": "Experiencia anterior", "colon": ":"},
+    "fr": {"summary": "Profil", "experience": "Expérience professionnelle", "projects": "Projets",
+           "skills": "Compétences", "education": "Formation", "compact": "Expériences antérieures", "colon": " :"},
     "de": {"summary": "Profil", "experience": "Berufserfahrung", "projects": "Projekte",
-           "skills": "Kenntnisse", "education": "Ausbildung", "compact": "Frühere Stationen"},
+           "skills": "Kenntnisse", "education": "Ausbildung", "compact": "Frühere Stationen", "colon": ":"},
 }
 DEFAULT_HEADINGS = LANGS["en"]
 DEFAULT_ORDER = ["summary", "experience", "projects", "skills", "education", "extra"]
@@ -65,10 +67,15 @@ def console_safe():
 
 def require(module):
     """Import a dependency, or stop with a one-line message instead of a traceback."""
+    pkg = module.split(".")[0]
     try:
         return importlib.import_module(module)
-    except ImportError:
-        sys.exit(f"The Python package {module.split('.')[0]} is not installed. Run: pip install -r requirements.txt")
+    except ModuleNotFoundError as e:
+        if e.name is None or e.name.split(".")[0] == pkg:
+            sys.exit(f"The Python package {pkg} is not installed. Run: pip install -r requirements.txt")
+        sys.exit(f"{pkg} is installed but does not work with this Python: {e}")
+    except ImportError as e:
+        sys.exit(f"{pkg} is installed but does not work with this Python: {e}")
 
 
 def load(path):
@@ -117,6 +124,22 @@ def validate(cv):
     if cv.get("lang", "en") not in LANGS:
         print(f'Warning: unknown "lang" {cv["lang"]!r}; using English headings. '
               f'Known: {", ".join(LANGS)}. Set "headings" by hand for other languages.', file=sys.stderr)
+    contact = cv.get("contact", [])
+    if not (isinstance(contact, str) or (isinstance(contact, list) and (
+            all(isinstance(x, str) for x in contact)
+            or all(isinstance(x, list) and all(isinstance(y, str) for y in x) for x in contact)))):
+        sys.exit('"contact" must be a list of text items, or a list of such lists (one per line): '
+                 '["City", "me@example.com"] or [["City", "me@example.com"], ["linkedin.com/in/me"]].')
+    order = cv.get("section_order", DEFAULT_ORDER)
+    unknown = [k for k in order if k not in DEFAULT_ORDER] if isinstance(order, list) else ["?"]
+    if unknown:
+        sys.exit(f'"section_order" has unknown entries: {", ".join(map(str, unknown))}. '
+                 f'Valid ones: {", ".join(DEFAULT_ORDER)}.')
+    size = cv.get("font_size", 9.2)
+    if isinstance(size, bool) or not isinstance(size, (int, float)) or not 5 <= size <= 20:
+        sys.exit('"font_size" must be a number between 5 and 20, for example 9.2.')
+    if not re.fullmatch(r"#[0-9a-fA-F]{6}", str(cv.get("accent", "#0b6fa4"))):
+        sys.exit('"accent" must be a colour written as #rrggbb, for example "#0b6fa4".')
     for key in ("experience", "projects"):
         sec = cv.get(key) or {}
         for k in sec.get("order", []) + sec.get("compact", []):
@@ -139,8 +162,11 @@ def validate(cv):
         if isinstance(e, dict) and not e.get("title"):
             sys.exit('An "education" entry given as an object needs a "title".')
     for ex in cv.get("extra") or []:
-        if not ex.get("heading"):
-            sys.exit('Each "extra" section needs a "heading".')
+        if not isinstance(ex, dict) or not ex.get("heading"):
+            sys.exit('Each "extra" section must be an object with a "heading" and a list of "lines", for example '
+                     '{"heading": "Languages", "lines": ["Spanish (native)"]}.')
+        if not isinstance(ex.get("lines", []), list):
+            sys.exit(f'"extra" > "{ex["heading"]}" > "lines" must be a list of strings.')
     fonts = cv.get("font") or {}
     bad = [k for k in fonts if k not in BUNDLED_FONTS]
     if bad:
@@ -167,7 +193,8 @@ def out_dir_for(base_path):
 
 def cv_strings(cv):
     """Every piece of text that ends up on the page."""
-    out = [cv["name"], cv.get("headline", ""), cv.get("summary", "")] + list(headings_for(cv).values())
+    heads = {k: v for k, v in headings_for(cv).items() if k != "colon"}
+    out = [cv["name"], cv.get("headline", ""), cv.get("summary", "")] + list(heads.values())
     out += [x for line in contact_lines(cv) for x in line]
     for key in ("experience", "projects"):
         sec = cv.get(key) or {}
@@ -234,9 +261,19 @@ def unsupported_chars(cv):
 
 def font_advice(chars):
     shown = " ".join(chars[:12]) + (f" (and {len(chars) - 12} more)" if len(chars) > 12 else "")
+    scripts = []
+    for c in chars:
+        try:
+            name = unicodedata.name(c).split()[0].title()
+        except ValueError:
+            continue
+        if name not in scripts:
+            scripts.append(name)
+    covers = f" that covers {', '.join(scripts[:3])}" if scripts else ""
     return (f"These characters cannot be shown by the CV font: {shown}. They would appear as empty boxes. "
-            'Set "font" in me/cv.json to a .ttf font that has them, for example '
-            '{"regular": "C:/Windows/Fonts/arial.ttf"} (add "bold" and "italic" files if you have them).')
+            f'Set "font" in me/cv.json to a .ttf font{covers} (for Chinese, Japanese, Korean, Arabic or Hebrew, '
+            'a Noto font for that script), for example {"regular": "C:/path/to/font.ttf"} '
+            '(add "bold" and "italic" files if you have them).')
 
 
 def register_fonts(cv):
@@ -299,6 +336,8 @@ def bullets_of(item):
 
 def contact_lines(cv):
     c = cv.get("contact", [])
+    if isinstance(c, str):
+        return [[c]]
     if c and all(isinstance(x, str) for x in c):
         return [c]
     return c
@@ -335,6 +374,7 @@ def build_pdf(cv, out):
     }
     st["bul"] = ParagraphStyle("bul", parent=st["body"], leftIndent=10, bulletIndent=0, spaceBefore=1)
     heads = headings_for(cv)
+    colon = heads["colon"]
     m = lambda s: markup(s, accent_hex)  # noqa: E731
 
     def section(title):
@@ -370,11 +410,11 @@ def build_pdf(cv, out):
                 s.append(Paragraph(m(heads["compact"]), st["role"]))
                 for r in rest:
                     title, when, text = compact_parts(r)
-                    line = f"<b>{m(title)}</b>" + (f", {m(when)}" if when else "") + (f": {m(text)}" if text else "")
+                    line = f"<b>{m(title)}</b>" + (f", {m(when)}" if when else "") + (f"{colon} {m(text)}" if text else "")
                     s.append(Paragraph(line, st["bul"], bulletText="\u2022"))
         elif key == "skills" and cv.get("skills"):
             s += section(heads["skills"])
-            s += [Paragraph(f"<b>{m(label)}:</b> {m(text)}", st["body"]) for label, text in cv["skills"]]
+            s += [Paragraph(f"<b>{m(label)}{colon}</b> {m(text)}", st["body"]) for label, text in cv["skills"]]
         elif key == "education" and cv.get("education"):
             parts = section(heads["education"])
             for e in cv["education"]:
@@ -388,7 +428,7 @@ def build_pdf(cv, out):
 
     page = LETTER if str(cv.get("page", "A4")).lower() == "letter" else A4
     doc = SimpleDocTemplate(out, pagesize=page, leftMargin=17 * mm, rightMargin=17 * mm, topMargin=13 * mm,
-                            bottomMargin=11 * mm, title=f"{cv['name']} CV", author=cv["name"], invariant=1)
+                            bottomMargin=11 * mm, title=f"{cv['name']} CV", author=cv["name"])
     doc.build(s)
     return doc.page
 
@@ -397,6 +437,7 @@ def build_pdf(cv, out):
 
 def build_txt(cv):
     heads = headings_for(cv)
+    colon = heads["colon"]
     L = [plain(cv["name"])]
     if cv.get("headline"):
         L.append(plain(cv["headline"]))
@@ -420,9 +461,9 @@ def build_txt(cv):
                 L += ["", heads["compact"]]
                 for r in rest:
                     title, when, text = compact_parts(r)
-                    L.append("- " + plain(title) + (f", {plain(when)}" if when else "") + (f": {plain(text)}" if text else ""))
+                    L.append("- " + plain(title) + (f", {plain(when)}" if when else "") + (f"{colon} {plain(text)}" if text else ""))
         elif key == "skills" and cv.get("skills"):
-            L += ["", heads["skills"].upper()] + [f"{plain(a)}: {plain(b)}" for a, b in cv["skills"]]
+            L += ["", heads["skills"].upper()] + [f"{plain(a)}{colon} {plain(b)}" for a, b in cv["skills"]]
         elif key == "education" and cv.get("education"):
             L += ["", heads["education"].upper()]
             for e in cv["education"]:

@@ -5,6 +5,8 @@ description: Build or tailor a CV with the lucky-break kit. Pulls true evidence 
 
 # CV: tailored, true, one page
 
+**Core rules** (full rules: `CLAUDE.md` in the person's lucky-break repository): every claim must trace to `me/facts.md`, and nothing is invented; never push personal data to a public or unverified repository; the person presses Submit and Send, never you.
+
 Paths are relative to the person's lucky-break repository. Read `kit/playbook/cv.md` first (how CVs are screened, the rules, other fields, languages and headings, the self-review checklist). Reply in the person's language; write the CV in the posting's language unless the profile says otherwise. Country conventions: `kit/playbook/languages.md`.
 
 The CV's language is set by `"lang"` in cv.json (`en`, `es`, `fr`, `de`); `"headings"` overrides single headings, and is how other languages are set by hand. If the person has a base per language (`me/cv.es.json`), pick the base that matches the posting and pass it with `--base` to both `cv.py` and `check.py`.

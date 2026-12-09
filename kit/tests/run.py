@@ -2,6 +2,7 @@
 
     python3 kit/tests/run.py            # all tests
     python3 kit/tests/run.py font tracker   # only tests whose name contains one of these words
+    python3 kit/tests/run.py --write-manifest   # rewrite kit/MANIFEST (the list of kit files, see update.sh)
 
 Needs the two packages in requirements.txt (reportlab, pypdf). Everything is built in temporary
 folders; nothing is written into me/, jobs/ or examples/. Prints one line per test and exits with
@@ -27,14 +28,17 @@ sys.path.insert(0, SCRIPTS)
 for _pkg in ("reportlab", "pypdf"):
     try:
         __import__(_pkg)
-    except ImportError:
+    except ModuleNotFoundError:
         sys.exit(f"The Python package {_pkg} is not installed. Run: pip install -r requirements.txt")
+    except ImportError as _e:
+        sys.exit(f"{_pkg} is installed but does not work with this Python: {_e}")
 
 import cv  # noqa: E402
 import check  # noqa: E402
 import facts  # noqa: E402
 
 TESTS = []
+EPOCH = "1767268800"  # SOURCE_DATE_EPOCH for reproducible builds (also used to build the examples)
 
 
 def test(fn):
@@ -50,8 +54,9 @@ class Skip(Exception):
 
 def run(script, *args, cwd=None, env=None):
     """Run one of the scripts like a user would. Returns (exit code, stdout, stderr)."""
-    e = dict(os.environ, PYTHONIOENCODING="utf-8")
+    e = dict(os.environ, PYTHONIOENCODING="utf-8", SOURCE_DATE_EPOCH=EPOCH)
     e.update(env or {})
+    e = {k: v for k, v in e.items() if v is not None}  # env={"X": None} removes X
     p = subprocess.run([sys.executable, os.path.join(SCRIPTS, script)] + [str(a) for a in args], cwd=cwd, env=e,
                        stdout=subprocess.PIPE, stderr=subprocess.PIPE)
     return p.returncode, p.stdout.decode("utf-8", "replace"), p.stderr.decode("utf-8", "replace")
@@ -135,6 +140,15 @@ def built(cv_dict, variant=None):
     return w
 
 
+def same_output(committed, fresh, label):
+    """The .txt must match byte for byte; a PDF by its text (its bytes differ between reportlab versions)."""
+    if committed.endswith(".pdf"):
+        ok(check.pdf_text(committed) == check.pdf_text(fresh), f"{label} is stale: run cv.py again and commit it")
+    else:
+        with open(committed, "rb") as fa, open(fresh, "rb") as fb:
+            ok(fa.read() == fb.read(), f"{label} is stale: run cv.py again and commit it")
+
+
 def words(text):
     return " ".join(text.split())
 
@@ -160,7 +174,7 @@ def maya_build_and_check_pass():
 
 @test
 def maya_outputs_in_repo_are_current():
-    """The committed example PDFs and text copies match a fresh build (builds are reproducible)."""
+    """The committed example PDFs and text copies match a fresh build (made with SOURCE_DATE_EPOCH=1767268800)."""
     tmp = tempfile.mkdtemp(prefix="lb-maya-")
     try:
         shutil.copytree(MAYA, os.path.join(tmp, "maya"))
@@ -171,8 +185,7 @@ def maya_outputs_in_repo_are_current():
         for name in ("Maya_Ortiz_CV.txt", "Maya_Ortiz_CV_Tidewater.txt", "Maya_Ortiz_CV.pdf", "Maya_Ortiz_CV_Tidewater.pdf"):
             a = os.path.join(MAYA, "jobs", "cv", "pdf", name)
             b = os.path.join(tmp, "maya", "jobs", "cv", "pdf", name)
-            with open(a, "rb") as fa, open(b, "rb") as fb:
-                ok(fa.read() == fb.read(), f"{name} in examples/maya is stale: run cv.py again and commit it")
+            same_output(a, b, f"{name} in examples/maya")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -201,21 +214,37 @@ def other_examples_build_check_and_are_current():
                 for ext in (".txt", ".pdf"):
                     a = os.path.join(src, "jobs", "cv", "pdf", stem + ext)
                     b = os.path.join(tmp, name, "jobs", "cv", "pdf", stem + ext)
-                    with open(a, "rb") as fa, open(b, "rb") as fb:
-                        ok(fa.read() == fb.read(), f"{stem + ext} in examples/{name} is stale: run cv.py again and commit it")
+                    same_output(a, b, f"{stem + ext} in examples/{name}")
         finally:
             shutil.rmtree(tmp, ignore_errors=True)
 
 
 @test
-def build_is_reproducible():
-    w = built(base_cv())
+def build_is_reproducible_with_source_date_epoch():
+    w = built(base_cv())  # run() sets SOURCE_DATE_EPOCH
     try:
         with open(w.stem("Test_Person_CV") + ".pdf", "rb") as f:
             first = f.read()
         w.build()
         with open(w.stem("Test_Person_CV") + ".pdf", "rb") as f:
             ok(f.read() == first, "two builds of the same CV differ")
+        ok(b"D:2026" in first, "SOURCE_DATE_EPOCH not honoured")
+    finally:
+        w.done()
+
+
+@test
+def build_without_epoch_carries_todays_date():
+    import datetime
+    w = Work(base_cv())
+    try:
+        rc, out, err = run("cv.py", "--base", w.base, env={"SOURCE_DATE_EPOCH": None})
+        ok(rc == 0, err)
+        with open(w.stem("Test_Person_CV") + ".pdf", "rb") as f:
+            data = f.read()
+        ok(b"D:2000" not in data, "PDF is stamped with the fixed year 2000")
+        years = {datetime.date.today().year, datetime.datetime.now(datetime.timezone.utc).year}
+        ok(any(f"D:{y}".encode() in data for y in years), "PDF does not carry today's date")
     finally:
         w.done()
 
@@ -244,10 +273,28 @@ def language_accented_headings_and_earlier_roles():
     c["experience"]["compact"] = ["b"]
     w = built(c)
     try:
-        ok("EXPÉRIENCES PROFESSIONNELLES" in w.text(), "accented heading not uppercased correctly")
+        ok("EXPÉRIENCE PROFESSIONNELLE" in w.text(), "accented heading not uppercased correctly")
         ok(cv.LANGS["fr"]["compact"] in w.text() and cv.LANGS["fr"]["compact"] in w.txt(), "earlier roles label missing")
         rc, out, err = w.check()
         ok(rc == 0, out)
+    finally:
+        w.done()
+
+
+@test
+def french_labels_get_a_space_before_the_colon():
+    c = base_cv(lang="fr", skills=[["Outils", "Python, SQL"]])
+    c["experience"]["compact"] = ["b"]
+    w = built(c)
+    try:
+        text, txt = words(w.text()), w.txt()
+        ok("Outils : Python" in text and "Outils : Python" in txt, text)
+        ok("Developer, Beta, 2016 to 2020 : Shipped" in text and "Beta, 2016 to 2020 : Shipped" in txt, text)
+    finally:
+        w.done()
+    w = built(base_cv(skills=[["Tools", "Python"]]))
+    try:
+        ok("Tools: Python" in words(w.text()) and "Tools: Python" in w.txt(), "English keeps the colon tight")
     finally:
         w.done()
 
@@ -446,9 +493,11 @@ def malformed_json_names_file_and_line():
 
 @test
 def template_cv_asks_for_setup():
-    rc, out, err = run("cv.py")  # me/cv.json in the repo is the empty template
-    if "TODO" in open(os.path.join(ROOT, "me", "cv.json"), encoding="utf-8").read():
-        ok(rc != 0 and "setup" in err and "Traceback" not in err, err)
+    template = open(os.path.join(ROOT, "me", "cv.json"), encoding="utf-8").read()
+    ok("TODO" in template, "me/cv.json in the repo must stay the unfilled template (name starts with TODO)")
+    ok('"output"' not in template, 'the template must not set "output" (the file is named after the person)')
+    rc, out, err = run("cv.py")
+    ok(rc != 0 and "setup" in err and "Traceback" not in err, err)
 
 
 @test
@@ -469,6 +518,32 @@ def missing_dependency_gives_one_line():
             sys.modules["reportlab"] = saved
 
 
+@test
+def installed_but_broken_dependency_says_why():
+    real = cv.importlib.import_module
+
+    def broken(name, *a):
+        raise ImportError("reportlab requires 3.10+")
+    cv.importlib.import_module = broken
+    try:
+        try:
+            cv.require("reportlab")
+        except SystemExit as e:
+            msg = str(e)
+            ok("installed but does not work" in msg and "requires 3.10+" in msg and "pip install" not in msg, msg)
+        else:
+            raise AssertionError("no exit")
+    finally:
+        cv.importlib.import_module = real
+
+
+@test
+def requirements_keep_python_39_on_reportlab_4():
+    with open(os.path.join(ROOT, "requirements.txt"), encoding="utf-8") as f:
+        text = f.read()
+    ok('reportlab>=4,<5; python_version < "3.10"' in text and 'reportlab>=4; python_version >= "3.10"' in text, text)
+
+
 # ---------- check.py ----------
 
 @test
@@ -483,18 +558,74 @@ def check_fails_on_dash():
 
 
 @test
-def check_accepts_guillemets_and_german_quotes():
-    w = built(base_cv(summary="«Bonjour» et „Hallo“"))
+def check_flags_german_quotes_accepts_guillemets():
+    for ch in ("„", "‚", "“"):
+        w = built(base_cv(summary=f"Er sagte {ch}Hallo und ging."))
+        try:
+            rc, out, err = w.check()
+            ok(rc == 1 and ("quote" in out), f"{ch!r} not flagged: {out}")
+        finally:
+            w.done()
+    w = built(base_cv(summary="«Bonjour», un projet"))
     try:
         rc, out, err = w.check()
-        # German low quote and the closing curly quote are curly quotes: flagged. Guillemets are not.
-        w2 = built(base_cv(summary="«Bonjour», un projet"))
+        ok(rc == 0, out)
+    finally:
+        w.done()
+
+
+@test
+def check_contact_forms_and_accent_folding():
+    # a contact given as one string, and as a Markdown link, both render and pass
+    for contact in ("maya@example.com", [["Lisbon", "[Portfolio](https://maya.dev)", "maya@example.com"]],
+                    ["Lisbon", "[maya.dev](https://maya.dev)"]):
+        w = built(base_cv(contact=contact))
         try:
-            rc2, out2, err2 = w2.check()
-            ok(rc2 == 0, out2)
+            ok("m | a | y" not in w.text(), "contact string split into characters")
+            rc, out, err = w.check()
+            ok(rc == 0 and "Contact in text: yes" in out, f"{contact!r}: {out}")
         finally:
-            w2.done()
-        ok(rc == 1 and "curly quote" in out, out)
+            w.done()
+    w = built(base_cv(summary="Gestión de proyectos"))
+    try:
+        v = w.variant({"output": "Test_Person_CV", "keywords": ["gestion de proyectos", "GESTIÓN"],
+                       "criteria": [{"criterion": "Manages projects", "evidence": ["gestion de proyectos"]}]})
+        rc, out, err = w.check(v)
+        ok(rc == 0 and "2/2 present" in out and "[meets]" in out, out)
+    finally:
+        w.done()
+
+
+@test
+def invalid_cv_json_gives_one_line_not_a_traceback():
+    cases = [
+        ("contact: number", {"contact": 5}, "contact"),
+        ("contact: mixed", {"contact": ["a@example.com", ["b"]]}, "contact"),
+        ("section_order typo", {"section_order": ["summary", "experiance"]}, "experiance"),
+        ("extra as text", {"extra": ["Languages: Spanish"]}, "extra"),
+        ("extra lines as text", {"extra": [{"heading": "L", "lines": "Spanish"}]}, "lines"),
+        ("font_size text", {"font_size": "big"}, "font_size"),
+        ("accent name", {"accent": "blue"}, "accent"),
+    ]
+    for label, over, word in cases:
+        w = Work(base_cv(**over))
+        try:
+            rc, out, err = w.build()
+            ok(rc != 0 and word in err and "Traceback" not in err, f"{label}: {rc} {err}")
+            if label == "section_order typo":
+                ok("experience" in err, "should name the valid keys")
+            rc, out, err = w.check()
+            ok(rc != 0 and "Traceback" not in err, f"{label} (check): {err}")
+        finally:
+            w.done()
+
+
+@test
+def font_advice_names_the_script_not_arial():
+    w = Work(base_cv(name="王小明"))
+    try:
+        rc, out, err = w.build()
+        ok("Arial" not in err and "covers" in err and "Noto" in err, err)
     finally:
         w.done()
 
@@ -727,6 +858,64 @@ def tracker_dates_and_header_checks():
 
 
 @test
+def tracker_spreadsheet_files():
+    t = Tracker()
+    p = os.path.join(t.dir, "applications.csv")
+    head = "date_applied;company;role;status;last_update;next_step_date;Mi columna"
+    try:
+        # Excel in es/fr/de locales: semicolons, UTF-8 with BOM, a column of the person's own
+        with open(p, "w", encoding="utf-8-sig", newline="") as f:
+            f.write(head + "\n2027-01-01;Café;Engineer;Applied;2027-01-02;;mía\n2027-01-01;Café;Senior Engineer;Applied;;;\n"
+                    "2020-01-01;Silent;Dev;Applied;;;\n;Nodates;Dev;Applied;;;\n")
+        rc, out, err = t("list")
+        ok(rc == 0 and "Café" in out, out + err)
+        # exact role wins over substring
+        rc, out, err = t("update", "--company", "Café", "--role", "Engineer", "--status", "First call")
+        ok(rc == 0 and "Café / Engineer" in out, out + err)
+        rc, out, err = t("add", "--company", "Neu", "--role", "Dev")
+        ok(rc == 0, out + err)
+        with open(p, encoding="utf-8") as f:
+            text = f.read()
+        first = text.splitlines()[0]
+        ok("," not in first and first.startswith("date_applied;company;") and first.endswith(";Mi columna"), first)
+        ok(all(line.count(";") == first.count(";") for line in text.splitlines()), "rows must keep the semicolons")
+        import csv
+        with open(p, newline="", encoding="utf-8") as f:
+            rows = list(csv.DictReader(f, delimiter=";"))
+        ok(rows[0]["Mi columna"] == "mía" and rows[0]["status"] == "First call", rows[0])
+        ok(rows[1]["status"] == "Applied" and rows[-1]["company"] == "Neu", rows)
+        # two roles that both contain the word still ask for --role
+        rc, out, err = t("update", "--company", "Café", "--role", "Eng", "--status", "Offer")
+        ok(rc != 0 and "2 rows" in err, err)
+        # rows without any date are not "silent for 28+ days"
+        rc, out, err = t("due")
+        ok("Silent" in out and "Nodates" not in out, out)
+    finally:
+        shutil.rmtree(t.dir, ignore_errors=True)
+
+
+@test
+def tracker_old_windows_encoding_is_read():
+    t = Tracker()
+    p = os.path.join(t.dir, "applications.csv")
+    try:
+        with open(p, "wb") as f:
+            f.write("date_applied,company,role,status\n2027-01-01,Café Étoile,Ingénieur,Applied\n".encode("cp1252"))
+        rc, out, err = t("list")
+        ok(rc == 0 and "Café Étoile" in out and "Windows" in err and "Traceback" not in err, out + err)
+        rc, out, err = t("update", "--company", "Café Étoile", "--status", "Offer")
+        ok(rc == 0, out + err)
+        with open(p, encoding="utf-8") as f:  # saved back as UTF-8
+            ok("Café Étoile" in f.read(), "not saved as UTF-8")
+        with open(p, "wb") as f:  # bytes that are not valid in either encoding
+            f.write(b"date_applied,company\n2027-01-01,Caf\x81\x8d\n")
+        rc, out, err = t("list")
+        ok(rc != 0 and "UTF-8" in err and "Traceback" not in err, err)
+    finally:
+        shutil.rmtree(t.dir, ignore_errors=True)
+
+
+@test
 def tracker_never_touches_real_jobs_folder():
     before = {}
     for name in ("applications.csv", "prospects.csv"):
@@ -742,7 +931,70 @@ def tracker_never_touches_real_jobs_folder():
         ok((open(p, "rb").read() if os.path.exists(p) else None) == data, f"jobs/{name} changed")
 
 
-# ---------- update.sh ----------
+# ---------- update.sh and the kit manifest ----------
+
+# The kit's own files. Same list as PATHS in kit/update.sh. me/ and jobs/ are the person's and never listed.
+KIT_PATHS = ["kit", ".claude", ".claude-plugin", ".github", "examples", "CLAUDE.md", "AGENTS.md", "README.md",
+             "README.es.md", "README.fr.md", "README.de.md", "CHANGELOG.md", "LICENSE", "requirements.txt",
+             ".gitignore", ".gitattributes"]
+MANIFEST = os.path.join(ROOT, "kit", "MANIFEST")
+
+
+def kit_listing():
+    """Kit files as they will be once committed: tracked plus untracked and not ignored, sorted."""
+    p = subprocess.run(["git", "ls-files", "-z", "--cached", "--others", "--exclude-standard", "--"] + KIT_PATHS,
+                       cwd=ROOT, stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if p.returncode != 0:
+        return None
+    files = {f for f in p.stdout.decode("utf-8").split("\0") if f and os.path.exists(os.path.join(ROOT, f))}
+    return sorted(files | {"kit/MANIFEST"})
+
+
+def write_manifest():
+    listing = kit_listing()
+    if listing is None:
+        sys.exit("kit/MANIFEST is made from git ls-files: run this inside the git repository.")
+    with open(MANIFEST, "w", encoding="utf-8", newline="\n") as f:
+        f.write("\n".join(listing) + "\n")
+    print(f"kit/MANIFEST: {len(listing)} files")
+
+
+@test
+def manifest_lists_the_kit_and_never_the_persons_files():
+    with open(MANIFEST, encoding="utf-8") as f:
+        lines = f.read().splitlines()
+    ok(lines == sorted(set(lines)) and lines, "kit/MANIFEST must be sorted, without duplicates")
+    for f in lines:
+        ok(not f.startswith(("me/", "jobs/")) and not any(c.isspace() for c in f) and not f.startswith("/"), f"bad path: {f}")
+    for f in ("kit/MANIFEST", "kit/update.sh", ".gitattributes", ".gitignore", "CLAUDE.md", "kit/scripts/cv.py"):
+        ok(f in lines, f"{f} missing from kit/MANIFEST")
+    ok(not any("__pycache__" in f for f in lines), "pycache listed")
+
+
+@test
+def manifest_is_up_to_date():
+    if not shutil.which("git"):
+        raise Skip("needs git")
+    listing = kit_listing()
+    if listing is None:
+        raise Skip("not a git checkout")
+    with open(MANIFEST, encoding="utf-8") as f:
+        ok(f.read().splitlines() == listing,
+           "kit/MANIFEST is out of date. Run: python3 kit/tests/run.py --write-manifest")
+
+
+@test
+def line_endings_are_pinned():
+    with open(os.path.join(ROOT, ".gitattributes"), encoding="utf-8") as f:
+        attrs = f.read()
+    for rule in ("* text=auto eol=lf", "*.pdf binary", "*.ttf binary", "*.sh text eol=lf"):
+        ok(rule in attrs, f".gitattributes lacks: {rule}")
+    with open(os.path.join(ROOT, "kit", "update.sh"), "rb") as f:
+        ok(b"\r" not in f.read(), "kit/update.sh has Windows line endings (sh cannot run it)")
+    with open(os.path.join(ROOT, "kit", "fonts", "LICENSE-DejaVu.txt"), encoding="utf-8") as f:
+        lic = f.read()
+    ok("Tavmjong Bah" in lic and "Bitstream" in lic, "the DejaVu licence must include the Bitstream and Arev parts")
+
 
 @test
 def update_script():
@@ -757,66 +1009,150 @@ def update_script():
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         return p.returncode, p.stdout.decode("utf-8", "replace")
 
-    def sh(cwd, *a):
-        p = subprocess.run(["sh", os.path.join(cwd, "kit", "update.sh")] + list(a), cwd=cwd, env=env,
+    def sh(cwd, *a, shell="sh"):
+        p = subprocess.run([shell, os.path.join(cwd, "kit", "update.sh")] + list(a), cwd=cwd, env=env,
                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         return p.returncode, p.stdout.decode("utf-8", "replace")
 
     def put(root, rel, text):
         p = os.path.join(root, rel)
         os.makedirs(os.path.dirname(p), exist_ok=True)
-        with open(p, "w", encoding="utf-8") as f:
+        with open(p, "w", encoding="utf-8", newline="\n") as f:
             f.write(text)
+
+    def manifest(root, files):
+        put(root, "kit/MANIFEST", "\n".join(sorted(files + ["kit/MANIFEST", "kit/update.sh"])) + "\n")
+
+    def make(root, with_manifest=True):
+        os.makedirs(root)
+        put(root, "kit/playbook/a.md", "old\n")
+        put(root, "kit/playbook/gone.md", "bye\n")
+        put(root, "me/profile.md", "template\n")
+        put(root, "jobs/applications.csv", "h\n")
+        shutil.copy(os.path.join(ROOT, "kit", "update.sh"), os.path.join(root, "kit", "update.sh"))
+        if with_manifest:
+            manifest(root, ["kit/playbook/a.md", "kit/playbook/gone.md"])
+        git(root, "init", "-q", "-b", "main")
+        git(root, "add", "-A")
+        git(root, "commit", "-qm", "init")
 
     try:
         up, user = os.path.join(tmp, "up"), os.path.join(tmp, "user")
-        for root in (up, user):
-            os.makedirs(root)
-            put(root, "kit/playbook/a.md", "old\n")
-            put(root, "kit/playbook/gone.md", "bye\n")
-            put(root, "me/profile.md", "template\n")
-            put(root, "jobs/applications.csv", "h\n")
-            shutil.copy(os.path.join(ROOT, "kit", "update.sh"), os.path.join(root, "kit", "update.sh"))
-            git(root, "init", "-q", "-b", "main")
-            git(root, "add", "-A")
-            git(root, "commit", "-qm", "init")
+        make(up)
+        shutil.copytree(up, user)
         put(up, "kit/playbook/a.md", "new\n")
         put(up, "kit/playbook/added.md", "added\n")
         put(up, "README.es.md", "hola\n")
         put(up, ".github/workflows/ci.yml", "x\n")
         put(up, "me/profile.md", "UPSTREAM CHANGE\n")
         os.remove(os.path.join(up, "kit", "playbook", "gone.md"))
+        manifest(up, ["kit/playbook/a.md", "kit/playbook/added.md", "README.es.md", ".github/workflows/ci.yml"])
         git(up, "add", "-A")
         git(up, "commit", "-qm", "up")
 
-        put(user, "me/profile.md", "my own words\n")
+        # the person's own, committed: must survive. A file of theirs is also in the kit folder.
+        mine = {".claude/skills/mine/SKILL.md": "my skill\n", ".claude/settings.json": "{}\n",
+                ".github/dependabot.yml": "version: 2\n", "kit/playbook/mine.md": "my note\n",
+                "me/profile.md": "my own words\n"}
+        for rel, text in mine.items():
+            put(user, rel, text)
         put(user, "kit/playbook/a.md", "edited by me\n")
         rc, out = sh(user, up)
         ok(rc != 0 and "uncommitted" in out, f"dirty kit must be refused: {rc} {out}")
+        ok(not git(user, "remote")[1].strip(), "nothing should be saved by a refused run")
         git(user, "checkout", "kit/playbook/a.md")
-        git(user, "commit", "-qam", "my profile")
+        git(user, "add", "-A")
+        git(user, "commit", "-qm", "my files")
+        put(user, "kit/playbook/added.md", "an untracked note of mine\n")  # same name as a new kit file
+
+        # a mistyped address: clear message, nothing saved, nothing changed
+        rc, out = sh(user, os.path.join(tmp, "no-such-folder"))
+        ok(rc != 0 and "Could not download the update" in out and "no-such-folder" in out, out)
+        ok(not git(user, "remote")[1].strip(), "a failed download must not save the address")
+        ok(not git(user, "diff", "--cached", "--name-only")[1].strip(), "nothing may be staged after a failure")
 
         sub = os.path.join(user, "kit", "playbook")  # works from a subfolder
         p = subprocess.run(["sh", "../update.sh", up], cwd=sub, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
         out = p.stdout.decode("utf-8", "replace")
         ok(p.returncode == 0 and "Kit updated" in out, out)
         read = lambda rel: open(os.path.join(user, rel), encoding="utf-8").read()  # noqa: E731
-        ok(read("kit/playbook/a.md") == "new\n" and read("kit/playbook/added.md") == "added\n", "changed/added files")
-        ok(not os.path.exists(os.path.join(user, "kit", "playbook", "gone.md")), "file deleted upstream must go")
-        ok(read("README.es.md") == "hola\n" and os.path.exists(os.path.join(user, ".github", "workflows", "ci.yml")), "docs and .github")
-        ok(read("me/profile.md") == "my own words\n", "me/ must not change")
+        exists = lambda rel: os.path.exists(os.path.join(user, rel))  # noqa: E731
+        ok(read("kit/playbook/a.md") == "new\n", "changed kit file")
+        ok(read("README.es.md") == "hola\n" and exists(".github/workflows/ci.yml"), "docs and .github")
+        ok(not exists("kit/playbook/gone.md") and "removed: kit/playbook/gone.md" in out, "listed in the old manifest only: must go")
+        for rel, text in mine.items():
+            ok(read(rel) == text, f"the person's file changed or was removed: {rel}")
+        ok(read("kit/playbook/added.md") == "an untracked note of mine\n" and "kept yours" in out
+           and "kit/playbook/added.md" in out, "an untracked file of the person's must not be overwritten: " + out)
         ok(read("jobs/applications.csv") == "h\n", "jobs/ must not change")
+        ok(git(user, "remote", "get-url", "upstream")[1].strip() == up, "address not saved after success")
+        ok("kit/MANIFEST" in git(user, "diff", "--cached", "--name-only")[1], "changes must be staged")
 
-        # the remote exists now: a new address must be used, and a path missing upstream must not break it
+        # the saved address is used when none is given, and a new address replaces it
+        os.remove(os.path.join(user, "kit", "playbook", "added.md"))
         git(user, "commit", "-qm", "updated")
+        rc, out = sh(user)
+        ok(rc == 0 and "Kit updated" in out, "saved address: " + out)
+        git(user, "commit", "-qam", "again", "--allow-empty")
         up2 = os.path.join(tmp, "up2")
         shutil.copytree(up, up2)
         git(up2, "rm", "-q", "README.es.md")
+        manifest(up2, ["kit/playbook/a.md", "kit/playbook/added.md", ".github/workflows/ci.yml"])
+        git(up2, "add", "-A")
         git(up2, "commit", "-qm", "no es")
-        rc, out = sh(user, up2)
+        rc, out = sh(user, up2, shell="dash" if shutil.which("dash") else "sh")  # POSIX sh, not bash
         ok(rc == 0 and "Kit updated" in out, out)
         ok(git(user, "remote", "get-url", "upstream")[1].strip() == up2, "remote url was not updated")
-        ok(not os.path.exists(os.path.join(user, "README.es.md")), "README.es.md deleted upstream must go")
+        ok(not exists("README.es.md") and exists(".claude/skills/mine/SKILL.md"), "deleted upstream goes, the person's stays")
+
+        # a repo from before the manifest existed: nothing is removed, the candidates are listed
+        old = os.path.join(tmp, "old")
+        make(old, with_manifest=False)
+        rc, out = sh(old, up)
+        ok(rc == 0 and "Kit updated" in out and "not in the new kit" in out and "kit/playbook/gone.md" in out, out)
+        ok(os.path.exists(os.path.join(old, "kit", "playbook", "gone.md")), "without an old manifest nothing is removed")
+        ok(os.path.exists(os.path.join(old, "kit", "MANIFEST")), "the new manifest is installed")
+
+        # an upstream that is not a release
+        junk = os.path.join(tmp, "junk")
+        make(junk, with_manifest=False)
+        rc, out = sh(user, junk)
+        ok(rc != 0 and "MANIFEST" in out, out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def autocrlf_checkout_keeps_pdfs_and_script_intact():
+    """A Windows-style clone (core.autocrlf=true) must not corrupt PDFs or give update.sh CRLF endings."""
+    if not shutil.which("git"):
+        raise Skip("needs git")
+    if kit_listing() is None:
+        raise Skip("not a git checkout")
+    tmp = tempfile.mkdtemp(prefix="lb-crlf-")
+    env = dict(os.environ, GIT_AUTHOR_NAME="t", GIT_AUTHOR_EMAIL="t@example.com", GIT_COMMITTER_NAME="t",
+               GIT_COMMITTER_EMAIL="t@example.com")
+    git = lambda cwd, *a: subprocess.run(["git", "-c", "commit.gpgsign=false"] + list(a), cwd=cwd, env=env,  # noqa: E731
+                                         stdout=subprocess.PIPE, stderr=subprocess.STDOUT, check=True)
+    try:
+        src = os.path.join(tmp, "src")
+        os.makedirs(src)
+        for rel in [".gitattributes", "kit/update.sh", "kit/MANIFEST", "examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.pdf",
+                    "examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.txt", "kit/fonts/DejaVuSans.ttf"]:
+            os.makedirs(os.path.dirname(os.path.join(src, rel)), exist_ok=True)
+            shutil.copy(os.path.join(ROOT, rel), os.path.join(src, rel))
+        git(src, "init", "-q", "-b", "main")
+        git(src, "add", "-A")
+        git(src, "commit", "-qm", "x")
+        dst = os.path.join(tmp, "dst")
+        git(tmp, "-c", "core.autocrlf=true", "clone", "-q", src, dst)
+        for rel in ["kit/update.sh", "kit/MANIFEST", "examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.pdf", "kit/fonts/DejaVuSans.ttf"]:
+            with open(os.path.join(dst, rel), "rb") as a, open(os.path.join(ROOT, rel), "rb") as b:
+                a, b = a.read(), b.read()
+                if rel == "kit/update.sh" or rel == "kit/MANIFEST":
+                    ok(b"\r" not in a, f"{rel} got CRLF endings in an autocrlf clone")
+                else:
+                    ok(a == b, f"{rel} was changed by an autocrlf clone")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -827,6 +1163,9 @@ def main():
     for stream in (sys.stdout, sys.stderr):
         if hasattr(stream, "reconfigure"):
             stream.reconfigure(errors="replace")
+    if sys.argv[1:] == ["--write-manifest"]:
+        write_manifest()
+        return 0
     only = sys.argv[1:]
     failed = skipped = 0
     chosen = [t for t in TESTS if not only or any(o in t.__name__ for o in only)]
