@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>lucky-break: a free job-search helper inside Claude</title>
+<meta name="description" content="A free helper inside Claude that writes your CV and letters and keeps track of your job applications. For people who are not programmers.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://edgarbarrantes.github.io/lucky-break/">
+<link rel="alternate" hreflang="en" href="https://edgarbarrantes.github.io/lucky-break/">
+<link rel="alternate" hreflang="es" href="https://edgarbarrantes.github.io/lucky-break/es/">
+<link rel="alternate" hreflang="fr" href="https://edgarbarrantes.github.io/lucky-break/fr/">
+<link rel="alternate" hreflang="de" href="https://edgarbarrantes.github.io/lucky-break/de/">
+<link rel="alternate" hreflang="x-default" href="https://edgarbarrantes.github.io/lucky-break/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="lucky-break: a free job-search helper inside Claude">
+<meta property="og:description" content="A free helper inside Claude that writes your CV and letters and keeps track of your job applications. For people who are not programmers.">
+<meta property="og:url" content="https://edgarbarrantes.github.io/lucky-break/">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23245f41'%3E%3Ccircle cx='11.5' cy='11.5' r='6.5'/%3E%3Ccircle cx='20.5' cy='11.5' r='6.5'/%3E%3Ccircle cx='11.5' cy='20.5' r='6.5'/%3E%3Ccircle cx='20.5' cy='20.5' r='6.5'/%3E%3C/g%3E%3Cpath d='M16 16 C17 22 19 27 23 30' stroke='%23245f41' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#start">Skip to the content</a>
+<header class="top"><div class="wrap bar">
+<a class="brand" href="./" aria-label="lucky-break home"><svg class="clover" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="11.5" cy="11.5" r="6.5"/><circle cx="20.5" cy="11.5" r="6.5"/><circle cx="11.5" cy="20.5" r="6.5"/><circle cx="20.5" cy="20.5" r="6.5"/></g><path d="M16 16 C17 22 19 27 23 30" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span>lucky-break</span></a>
+<nav aria-label="Language"><ul class="langs">
+<li><a href="./" lang="en" hreflang="en" aria-current="page">English</a></li>
+<li><a href="es/" lang="es" hreflang="es">Español</a></li>
+<li><a href="fr/" lang="fr" hreflang="fr">Français</a></li>
+<li><a href="de/" lang="de" hreflang="de">Deutsch</a></li>
+</ul></nav></div></header>
+<main>
+<section class="hero"><div class="wrap">
+<h1>A free helper in Claude that writes your CV and letters</h1>
+<p class="lead">You talk about your work. lucky-break writes your CV and letters for each job and keeps track of your applications. It is made for people who are not programmers: a nurse, a warehouse worker, a teacher, a recent graduate, anyone looking for a job.</p>
+<p class="need"><strong>You need:</strong> the Claude desktop app (<a href="https://claude.com/download">get it from Claude's website</a>) and a paid Claude plan. Plan about 30 minutes for the first chat. Your old CV helps if you have one, but you can start without it.</p>
+<p class="need2"><strong>Never used Claude?</strong> It is an AI assistant made by a company called Anthropic. lucky-break is a separate free project by Edgar Barrantes. It is not made by Anthropic.</p>
+<div class="phone" role="note"><p><strong>On a phone?</strong> The steps below only work on a computer. Send this page to yourself and carry on there.</p><p class="btns"><a class="btn" href="mailto:?subject=lucky-break&amp;body=https%3A%2F%2Fedgarbarrantes.github.io%2Flucky-break%2F">Email this page to myself</a> <button type="button" class="btn ghost" data-share hidden>Share this page</button></p></div>
+</div></section>
+<section id="start" class="steps"><div class="wrap">
+<h2>Start in 3 steps</h2>
+<ol class="stepl">
+<li><h3>Add lucky-break to Claude</h3><ol class="sub"><li>In the Claude desktop app, click <strong>Customize</strong>.</li><li>Click <strong>Plugins</strong>.</li><li>Click <strong>Add</strong>.</li><li>Click <strong>Add marketplace</strong>. This just means &quot;tell Claude where lucky-break lives&quot;.</li><li>Type the name below and confirm.</li><li>Click <strong>Install</strong> next to <strong class='nb'>lucky-break</strong>.</li></ol>
+<div class="copybox"><code id="mk">EdgarBarrantes/lucky-break</code><button type="button" class="btn small" data-copy data-done="Copied" aria-label="Copy the name" hidden>Copy</button></div>
+<p class="alt">These menu names are shown as the Claude app shows them, in English. In your version they may be translated or in a different place.</p>
+<p class="alt">No <strong>Plugins</strong> button? Update the Claude app, then use the download below and choose <strong>Upload plugin</strong>. (The steps: <strong>Customize</strong>, <strong>Plugins</strong>, <strong>Add</strong>, <strong>Upload plugin</strong>, then pick the file.)</p><p><a class="btn" href="https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break.zip">Download lucky-break.zip</a></p></li>
+<li><h3>Make an empty folder</h3><p>Right-click on your Desktop (or in Documents), choose <strong>New folder</strong>, and name it <strong class='nb'>job-search</strong>. In Claude, click the tab called <strong>Code</strong>, then choose that folder.</p></li>
+<li><h3>Say hello</h3><p>Type <strong>set me up</strong>, or just say hello or ask a question. You can say it in your own language too, for example Spanish, French or German. Claude takes it from there.</p></li>
+</ol>
+<p class="honest"><strong>Good to know:</strong> most testing was done with Claude in a terminal on Linux, plus automated tests on Windows and Linux. The desktop app follows the same plugin system but has had less testing. If a button is missing or something does not work, <a href="https://github.com/EdgarBarrantes/lucky-break/issues">please tell us on GitHub</a>. Reporting needs a free GitHub account. Reports are public, so do not paste your CV or personal details.</p>
+</div></section>
+<section id="get"><div class="wrap">
+<h2>What you get</h2><ul>
+<li>A CV as a PDF, made for each job you apply to. Without extra software on your computer, it opens in your browser and you save it as a PDF from there.</li>
+<li>Cover letters and answers for application forms, written for that job. Claude fills in the form as far as the Submit button. You press it.</li>
+<li>A list that keeps track of your applications.</li>
+<li>Help finding openings, and help to get ready for an interview, with a practice interview.</li>
+<li>Your CV in 7 languages: English, Spanish, French, German, Italian, Portuguese and Dutch. For other languages, the headings can be set by hand.</li>
+</ul><p>Claude talks to you in the language you write in. It writes your CV and letters in the language of each job ad, unless you ask for another.</p><p><strong>What happens next:</strong> the first time, Claude chats with you for about 30 minutes about your work, what you want and what you are proud of. At the end you have a first CV. After that, a normal day is short: paste a link to a job, say &quot;apply&quot;, and you get a check of how well it fits, a CV made for that job and drafted answers to read through.</p>
+<p class="sample"><strong>See real samples.</strong> These are CVs made by lucky-break for <strong>fictional</strong> people. Nobody real is in them. Yours will fit your own work.</p>
+<p class="btns"><a class="btn ghost" href="https://github.com/EdgarBarrantes/lucky-break/raw/main/examples/lucia/jobs/cv/pdf/Lucia_Fernandez_CV.pdf">A nurse (CV in Spanish)</a> <a class="btn ghost" href="https://github.com/EdgarBarrantes/lucky-break/raw/main/examples/maya/jobs/cv/pdf/Maya_Ortiz_CV.pdf">A software engineer (CV in English)</a></p>
+</div></section>
+<section id="never"><div class="wrap"><h2>What it never does</h2><p>These are the rules Claude is given. It can still make mistakes, so always read what it writes.</p><ul>
+<li>Press Submit for you, send a message or an email for you, or accept a job offer. You do those yourself.</li>
+<li>Invent a skill, a number, a job title or a date. If it is not in your own list of facts, it does not go on your CV.</li>
+<li>Change your LinkedIn or other public profiles unless you have approved the exact words.</li>
+<li>Put your data anywhere public. Before it saves a copy online (only if you ever set that up), it checks that the place is private. If it cannot tell, it does not save it, and it tells you how to fix it.</li>
+</ul></div></section>
+<section id="data"><div class="wrap"><h2>Where your data lives</h2><ul>
+<li>In the folder you opened, on your computer: your profile and facts in a folder called <strong>me</strong>, your applications and CVs in a folder called <strong>jobs</strong>.</li>
+<li>Nothing is sent to the author of lucky-break. There is no server, no tracking and no sign-up.</li>
+<li>Claude reads your files inside your own Claude chat, under Anthropic's rules for your plan, like any other chat with Claude.</li>
+<li>If your Claude has web search or browser tools, it may use them to look at job postings and company pages.</li>
+<li>There is no automatic backup. Copy the folder somewhere safe now and then.</li>
+<li>To delete everything, delete the folder.</li>
+</ul><p><a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Read the full privacy page</a></p></div></section>
+<section id="fit"><div class="wrap"><h2>Is this for me?</h2><p><strong>Yes, if</strong> you are looking for work in almost any field (a nurse, a mechanic, an assistant, a teacher, a designer), you would rather talk than fill in forms, and you are happy to read everything before it goes out.</p><p><strong>No, if</strong> you are a developer who wants to scan many job boards at once or work with dashboards and scripts. Other tools will suit you better. It also does not apply for you: Claude writes, you press Submit and Send.</p></div></section>
+<section id="faq"><div class="wrap"><h2>Questions</h2>
+<h3>What does it cost?</h3><p>lucky-break is free and open source. You do need the Claude desktop app and a paid Claude plan, which you pay to Anthropic.</p>
+<h3>Do I need to be technical?</h3><p>No. You click a few buttons once and then you chat. You do not need to know anything about code.</p>
+<h3>Which languages does it work in?</h3><p>You can chat in your own language. CVs come ready in English, Spanish, French, German, Italian, Portuguese and Dutch. Other languages need the headings set by hand.</p>
+<h3>What if I get stuck?</h3><p>The desktop app has had less testing than the terminal. If a button is missing or something does not work, please tell us: open an issue on the <a href="https://github.com/EdgarBarrantes/lucky-break/issues">GitHub issues page</a>. You need a free GitHub account for that. Issues are public, so do not paste your CV or any personal details there.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><p>Made by Edgar Barrantes. Free and open source (MIT licence), no sign-up, no tracking on this page. <a href="https://github.com/EdgarBarrantes/lucky-break">The code on GitHub</a>. <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Privacy</a>.</p></div></footer>
+<script>(function(){var b=document.querySelector('[data-copy]');if(b){b.hidden=false;b.addEventListener('click',function(){var t=document.getElementById('mk');var s=t.textContent.trim();var done=function(){var o=b.textContent;b.textContent=b.getAttribute('data-done');setTimeout(function(){b.textContent=o},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){sel(t)})}else{sel(t)}})}function sel(t){var r=document.createRange();r.selectNodeContents(t);var g=window.getSelection();g.removeAllRanges();g.addRange(r)}var h=document.querySelector('[data-share]');if(h&&navigator.share){h.hidden=false;h.addEventListener('click',function(){navigator.share({title:'lucky-break',url:location.href.split('#')[0]}).catch(function(){})})}})();</script>
+</body></html>

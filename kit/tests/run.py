@@ -2230,6 +2230,25 @@ def install_script_has_no_dashes():
     ok("\u2014" not in text and "\u2013" not in text, "install.py has an em or en dash")
 
 
+@test
+def site_pages_match():
+    import re
+    pages = {c: read_file(ROOT, f"docs/{d}index.html") for c, d in (("en", ""), ("es", "es/"), ("fr", "fr/"), ("de", "de/"))}
+    ids = {c: re.findall(r'<section id="([^"]+)"', t) for c, t in pages.items()}
+    ok(len({tuple(v) for v in ids.values()}) == 1 and ids["en"], f"section ids differ: {ids}")
+    ok(os.path.isfile(os.path.join(ROOT, "docs", "style.css")) and os.path.isfile(os.path.join(ROOT, "docs", ".nojekyll")), "style.css or .nojekyll missing")
+    for c, t in pages.items():
+        ok(f'<html lang="{c}">' in t, f"{c}: lang")
+        ok(not re.search(r'(?:src|srcset)=["\']?(?:https?:)?//', t), f"{c}: external src")
+        ok(not re.search(r'<link[^>]*rel=["\']stylesheet["\'][^>]*href=["\']?(?:https?:)?//', t), f"{c}: external stylesheet")
+        ok("url(http" not in t and "@import" not in t, f"{c}: external url")
+        ok(t.count("hreflang=") >= 5, f"{c}: hreflang links")
+    for rel in ("docs/style.css",) + tuple(f"docs/{d}index.html" for d in ("", "es/", "fr/", "de/")):
+        text = read_file(ROOT, rel)
+        ok("\u2014" not in text and "\u2013" not in text, f"{rel}: em or en dash")
+        ok(len(text.encode("utf-8")) < 256 * 1024, f"{rel}: too big")
+
+
 # ---------- runner ----------
 
 def main():

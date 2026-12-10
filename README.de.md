@@ -6,6 +6,8 @@ Ein Helfer für die Jobsuche, den Claude für dich führt, gemacht für Menschen
 
 Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, in weniger als drei Wochen ein Angebot zu bekommen, und das im aktuellen Markt. Ich hoffe, es bringt auch dir Glück. (Edgar)
 
+Webseite: [edgarbarrantes.github.io/lucky-break/de/](https://edgarbarrantes.github.io/lucky-break/de/)
+
 ## Was du brauchst
 
 - Die Claude-Desktop-App, mit einem bezahlten Claude-Tarif.

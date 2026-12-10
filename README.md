@@ -6,6 +6,8 @@ A job-search helper that Claude runs for you, made for people who are not progra
 
 I built this during my own job search in 2026. It helped me land an offer in less than three weeks, in the current market. I hope it brings you luck too. (Edgar)
 
+Website: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io/lucky-break/)
+
 ## What you need
 
 - The Claude desktop app, with a paid Claude plan.

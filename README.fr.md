@@ -6,6 +6,8 @@ Un assistant de recherche d'emploi piloté par Claude pour vous, conçu pour les
 
 J'ai créé ce kit pendant ma propre recherche d'emploi en 2026. Il m'a aidé à décrocher une offre en moins de trois semaines, dans le marché actuel. J'espère qu'il vous portera chance aussi. (Edgar)
 
+Site web : [edgarbarrantes.github.io/lucky-break/fr/](https://edgarbarrantes.github.io/lucky-break/fr/)
+
 ## Ce qu'il vous faut
 
 - L'application de bureau Claude, avec un abonnement payant à Claude.
