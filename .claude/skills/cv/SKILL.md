@@ -31,7 +31,7 @@ Edit `me/cv.json` (or the base for the language they want), then `python3 kit/sc
 3. `python3 kit/scripts/cv.py jobs/cv/<company>.json` then `python3 kit/scripts/check.py jobs/cv/<company>.json`.
 4. Fix everything flagged. A missing keyword or criterion is either missing evidence (search the facts again, or ask the person, then add a true fact and bullet) or a real gap (leave it out of the CV; address it in the form only if asked).
 5. Be the critic before showing it: read the PDF as a recruiter skimming for ten seconds and as an AI screener checking each criterion. Look at the rendered page, not just the check output. Fix what's weak.
-6. When the CV is final for now, build it with `--open` and say where it is as in `CLAUDE.md` ("Language"). Commit (`CLAUDE.md`, "Publishing safety").
+6. When the CV is final for now, build it with `--open` and tell the person in one or two sentences: the file name with its `.pdf` ending and the folders to click through (`CLAUDE.md`, "Language"). Never say it passed checks, never name a headline label or other internal terms, and mention a failed opening only if it matters, as "I could not open it for you, so here is where it is". Commit (`CLAUDE.md`, "Publishing safety").
 
 ## Never
 - Add a skill, tool, number or duty that isn't in the facts. Take them from the `fact`, `cv`, `numbers` and `story` lines, never from `tags`: tags are search terms and may be broader than the truth.

@@ -1,6 +1,6 @@
 ---
 name: setup
-description: Onboarding interview: profile, fact bank and first CV. Use when the person says "set me up" (or the same in any language: "configúrame", "on commence", "richte mich ein"), sends any first message in an empty or not-yet-set-up folder, including a bare greeting or a general question, mentions looking for work or a CV, or asks how this works or about their data; also to redo their profile.
+description: Onboarding interview: profile, fact bank, first CV. Use for "help me find a job" or "set me up" (also "configúrame", "on commence", "richte mich ein"), any first message in an empty or not-yet-set-up folder, including a bare greeting or a general question, looking for work, a CV, how this works or their data; also to redo their profile.
 ---
 
 # Setup: from a chat to a fact bank and a first CV

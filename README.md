@@ -17,12 +17,13 @@ Nothing else, and nothing technical to know. (Claude uses Python on your compute
 
 ## Start
 
-1. **Add the plugin to Claude.** In the Claude desktop app, click **Customize**, then **Plugins**, then **Add**, then **Add marketplace**. Type `EdgarBarrantes/lucky-break` and confirm. Then click **Install** next to **lucky-break**.
-   - If adding by name is not offered on your computer: on this page, open **Releases** (on the right), download the file `lucky-break.zip`, then click **Customize**, **Plugins**, **Add**, **Upload plugin** and choose that file.
-2. **Make an empty folder** for your job search. On your Desktop or in Documents, right-click, choose **New folder** and name it `job-search`. Then in the Claude desktop app, click the **Code** tab and choose that folder.
-3. **Say "set me up"**, or simply say hello or ask a question, in your own language. Claude takes it from there.
+1. **Download the folder.** [Download job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip). It is one file: a ready-made folder for your job search, with nothing of yours in it.
+2. **Unpack it.** Windows: right-click the file and choose **Extract all**. Mac: double-click the file. Then move the folder `job-search` to your Desktop or Documents. If you open it and see only another `job-search` folder, use that inner one.
+3. **Open it in Claude and say hello.** In the Claude desktop app, click the **Code** tab, choose the `job-search` folder and type hello or "help me find a job", in your own language. Claude takes it from there.
 
-Menu names can change; if you cannot find a button, look for the plugin by the name EdgarBarrantes/lucky-break.
+**Prefer to add it as a plugin?** In the Claude desktop app, click **Customize**, then **Plugins**, then **Add**, then **Add marketplace**. Type `EdgarBarrantes/lucky-break` and confirm. Then click **Install** next to **lucky-break**. With the plugin you start in an empty folder: make a new folder called `job-search`, choose it in the **Code** tab and say hello.
+
+- If adding by name is not offered on your computer: on this page, open **Releases** (on the right), download the file `lucky-break.zip`, then click **Customize**, **Plugins**, **Add**, **Upload plugin** and choose that file.
 
 What has been tested: Claude Code in a terminal on Linux, and automated tests on Windows and Linux. The desktop app and Cowork follow the same plugin system but have had less testing. If you try it there, a first tester's notes are very welcome on the [issues page](https://github.com/EdgarBarrantes/lucky-break/issues).
 
@@ -38,7 +39,7 @@ Claude talks to you in the language you write in. It writes your CV, letters and
 
 | Say | What happens |
 |---|---|
-| "set me up" / "update my profile" | The interview that builds your profile |
+| "help me find a job" / "update my profile" | The interview that builds your profile |
 | a job link, or "help me apply to X" | Fit verdict, entry in your list, tailored CV, drafted answers, form filled up to Submit |
 | "make me a CV for this" | A tailored CV, checked against the posting |
 | "find me jobs" | Openings that match your profile, added to your list |
@@ -57,11 +58,11 @@ These are the kit's rules for Claude. It can still make mistakes, so read what i
 
 ## Where your data lives
 
-In the folder you opened, on your computer: your profile and facts in `me`, your applications and CVs in `jobs`. Nothing is sent to the author of this kit. Claude reads your files inside your own Claude chat, under Anthropic's terms for your plan, like any conversation with it. There is no automatic backup: copy the folder somewhere safe now and then. More in [PRIVACY.md](PRIVACY.md).
+In the folder you opened, on your computer, whether you use the ready-made folder (`job-search.zip`), the plugin or the template: your profile and facts in `me`, your applications and CVs in `jobs`. Nothing is sent to the author of this kit. Claude reads your files inside your own Claude chat, under Anthropic's terms for your plan, like any conversation with it. There is no automatic backup: copy the folder somewhere safe now and then. More in [PRIVACY.md](PRIVACY.md).
 
 ## Updates
 
-New versions come out from time to time (see `CHANGELOG.md`). Update the plugin in Claude (**Customize**, then **Plugins**); the next time you chat in your folder, Claude brings its own files up to date. Your own files are never touched.
+New versions come out from time to time (see `CHANGELOG.md`). Update the plugin in Claude (**Customize**, then **Plugins**); the next time you chat in your folder, Claude brings its own files up to date. Your own files are never touched. In a ready-made folder, open it in Claude and say "update lucky-break" (Claude asks first), or download `job-search.zip` again, unpack it and copy your `me` and `jobs` folders into the new folder. An update never replaces `me` or `jobs`.
 
 ## Is this for me?
 
@@ -77,13 +78,13 @@ Open an issue on the [issues page](https://github.com/EdgarBarrantes/lucky-break
 
 **What the plugin runs on its own.** At the start of each chat it prints one fixed note (a plain `echo`: no program, no network) that tells Claude what an empty folder or a job-search folder means. In other folders the note says it does not apply.
 
-**In a terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, then `/plugin install lucky-break@lucky-break`. Make an empty folder, `cd` into it, run `claude` and say "set me up". Update with `/plugin update lucky-break@lucky-break`. If the folder you open already has other files, everything goes into a `job-search` folder inside it, with a short `CLAUDE.md` pointer note outside.
+**In a terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, then `/plugin install lucky-break@lucky-break`. Make an empty folder, `cd` into it, run `claude` and say "help me find a job". Update with `/plugin update lucky-break@lucky-break`. If the folder you open already has other files, everything goes into a `job-search` folder inside it, with a short `CLAUDE.md` pointer note outside.
 
 **The other route: your own private copy on GitHub (template).** For Claude Code on the web (it needs a GitHub repository, a project folder stored on GitHub), or a backup in your own private repository.
 
 1. On this page, click the green **Use this template** button, then **Create a new repository**. Name it, choose **Private**, and click **Create repository**. Do not use **Fork**: a fork of a public repository cannot be made private, and this copy will hold your personal data (phone number, pay expectations, private notes).
 2. Open your copy in Claude Code: on the web at claude.ai/code (it asks you to connect your GitHub account), in the desktop app (Code tab), or in a terminal (`git clone` your repository, `cd` into it, run `claude`).
-3. Say "set me up".
+3. Say "help me find a job".
 
 On the web, Claude's work may be saved to a separate branch (a parallel version of your files); at the end of a chat Claude asks you to merge it. Before it pushes, Claude is told to check that your repository is private. On the web, work that has not been pushed is lost when the session ends.
 

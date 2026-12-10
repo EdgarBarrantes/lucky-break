@@ -1300,7 +1300,7 @@ def install_sets_up_an_empty_folder():
         write_file(target, ".DS_Store", "x")
         write_file(target, ".claude/settings.local.json", "{}")
         code, out, err = install(target)
-        ok(code == 0 and out.startswith("set up: lucky-break 0.3.1 in "), (code, out, err))
+        ok(code == 0 and out.startswith("set up: lucky-break 0.4.0 in "), (code, out, err))
         snap = snapshot(target)
         for rel in ("CLAUDE.md", "AGENTS.md", "requirements.txt", "kit/scripts/cv.py", "kit/scripts/install.py",
                     "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "READ ME.txt",
@@ -1308,7 +1308,7 @@ def install_sets_up_an_empty_folder():
                     "jobs/STATUS.md", "jobs/applications.csv", "jobs/cv/pdf/.gitkeep"):
             ok(rel in snap, f"{rel} missing after set-up")
         ok(snap["me/profile.md"] == open(os.path.join(ROOT, "me", "profile.md"), "rb").read(), "me/profile.md is the template")
-        ok(read_file(target, "kit/VERSION").strip() == "0.3.1", "kit/VERSION")
+        ok(read_file(target, "kit/VERSION").strip() == "0.4.0", "kit/VERSION")
         for rel in snap:
             ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github", "examples", "hooks")) and rel not in ("LICENSE", "CHANGELOG.md")
                and not rel.startswith("README") and "__pycache__" not in rel, f"{rel} must not be copied")
@@ -1405,7 +1405,7 @@ def install_is_idempotent():
         write_file(tmp, "me/profile.md", "my own profile\n")
         before = snapshot(tmp)
         code, out, _ = install(tmp)
-        ok(code == 0 and out == "ok: up to date (0.3.1)", (code, out))
+        ok(code == 0 and out == "ok: up to date (0.4.0)", (code, out))
         ok(snapshot(tmp) == before, "a second run changed files")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1700,7 +1700,7 @@ def install_handles_spaces_and_non_ascii_in_the_path():
         ok(code == 0 and out.startswith("set up:"), (code, out, err))
         ok(os.path.exists(os.path.join(target, "me", "profile.md")), "no profile")
         code, out, _ = install(target)
-        ok(out == "ok: up to date (0.3.1)", out)
+        ok(out == "ok: up to date (0.4.0)", out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1904,7 +1904,7 @@ def no_python_route_is_wired_in():
 def setup_description_keeps_its_triggers():
     text = read_file(ROOT, ".claude/skills/setup/SKILL.md")
     desc = [ln for ln in text.splitlines() if ln.startswith("description:")][0]
-    for want in ("set me up", "configúrame", "on commence", "richte mich ein", "bare greeting", "empty or not-yet-set-up folder", "looking for work", "how this works"):
+    for want in ("help me find a job", "set me up", "configúrame", "on commence", "richte mich ein", "bare greeting", "empty or not-yet-set-up folder", "looking for work", "how this works"):
         ok(want in desc, f"setup description lost the trigger: {want}")
 
 
@@ -2228,6 +2228,275 @@ def install_script_has_no_dashes():
     with open(INSTALL, encoding="utf-8") as fh:
         text = fh.read()
     ok("\u2014" not in text and "\u2013" not in text, "install.py has an em or en dash")
+
+
+# ---------- the ready-made folder (job-search.zip) ----------
+
+BUNDLE = os.path.join(SCRIPTS, "bundle.py")
+
+
+def build_bundle(tmp, name="job-search.zip"):
+    out = os.path.join(tmp, name)
+    p = subprocess.run([sys.executable, BUNDLE, out], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    ok(p.returncode == 0, p.stdout.decode() + p.stderr.decode())
+    return out
+
+
+@test
+def bundle_has_what_a_ready_made_folder_needs_and_nothing_else():
+    import zipfile
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        with zipfile.ZipFile(build_bundle(tmp)) as z:
+            names = z.namelist()
+            ok(names == sorted(names), "entries must be sorted")
+            for rel in ("CLAUDE.md", "AGENTS.md", "READ ME.txt", ".gitignore", "kit/VERSION", "kit/MANIFEST", "me/profile.md",
+                        "jobs/STATUS.md", "kit/scripts/cv.py", "kit/scripts/install.py", "requirements.txt"):
+                ok(rel in names, f"{rel} missing")
+            for s in ("setup", "apply", "cv", "scout", "prep"):
+                ok(f".claude/skills/{s}/SKILL.md" in names, f"skill {s} missing")
+            for rel in names:
+                ok(not rel.startswith((".git/", "examples/", ".claude-plugin", "hooks/", "docs/", ".github"))
+                   and not (rel.startswith("README") or "/" in rel and rel.split("/")[-1].startswith("README"))
+                   and rel != "kit/scripts/bundle.py" and "__pycache__" not in rel, f"{rel} must not be in the bundle")
+            ok(len({n.split("/")[0] for n in names if "/" in n} & {"job-search"}) == 0 and "job-search/" not in names, "no wrapper folder")
+            ok(all(i.file_size <= 256 * 1024 for i in z.infolist()), "an entry is over 256 KiB")
+            ok(all(i.date_time == (2020, 1, 1, 0, 0, 0) for i in z.infolist()), "timestamps must be fixed")
+            text = z.read("READ ME.txt").decode("utf-8")
+            ok(text.startswith("To start: open this folder in the Claude app (the Code tab) and say hello. Nothing else needs to be installed.\n"), text)
+            lines = [ln for ln in text.splitlines() if ln.strip()]
+            ok(4 <= len(lines) <= 6 and "\u2014" not in text and "\u2013" not in text, text)
+            ok(not any(n.startswith("kit/tests/") for n in names), "kit/tests must not be in the bundle")
+            ok("kit/tests/" not in z.read("kit/MANIFEST").decode("utf-8"), "the bundle manifest lists kit/tests")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+def copy_source_tree(dst):
+    """A copy of the repository's working files (no .git, no dist, no examples) to build a bundle from."""
+    skip = {".git", "dist", "__pycache__", "examples"}
+    for dirpath, dirs, files in os.walk(ROOT):
+        dirs[:] = [d for d in dirs if d not in skip]
+        for f in files:
+            if f.endswith(".zip"):
+                continue
+            src = os.path.join(dirpath, f)
+            out = os.path.join(dst, os.path.relpath(src, ROOT))
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            shutil.copy2(src, out)
+
+
+STRAYS = ("me/source/MyReal.pdf", "jobs/postings/acme.md", ".claude/skills/cv/notes.bak")
+
+
+def run_bundle_in(tree, out):
+    p = subprocess.run([sys.executable, os.path.join(tree, "kit", "scripts", "bundle.py"), out],
+                       stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    return p.returncode, p.stdout.decode() + p.stderr.decode()
+
+
+@test
+def bundle_refuses_stray_files_without_git():
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        tree = os.path.join(tmp, "tree")
+        copy_source_tree(tree)
+        code, msg = run_bundle_in(tree, os.path.join(tmp, "ok.zip"))
+        ok(code == 0, msg)  # a plain copy is not a checkout: the fixed list applies and passes
+        for rel in STRAYS:
+            write_file(tree, rel, "private\n")
+            out = os.path.join(tmp, "x.zip")
+            code, msg = run_bundle_in(tree, out)
+            ok(code == 2 and rel in msg and not os.path.exists(out), (rel, code, msg))
+            os.remove(os.path.join(tree, *rel.split("/")))
+        code, msg = run_bundle_in(tree, os.path.join(tmp, "ok2.zip"))
+        ok(code == 0, msg)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def bundle_refuses_stray_files_in_a_checkout():
+    if not shutil.which("git"):
+        raise Skip("needs git")
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        tree = os.path.join(tmp, "tree")
+        copy_source_tree(tree)
+        if subprocess.run(["git", "init", "-q"], cwd=tree).returncode != 0:
+            raise Skip("git init failed")
+        subprocess.run(["git", "add", "-A"], cwd=tree, check=True)
+        subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@localhost", "-c", "commit.gpgsign=false", "commit", "-qm", "t"],
+                       cwd=tree, check=True, stdout=subprocess.PIPE)
+        code, msg = run_bundle_in(tree, os.path.join(tmp, "ok.zip"))
+        ok(code == 0, msg)
+        for rel in STRAYS:
+            write_file(tree, rel, "private\n")
+            out = os.path.join(tmp, "x.zip")
+            code, msg = run_bundle_in(tree, out)
+            ok(code == 2 and rel in msg and not os.path.exists(out), (rel, code, msg))
+            # even once it is ignored by git, it must not ship silently
+            write_file(tree, ".git/info/exclude", rel + "\n")
+            code, msg = run_bundle_in(tree, out)
+            ok(code == 2 and rel in msg, (rel, code, msg))
+            write_file(tree, ".git/info/exclude", "\n")
+            os.remove(os.path.join(tree, *rel.split("/")))
+        # an edited template file under me/ is refused too
+        write_file(tree, "me/voice.md", "my own voice\n")
+        code, msg = run_bundle_in(tree, os.path.join(tmp, "x.zip"))
+        ok(code == 2 and "me/voice.md" in msg, (code, msg))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def bundle_template_list_matches_the_repository():
+    if not shutil.which("git"):
+        raise Skip("needs git")
+    p = subprocess.run(["git", "-C", ROOT, "ls-files", ".claude/skills", "me", "jobs"], stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+    if p.returncode != 0:
+        raise Skip("not a git checkout")
+    sys.path.insert(0, SCRIPTS)
+    import bundle
+    ok(sorted(bundle.TEMPLATE_FILES) == sorted(p.stdout.decode().split()), "TEMPLATE_FILES in bundle.py is out of date")
+
+
+@test
+def bundle_builds_byte_identical_twice():
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        a, b = build_bundle(tmp, "a.zip"), build_bundle(tmp, "b.zip")
+        with open(a, "rb") as fa, open(b, "rb") as fb:
+            ok(fa.read() == fb.read(), "two builds differ")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def bundle_unpacked_is_left_alone_by_install_and_install_skips_bundle_py():
+    import zipfile
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        z = build_bundle(tmp)
+        folder = os.path.join(tmp, "job-search")
+        with zipfile.ZipFile(z) as zf:
+            zf.extractall(folder)
+        before = snapshot(folder)
+        code, out, err = install(folder, script=os.path.join(folder, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("ok:") and "\n" not in out, (code, out, err))
+        ok(snapshot(folder) == before and not os.path.exists(os.path.join(folder, ".git")), "the unpacked bundle was changed")
+        ok("kit/scripts/bundle.py" in read_file(ROOT, "kit/MANIFEST"), "update.sh lists the builder")
+        fresh = os.path.join(tmp, "fresh")
+        os.makedirs(fresh)
+        install(fresh)
+        ok(not os.path.exists(os.path.join(fresh, "kit", "scripts", "bundle.py")), "install copied bundle.py")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_update_refreshes_a_ready_made_folder_and_keeps_the_persons_files():
+    import zipfile
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        folder = os.path.join(tmp, "job-search")
+        with zipfile.ZipFile(build_bundle(tmp)) as zf:
+            zf.extractall(folder)
+        write_file(folder, "me/profile.md", "mine\n")
+        write_file(folder, "kit/VERSION", "0.0.1\n")
+        write_file(folder, ".claude/skills/setup/SKILL.md", "old\n")
+        write_file(folder, "READ ME.txt", "keep\n")
+        write_file(folder, "jobs/STATUS.md", "mine too\n")
+        # the new kit is another unpacked bundle: run its install.py against the old folder
+        new = os.path.join(tmp, "new")
+        with zipfile.ZipFile(os.path.join(tmp, "job-search.zip")) as zf:
+            zf.extractall(new)
+        code, out, err = install(folder, "--update", script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("updated: 0.0.1 -> 0.4.0"), (code, out, err))
+        ok(read_file(folder, "me/profile.md") == "mine\n" and read_file(folder, "jobs/STATUS.md") == "mine too\n", "personal files changed")
+        ok(read_file(folder, ".claude/skills/setup/SKILL.md") == read_file(new, ".claude/skills/setup/SKILL.md"), "skills not refreshed")
+        ok(read_file(folder, "READ ME.txt") == "keep\n" and read_file(folder, "kit/VERSION").strip() == "0.4.0", "read me or version")
+        code, out, _ = install(folder, "--update", script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("ok: nothing to update"), out)
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_update_removes_dropped_skill_files_and_keeps_the_persons_own_skills():
+    import zipfile
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        folder = os.path.join(tmp, "job-search")
+        with zipfile.ZipFile(build_bundle(tmp)) as zf:
+            zf.extractall(folder)
+        new = os.path.join(tmp, "new")
+        with zipfile.ZipFile(os.path.join(tmp, "job-search.zip")) as zf:
+            zf.extractall(new)
+        # the OLD kit shipped two more skill files, one of them a whole skill
+        old = read_file(folder, "kit/MANIFEST").splitlines() + [".claude/skills/cv/old-note.md", ".claude/skills/gone/SKILL.md"]
+        write_file(folder, "kit/MANIFEST", "\n".join(sorted(old)) + "\n")
+        write_file(folder, ".claude/skills/cv/old-note.md", "dropped\n")
+        write_file(folder, ".claude/skills/gone/SKILL.md", "dropped\n")
+        # the person's own: an extra file in a shipped skill folder, and a skill of their own
+        write_file(folder, ".claude/skills/cv/my-notes.md", "mine\n")
+        write_file(folder, ".claude/skills/mine/SKILL.md", "mine\n")
+        write_file(folder, ".claude/skills/mine/extra.md", "mine\n")
+        write_file(folder, "me/profile.md", "mine\n")
+        write_file(folder, "kit/VERSION", "0.0.1\n")
+        code, out, err = install(folder, "--update", script=os.path.join(new, "kit", "scripts", "install.py"))
+        ok(code == 0 and out.startswith("updated:"), (code, out, err))
+        ok(not os.path.exists(os.path.join(folder, ".claude", "skills", "cv", "old-note.md")), "dropped skill file stayed")
+        ok(not os.path.exists(os.path.join(folder, ".claude", "skills", "gone")), "dropped skill folder stayed")
+        for rel in (".claude/skills/cv/my-notes.md", ".claude/skills/mine/SKILL.md", ".claude/skills/mine/extra.md", "me/profile.md"):
+            ok(read_file(folder, rel) == "mine\n", f"{rel} was touched")
+        ok(os.path.isfile(os.path.join(folder, ".claude", "skills", "cv", "SKILL.md")), "a current skill vanished")
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def install_update_never_downgrades_and_needs_an_existing_folder():
+    import zipfile
+    tmp = tempfile.mkdtemp(prefix="lb-bun-")
+    try:
+        folder = os.path.join(tmp, "job-search")
+        with zipfile.ZipFile(build_bundle(tmp)) as zf:
+            zf.extractall(folder)
+        write_file(folder, "kit/VERSION", "9.0.0\n")
+        write_file(folder, "me/profile.md", "mine\n")
+        script = os.path.join(folder, "kit", "scripts", "install.py")
+        new = os.path.join(tmp, "new")
+        with zipfile.ZipFile(os.path.join(tmp, "job-search.zip")) as zf:
+            zf.extractall(new)
+        newscript = os.path.join(new, "kit", "scripts", "install.py")
+        code, out, _ = install(folder, "--update", script=newscript)
+        ok(code == 0 and out.startswith("ok: nothing to update") and read_file(folder, "kit/VERSION").strip() == "9.0.0", out)
+        code, _out, err = install(os.path.join(tmp, "nope"), "--update", script=newscript)
+        ok(code == 2 and not os.path.exists(os.path.join(tmp, "nope")), (code, err))
+        write_file(new, "kit/VERSION", "\n")
+        write_file(folder, "kit/VERSION", "0.0.1\n")
+        code, _out, err = install(folder, "--update", script=newscript)
+        ok(code == 2 and read_file(folder, "kit/VERSION").strip() == "0.0.1", (code, err))
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
+
+
+@test
+def updating_playbook_covers_all_three_copies_and_claude_md_points_to_it():
+    text = read_file(ROOT, "kit/playbook/updating.md")
+    for want in ("releases/latest/download/job-search.zip", "--update", "Invoke-WebRequest", "kit/update.sh", "/plugin update", "Ask before"):
+        ok(want in text, f"updating.md lacks {want}")
+    ok("kit/playbook/updating.md" in read_file(ROOT, "CLAUDE.md"), "CLAUDE.md must point to updating.md")
+
+
+@test
+def first_message_rule_is_near_the_top_of_claude_md():
+    text = read_file(ROOT, "CLAUDE.md")
+    i = text.index("setup: not started")
+    ok(i < text.index("## Where things live"), "the first-message rule must come before the file table")
+    ok("bare greeting" in text[:i + 800] and "jobs/STATUS.md" in text[i:i + 800], "rule wording")
+    ok("setup: not started" in read_file(ROOT, "me/profile.md"), "the marker the rule names must be the template's")
 
 
 @test

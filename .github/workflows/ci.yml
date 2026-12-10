@@ -31,6 +31,8 @@ jobs:
           python-version: ${{ matrix.python }}
       - run: pip install -r requirements.txt
       - run: python kit/tests/run.py
+      - name: The ready-made folder builds
+        run: python kit/scripts/bundle.py
       - name: The start-up hook prints its note in PowerShell and bash
         if: runner.os == 'Windows'
         shell: bash

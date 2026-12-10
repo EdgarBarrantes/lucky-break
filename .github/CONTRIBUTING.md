@@ -17,8 +17,13 @@ Issues and pull requests are public. Do not paste a real CV, profile or fact ban
 4. No em dashes or en dashes in any file (CV parsers mangle them, and a check enforces it).
 5. Scripts stay small: Python 3.9 or newer, the standard library plus `reportlab` and `pypdf`.
 
-## Two routes
-The kit reaches a person two ways: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST` that start with `kit/`, plus the top-level manual files, a generated `READ ME.txt` and the empty `me/` and `jobs/`, into the person's folder. `examples/` stays in the plugin (skills refer to it as `${CLAUDE_SKILL_DIR}/../../../examples/`), and an update removes an `examples/` an old version installed. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills. A folder with other files gets `job-search` inside it (`USE_SUBFOLDER`) and a short pointer `CLAUDE.md` in the opened folder, written only when it has none, worded so it cannot take over unrelated work. A code project or the home folder is never used: `install.py` prints `NOT_HERE` and changes nothing.
+## Three routes
+The kit reaches a person three ways. The main one is the ready-made folder: `kit/scripts/bundle.py` builds `dist/job-search.zip`, `install.py --update` refreshes it and `kit/playbook/updating.md` tells Claude how. The other two: as a template copy (GitHub, updated with `kit/update.sh`) or as the plugin, where `kit/scripts/install.py` copies the kit files listed in `kit/MANIFEST` that start with `kit/`, plus the top-level manual files, a generated `READ ME.txt` and the empty `me/` and `jobs/`, into the person's folder. `examples/` stays in the plugin (skills refer to it as `${CLAUDE_SKILL_DIR}/../../../examples/`), and an update removes an `examples/` an old version installed. Keep both working, bump `kit/VERSION` and `.claude-plugin/plugin.json` together, and keep the "Folder first" paragraph identical in all five skills. A folder with other files gets `job-search` inside it (`USE_SUBFOLDER`) and a short pointer `CLAUDE.md` in the opened folder, written only when it has none, worded so it cannot take over unrelated work. A code project or the home folder is never used: `install.py` prints `NOT_HERE` and changes nothing.
+
+## Making a release
+Bump `kit/VERSION` and `.claude-plugin/plugin.json`, add a section to `CHANGELOG.md`, and run the tests. Then build both zips and attach both to the release (the website links to `releases/latest/download/` for each, so the file names matter):
+- `git archive --format=zip -o dist/lucky-break.zip HEAD` for the plugin.
+- `python3 kit/scripts/bundle.py` for the ready-made folder (`dist/job-search.zip`). `dist/` is not tracked.
 
 ## Adding a CV language
 A language needs all of these:

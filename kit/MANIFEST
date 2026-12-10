@@ -77,6 +77,8 @@ kit/playbook/languages.md
 kit/playbook/no-python.md
 kit/playbook/privacy.md
 kit/playbook/setup-interview.md
+kit/playbook/updating.md
+kit/scripts/bundle.py
 kit/scripts/check.py
 kit/scripts/cv.py
 kit/scripts/facts.py

@@ -1,12 +1,15 @@
 #!/usr/bin/env python3
 """Set up or refresh a lucky-break folder from the kit this script lives in.
 
-Usage: python3 install.py [TARGET] [--here]
+Usage: python3 install.py [TARGET] [--here | --update]
 
 A non-empty TARGET that is not a kit gets the kit in TARGET/job-search (created) and USE_SUBFOLDER is printed,
 with the loose documents that could be a CV found in TARGET. --here uses TARGET itself.
 A TARGET that looks like something else (a code project, the home folder, a filesystem root) is left alone:
 NOT_HERE is printed, also with --here. An existing job-search kit inside it is still used.
+
+--update refreshes a ready-made folder (job-search.zip, skills in .claude/skills) from the new kit this script lives in,
+for example an unpacked newer job-search.zip; me/ and jobs/ are never touched.
 
 TARGET defaults to the current folder. The kit is the folder two levels above this script (a template
 copy, or the plugin's install folder). Output is one terse line meant for Claude, not for the person.
@@ -30,6 +33,7 @@ PROJECT_MARKERS = {".git", "package.json", "pyproject.toml", "Cargo.toml", "go.m
 LAST = ("kit/MANIFEST", "kit/VERSION")
 TOP_FILES = ("CLAUDE.md", "AGENTS.md", "requirements.txt")
 KIT_PREFIXES = ("kit/",)  # a plugin copy keeps examples/ in the plugin; the template route copies them with the repository
+KIT_SKIP = ("kit/scripts/bundle.py",)  # builds job-search.zip; a person's folder has no use for it
 READ_ME = "READ ME.txt"
 READ_ME_TEXT = """This folder holds your job search.
 Open it in Claude and say hello: Claude picks up where you left off.
@@ -66,7 +70,8 @@ def is_kit_file(rel):
 def kit_list(manifest_path):
     if not manifest_path.is_file():
         raise Problem("kit/MANIFEST is missing in the kit, so it cannot be copied")
-    return [r for r in read_lines(manifest_path) if is_kit_file(r) and safe_rel(r) and "__pycache__" not in r]
+    return [r for r in read_lines(manifest_path)
+            if is_kit_file(r) and safe_rel(r) and "__pycache__" not in r and r not in KIT_SKIP]
 
 
 def version(root):
@@ -233,13 +238,40 @@ def drop_old_examples(target, old_manifest):
                 pass
 
 
-def refresh(target, old_ver, new_ver):
+def drop_old_skills(target, old_manifest, new_manifest):
+    """A newer kit may drop a skill file. Remove only paths under .claude/skills that the OLD manifest listed and the
+    NEW one does not: a person's own skill (never listed) is never touched. Then remove skill folders left empty."""
+    if not old_manifest.is_file() or not new_manifest.is_file():
+        return
+    pre = ".claude/skills/"
+    new = set(read_lines(new_manifest))
+    root = target / ".claude" / "skills"
+    for rel in read_lines(old_manifest):
+        if rel.startswith(pre) and rel not in new and safe_rel(rel):
+            p = target.joinpath(*rel.split("/"))
+            try:
+                if p.is_file() and not p.is_symlink():
+                    p.unlink()
+                    d = p.parent
+                    while d != root and root in d.parents:
+                        d.rmdir()  # only succeeds when empty; stops at the first folder that still has files
+                        d = d.parent
+            except OSError:
+                pass
+
+
+def refresh(target, old_ver, new_ver, ready_made=False):
     old_manifest = target / "kit" / "MANIFEST"
     old = set(kit_list(old_manifest)) if old_manifest.is_file() else set()
     drop_old_examples(target, old_manifest)
-    write_text(target / READ_ME, READ_ME_TEXT)
+    if ready_made:
+        drop_old_skills(target, old_manifest, SOURCE / "kit" / "MANIFEST")
+    if not ready_made:
+        write_text(target / READ_ME, READ_ME_TEXT)
     new = set(kit_list(SOURCE / "kit" / "MANIFEST"))
     copy_kit(target, overwrite=True)
+    if ready_made:
+        copy_tree(SOURCE / ".claude" / "skills", target, SOURCE, overwrite=True)
     for rel in sorted(old - new - set(LAST)):
         p = target.joinpath(*rel.split("/"))
         try:
@@ -265,6 +297,23 @@ def existing(target):
         return True
     refresh(target, old_ver, new_ver)
     return True
+
+
+def update_ready_made(target):
+    """Refresh a folder made from job-search.zip with the kit this script lives in (an unpacked newer zip)."""
+    if not all((target / r).is_file() for r in (".claude/skills/setup/SKILL.md", "me/profile.md", "kit/VERSION")):
+        raise Problem("--update needs a ready-made lucky-break folder (with .claude/skills, me/ and kit/VERSION)")
+    if not (SOURCE / ".claude" / "skills" / "setup" / "SKILL.md").is_file():
+        raise Problem("the new kit has no .claude/skills: run --update from an unpacked job-search.zip")
+    old_ver, new_ver = version(target), version(SOURCE)
+    a, b = vtuple(old_ver), vtuple(new_ver)
+    if b is None:
+        raise Problem("the new kit has no readable kit/VERSION, so it cannot tell whether it is newer: nothing changed")
+    if old_ver == new_ver or (a is not None and b is not None and a > b):
+        print(f"ok: nothing to update ({old_ver} here, {new_ver} offered)")
+    else:
+        refresh(target, old_ver, new_ver, ready_made=True)
+    return 0
 
 
 def setup(target, here, docs=()):
@@ -304,10 +353,10 @@ def pointer(target):
 
 
 def main(argv):
-    here = "--here" in argv
-    args = [a for a in argv if a != "--here"]
-    if len(args) > 1 or any(a.startswith("-") for a in args):
-        raise Problem("usage: install.py [TARGET] [--here]")
+    here, update = "--here" in argv, "--update" in argv
+    args = [a for a in argv if a not in ("--here", "--update")]
+    if len(args) > 1 or any(a.startswith("-") for a in args) or (here and update):
+        raise Problem("usage: install.py [TARGET] [--here | --update]")
     target = Path(args[0] if args else ".").expanduser()
     if not (SOURCE / "kit" / "MANIFEST").is_file():
         raise Problem("kit/MANIFEST is missing in the kit, so it cannot be copied")
@@ -316,9 +365,13 @@ def main(argv):
     if target.exists() and target.resolve() == SOURCE:
         print("ok: this folder is the kit")
         return 0
+    if update and not target.is_dir():
+        raise Problem(f"{target} does not exist: --update refreshes an existing ready-made folder")
     if not target.exists():
         target.mkdir(parents=True)
     target = target.resolve()
+    if update:
+        return update_ready_made(target)
     if (target / ".claude" / "skills" / "setup" / "SKILL.md").is_file():
         print("ok: this folder is a template copy; it is updated with kit/update.sh, nothing changed")
         return 0

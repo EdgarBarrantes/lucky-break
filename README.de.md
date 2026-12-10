@@ -17,12 +17,13 @@ Sonst nichts, und nichts Technisches zu wissen. (Claude nutzt Python auf deinem 
 
 ## Starten
 
-1. **Füge das Plugin zu Claude hinzu.** Klicke in der Claude-Desktop-App auf **Customize** (anpassen), dann auf **Plugins**, dann auf **Add** (hinzufügen) und **Add marketplace** (Marketplace hinzufügen). Gib `EdgarBarrantes/lucky-break` ein und bestätige. Klicke dann neben **lucky-break** auf **Install** (installieren).
-   - Wenn das Hinzufügen per Name auf deinem Computer nicht angeboten wird: Öffne auf dieser Seite **Releases** (rechts), lade die Datei `lucky-break.zip` herunter, klicke dann auf **Customize**, **Plugins**, **Add**, **Upload plugin** (Plugin hochladen) und wähle diese Datei.
-2. **Lege einen leeren Ordner an** für deine Jobsuche. Klicke auf dem Schreibtisch oder in Dokumente mit der rechten Maustaste, wähle **Neuer Ordner** und nenne ihn `job-search`. Klicke dann in der Claude-Desktop-App auf den Tab **Code** und wähle diesen Ordner.
-3. **Sag "Richte alles für mich ein"**, oder sag einfach Hallo oder stell eine Frage, in deiner Sprache. Claude übernimmt den Rest.
+1. **Lade den Ordner herunter.** [job-search.zip herunterladen](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip). Es ist eine einzige Datei: ein fertiger Ordner für deine Jobsuche, ohne etwas von dir darin.
+2. **Entpacke ihn.** Windows: Klicke mit der rechten Maustaste auf die Datei und wähle **Alle extrahieren**. Mac: Doppelklick auf die Datei. Verschiebe dann den Ordner `job-search` auf den Desktop oder in Dokumente. Wenn du ihn öffnest und nur einen weiteren Ordner `job-search` siehst, nimm den inneren.
+3. **Öffne ihn in Claude und sag hallo.** Klicke in der Claude-Desktop-App auf den Tab **Code**, wähle den Ordner `job-search` und schreibe Hallo oder "Hilf mir bei der Jobsuche", in deiner Sprache. Claude übernimmt den Rest.
 
-Die Namen der Menüs können sich ändern; wenn du eine Schaltfläche nicht findest, suche das Plugin unter dem Namen EdgarBarrantes/lucky-break.
+**Lieber als Plugin hinzufügen?** Klicke in der Claude-Desktop-App auf **Customize** (anpassen), dann auf **Plugins**, dann auf **Add** (hinzufügen) und **Add marketplace** (Marketplace hinzufügen). Gib `EdgarBarrantes/lucky-break` ein und bestätige. Klicke dann neben **lucky-break** auf **Install** (installieren). Mit dem Plugin startest du in einem leeren Ordner: Lege einen neuen Ordner namens `job-search` an, wähle ihn im Tab **Code** und sag hallo.
+
+- Wenn das Hinzufügen per Name auf deinem Computer nicht angeboten wird: Öffne auf dieser Seite **Releases** (rechts), lade die Datei `lucky-break.zip` herunter, klicke dann auf **Customize**, **Plugins**, **Add**, **Upload plugin** (Plugin hochladen) und wähle diese Datei.
 
 Was getestet wurde: Claude Code im Terminal unter Linux sowie automatische Tests unter Windows und Linux. Die Desktop-App und Cowork nutzen dasselbe Plugin-System, wurden aber weniger getestet. Wenn du es dort ausprobierst, sind die Notizen einer ersten Testerin oder eines ersten Testers sehr willkommen auf der [Issues-Seite](https://github.com/EdgarBarrantes/lucky-break/issues).
 
@@ -38,7 +39,7 @@ Claude spricht mit dir in der Sprache, in der du schreibst. Es schreibt deinen L
 
 | Du sagst | Was passiert |
 |---|---|
-| "Richte alles für mich ein" / "Aktualisiere mein Profil" | Das Gespräch, das dein Profil aufbaut |
+| "Hilf mir bei der Jobsuche" / "Aktualisiere mein Profil" | Das Gespräch, das dein Profil aufbaut |
 | ein Link zu einer Stelle, oder "Hilf mir bei der Bewerbung bei X" | Einschätzung der Passung, Eintrag in deiner Liste, maßgeschneiderter Lebenslauf, vorbereitete Antworten, Formular ausgefüllt bis kurz vor Absenden |
 | "Mach mir einen Lebenslauf für diese Stelle" | Ein maßgeschneiderter Lebenslauf, gegen die Anzeige geprüft |
 | "Such mir Stellen" | Stellen, die zu deinem Profil passen, in deiner Liste eingetragen |
@@ -57,11 +58,11 @@ Das sind die Regeln des Kits für Claude. Es kann trotzdem Fehler machen, also l
 
 ## Wo deine Daten liegen
 
-In dem Ordner, den du geöffnet hast, auf deinem Computer: dein Profil und deine Fakten in `me`, deine Bewerbungen und Lebensläufe in `jobs`. Nichts wird an den Autor dieses Kits gesendet. Claude liest deine Dateien in deinem eigenen Claude-Gespräch, nach den Bedingungen von Anthropic für deinen Tarif, wie in jedem anderen Gespräch mit ihm. Es gibt keine automatische Sicherung: Kopiere den Ordner ab und zu an einen sicheren Ort. Mehr in [PRIVACY.md](PRIVACY.md).
+In dem Ordner, den du geöffnet hast, auf deinem Computer, ob du den fertigen Ordner (`job-search.zip`), das Plugin oder die Vorlage nutzt: dein Profil und deine Fakten in `me`, deine Bewerbungen und Lebensläufe in `jobs`. Nichts wird an den Autor dieses Kits gesendet. Claude liest deine Dateien in deinem eigenen Claude-Gespräch, nach den Bedingungen von Anthropic für deinen Tarif, wie in jedem anderen Gespräch mit ihm. Es gibt keine automatische Sicherung: Kopiere den Ordner ab und zu an einen sicheren Ort. Mehr in [PRIVACY.md](PRIVACY.md).
 
 ## Updates
 
-Von Zeit zu Zeit erscheinen neue Versionen (siehe `CHANGELOG.md`). Aktualisiere das Plugin in Claude (**Customize**, dann **Plugins**); beim nächsten Gespräch in deinem Ordner bringt Claude seine eigenen Dateien auf den neuesten Stand. Deine eigenen Dateien bleiben unberührt.
+Von Zeit zu Zeit erscheinen neue Versionen (siehe `CHANGELOG.md`). Aktualisiere das Plugin in Claude (**Customize**, dann **Plugins**); beim nächsten Gespräch in deinem Ordner bringt Claude seine eigenen Dateien auf den neuesten Stand. Deine eigenen Dateien bleiben unberührt. In einem fertigen Ordner öffnest du ihn in Claude und sagst "update lucky-break" (Claude fragt vorher), oder du lädst `job-search.zip` noch einmal herunter, entpackst es und kopierst deine Ordner `me` und `jobs` in den neuen Ordner. Ein Update ersetzt `me` und `jobs` nie.
 
 ## Ist das etwas für mich?
 
@@ -77,13 +78,13 @@ Es ist nichts für dich, wenn du Entwicklerin oder Entwickler bist und viele Job
 
 **Was das Plugin von selbst ausführt.** Zu Beginn jedes Chats gibt es eine feste Notiz aus (ein einfaches `echo`: kein Programm, kein Netzwerk), die Claude sagt, was ein leerer Ordner oder ein Bewerbungsordner bedeutet. In anderen Ordnern steht in der Notiz, dass sie nicht gilt.
 
-**Im Terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, dann `/plugin install lucky-break@lucky-break`. Lege einen leeren Ordner an, wechsle mit `cd` hinein, starte `claude` und sag "Richte alles für mich ein". Aktualisieren mit `/plugin update lucky-break@lucky-break`. Wenn der geöffnete Ordner schon andere Dateien enthält, kommt alles in einen Ordner `job-search` darin, mit einer kurzen `CLAUDE.md`-Notiz außerhalb, die darauf verweist.
+**Im Terminal.** In Claude Code: `/plugin marketplace add EdgarBarrantes/lucky-break`, dann `/plugin install lucky-break@lucky-break`. Lege einen leeren Ordner an, wechsle mit `cd` hinein, starte `claude` und sag "Hilf mir bei der Jobsuche". Aktualisieren mit `/plugin update lucky-break@lucky-break`. Wenn der geöffnete Ordner schon andere Dateien enthält, kommt alles in einen Ordner `job-search` darin, mit einer kurzen `CLAUDE.md`-Notiz außerhalb, die darauf verweist.
 
 **Der andere Weg: deine private Kopie auf GitHub (Vorlage).** Für Claude Code im Web (es braucht ein GitHub-Repository, einen auf GitHub gespeicherten Projektordner) oder eine Sicherung in deinem eigenen privaten Repository.
 
 1. Klicke auf dieser Seite auf die grüne Schaltfläche **Use this template** (diese Vorlage verwenden), dann auf **Create a new repository** (neues Repository erstellen). Gib einen Namen ein, wähle **Private** (privat) und klicke auf **Create repository**. Nutze nicht **Fork**: Ein Fork eines öffentlichen Repositorys lässt sich nicht privat machen, und diese Kopie enthält deine persönlichen Daten (Telefonnummer, Gehaltsvorstellungen, private Notizen).
 2. Öffne deine Kopie in Claude Code: im Web unter claude.ai/code (es bittet dich, dein GitHub-Konto zu verbinden), in der Desktop-App (Tab Code) oder im Terminal (`git clone` deines Repositorys, `cd`, dann `claude`).
-3. Sag "Richte alles für mich ein".
+3. Sag "Hilf mir bei der Jobsuche".
 
 Im Web kann Claudes Arbeit auf einem separaten Branch gespeichert werden (einer parallelen Version deiner Dateien); am Ende des Gesprächs bittet Claude dich, ihn zusammenzuführen. Bevor es etwas hochlädt, soll Claude prüfen, dass dein Repository privat ist. Im Web geht Arbeit, die nicht hochgeladen wurde, am Ende der Sitzung verloren.
 

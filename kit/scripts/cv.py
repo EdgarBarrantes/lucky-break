@@ -131,7 +131,7 @@ def resolve(base_path, variant_path=None):
 def validate(cv):
     """Stop with a plain message for the mistakes people make when editing the JSON by hand."""
     if not cv.get("name") or str(cv["name"]).startswith("TODO"):
-        sys.exit("me/cv.json has no name yet. Run the setup interview first (ask Claude: 'set me up').")
+        sys.exit("me/cv.json has no name yet. Run the setup interview first (ask Claude: 'help me find a job').")
     if cv.get("lang", "en") not in LANGS:
         print(f'Warning: unknown "lang" {cv["lang"]!r}; using English headings. '
               f'Known: {", ".join(LANGS)}. Set "headings" by hand for other languages.', file=sys.stderr)
