@@ -1,3 +1,4 @@
+[hidden]{display:none!important}
 :root{--bg:#fbf7ef;--card:#fffdf8;--text:#1f2a24;--muted:#4a5750;--accent:#245f41;--accent-text:#ffffff;--line:#e3dbc9;--soft:#f1ebdc;--focus:#8a4b00}
 @media (prefers-color-scheme:dark){:root{--bg:#141d18;--card:#1b2721;--text:#eef2ec;--muted:#b7c4bb;--accent:#8fd1a8;--accent-text:#0f1a14;--line:#2e3d35;--soft:#22302a;--focus:#ffd37a}}
 *{box-sizing:border-box}
