@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>lucky-break: ein kostenloser Helfer für die Jobsuche in Claude</title>
-<meta name="description" content="Ein kostenloser Helfer in Claude, der deinen Lebenslauf und deine Anschreiben schreibt und deine Bewerbungen im Blick behält. Für Menschen, die keine Programmierer sind.">
+<meta name="description" content="Ein kostenloser Open-Source-Helfer in Claude, der deinen Lebenslauf und deine Anschreiben schreibt und deine Bewerbungen im Blick behält. Für Menschen, die nicht programmieren.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://edgarbarrantes.github.io/lucky-break/de/">
 <link rel="alternate" hreflang="en" href="https://edgarbarrantes.github.io/lucky-break/">
@@ -14,17 +14,17 @@
 <link rel="alternate" hreflang="x-default" href="https://edgarbarrantes.github.io/lucky-break/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="lucky-break: ein kostenloser Helfer für die Jobsuche in Claude">
-<meta property="og:description" content="Ein kostenloser Helfer in Claude, der deinen Lebenslauf und deine Anschreiben schreibt und deine Bewerbungen im Blick behält. Für Menschen, die keine Programmierer sind.">
+<meta property="og:description" content="Ein kostenloser Open-Source-Helfer in Claude, der deinen Lebenslauf und deine Anschreiben schreibt und deine Bewerbungen im Blick behält. Für Menschen, die nicht programmieren.">
 <meta property="og:url" content="https://edgarbarrantes.github.io/lucky-break/de/">
 <meta property="og:locale" content="de_DE">
 <meta name="twitter:card" content="summary">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='%23245f41'%3E%3Ccircle cx='11.5' cy='11.5' r='6.5'/%3E%3Ccircle cx='20.5' cy='11.5' r='6.5'/%3E%3Ccircle cx='11.5' cy='20.5' r='6.5'/%3E%3Ccircle cx='20.5' cy='20.5' r='6.5'/%3E%3C/g%3E%3Cpath d='M16 16 C17 22 19 27 23 30' stroke='%23245f41' stroke-width='2.2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%231b365d'/%3E%3Cpath d='M11 7v18h11' stroke='%23ffffff' stroke-width='3.2' fill='none'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="../style.css">
 </head>
 <body>
 <a class="skip" href="#start">Zum Inhalt springen</a>
 <header class="top"><div class="wrap bar">
-<a class="brand" href="./" aria-label="lucky-break Startseite"><svg class="clover" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="11.5" cy="11.5" r="6.5"/><circle cx="20.5" cy="11.5" r="6.5"/><circle cx="11.5" cy="20.5" r="6.5"/><circle cx="20.5" cy="20.5" r="6.5"/></g><path d="M16 16 C17 22 19 27 23 30" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><span><span class="nowrap">lucky-break</span></span></a>
+<a class="brand" href="../" aria-label="lucky-break Startseite">lucky-break</a>
 <nav aria-label="Sprache"><ul class="langs">
 <li><a href="../" lang="en" hreflang="en">English</a></li>
 <li><a href="../es/" lang="es" hreflang="es">Español</a></li>
@@ -32,62 +32,65 @@
 <li><a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a></li>
 </ul></nav></div></header>
 <main>
-<section class="hero"><div class="wrap">
-<h1>Ein kostenloser Helfer in Claude, der deinen Lebenslauf und deine Anschreiben schreibt</h1>
-<p class="lead">Du erzählst von deiner Arbeit. <span class="nowrap">lucky-break</span> schreibt für jede Stelle deinen Lebenslauf und deine Anschreiben und behält deine Bewerbungen im Blick. Er ist für alle gemacht, die nicht programmieren: eine Krankenpflegerin, ein Lagerarbeiter, eine Lehrerin, eine Absolventin oder ein Absolvent, alle, die einen Job suchen.</p>
-<p class="need"><strong>Du brauchst:</strong> die Claude-Desktop-App (<a href="https://claude.com/download">von der Website von Claude herunterladen</a>) und einen bezahlten Claude-Tarif. Plane für das erste Gespräch etwa 30 Minuten ein. Dein alter Lebenslauf hilft, wenn du einen hast, aber du kannst auch ohne ihn anfangen.</p>
-<p class="need2"><strong>Noch nie Claude benutzt?</strong> Das ist ein KI-Assistent von einer Firma namens Anthropic. <span class="nowrap">lucky-break</span> ist ein eigenes, kostenloses Projekt von Edgar Barrantes. Es stammt nicht von Anthropic.</p>
+<section id="top" class="intro"><div class="wrap">
+<h1>Ein kostenloser Helfer in Claude für Lebenslauf, Anschreiben und Bewerbungen</h1>
+<p class="lead">Du erzählst Claude von deiner Arbeit. <span class="nowrap">lucky-break</span> hilft dir dann, für jede Stelle einen Lebenslauf und Anschreiben zu schreiben, führt eine Liste deiner Bewerbungen und hilft dir bei der Vorbereitung auf Vorstellungsgespräche. Er ist für alle gemacht, die nicht programmieren: eine Krankenpflegerin, ein Lagerarbeiter, eine Lehrerin, alle, die einen Job suchen.</p>
+<ul class="trust">
+<li>Auf deinem Computer wird nichts installiert oder ausgeführt.</li>
+<li>Deine Angaben bleiben in einem Ordner auf deinem Computer. <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Wie mit deinen Daten umgegangen wird</a>.</li>
+<li>Kostenlos und Open Source. Keine Anmeldung, kein Tracking auf dieser Seite. <a href="https://github.com/EdgarBarrantes/lucky-break">Den Code ansehen</a>.</li>
+</ul>
+<p class="small"><span class="nowrap">lucky-break</span> stammt von Edgar Barrantes (<a href="https://github.com/EdgarBarrantes/lucky-break">GitHub</a>). Es ist ein eigenes Projekt und stammt nicht von Anthropic, der Firma hinter Claude.</p>
+<p class="need"><strong>Du brauchst:</strong> die Claude-Desktop-App (<a href="https://claude.com/download">von der Website von Claude</a>) und einen bezahlten Claude-Tarif. Claude ist ein KI-Assistent von Anthropic. Plane für das erste Gespräch etwa 30 Minuten ein. Ein alter Lebenslauf hilft, wenn du einen hast, aber du kannst auch ohne ihn anfangen.</p>
 <div class="phone" role="note"><p><strong>Auf dem Handy?</strong> Die Schritte unten funktionieren nur auf einem Computer. Schick dir diese Seite selbst und mach dort weiter.</p><p class="btns"><a class="btn" href="mailto:?subject=lucky-break&amp;body=https%3A%2F%2Fedgarbarrantes.github.io%2Flucky-break%2Fde%2F">Seite per E-Mail an mich schicken</a> <button type="button" class="btn ghost" data-share data-done="Link kopiert" hidden>Seite teilen</button></p></div>
 </div></section>
-<section id="start" class="steps"><div class="wrap">
-<h2>In 3 Schritten starten</h2>
-<ol class="stepl">
-<li><h3>Das Plugin hinzufügen</h3><p>Klicke in der Claude-Desktop-App auf <strong>Customize</strong>, dann auf <strong>Plugins</strong>, dann auf <strong>Add</strong>, dann auf <strong>Add marketplace</strong>. Das heißt nur: &quot;Sag Claude, wo <span class="nowrap">lucky-break</span> liegt&quot;. Gib den Namen unten ein und bestätige, dann klicke neben <strong class='nb'>lucky-break</strong> auf <strong>Install</strong>.</p>
-<div class="copybox"><code id="mk">EdgarBarrantes/lucky-break</code><button type="button" class="btn small" data-copy data-done="Kopiert" aria-label="Den Namen kopieren" hidden>Kopieren</button></div>
-<p class="alt">Die Menünamen stehen so da, wie die Claude-App sie zeigt, auf Englisch. In deiner Version können sie übersetzt sein oder woanders stehen. Keine Schaltfläche <strong>Plugins</strong>? Aktualisiere die Claude-App oder nimm den fertigen Ordner unten.</p></li>
-<li><h3>Einen neuen Ordner öffnen</h3><p>Lege auf dem Desktop einen neuen, leeren Ordner an, zum Beispiel mit dem Namen <strong class='nb'>job-search</strong>. Suche in der Claude-Desktop-App den Tab namens <strong>Code</strong> oben im Claude-Fenster, klicke darauf und wähle diesen Ordner.</p></li>
-<li><h3>Um Hilfe bitten</h3><p>Schreibe <strong>&bdquo;hilf mir, einen Job zu finden&ldquo;</strong>. Du kannst es auch in deiner Sprache sagen, zum Beispiel auf Spanisch oder Französisch. Claude übernimmt den Rest.</p></li>
+<section id="start"><div class="wrap">
+<h2>Mit dem fertigen Ordner starten</h2>
+<p>Es ist eine einzelne Datei, mit den Anweisungen schon darin. Sie enthält nichts von dir. Wenn dir jemand den Ordner gegeben hat, fang bei Schritt 2 an.</p>
+<ol class="steps">
+<li><h3>Den Ordner herunterladen</h3><p>Klicke auf die Schaltfläche. Die Datei landet in deinem Downloads-Ordner.</p><p class="btns"><a class="btn" href="https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip"><span class="nowrap">job-search.zip</span> herunterladen</a></p><p class="alt">Sie kommt von der Seite dieses Projekts auf GitHub.</p></li>
+<li><h3>Entpacken</h3><p><strong>Windows:</strong> Rechtsklick auf die Datei und <strong>Alle extrahieren</strong>. <strong>Mac:</strong> Doppelklick auf die Datei. Manche Mac-Browser entpacken sie von selbst. Verschiebe dann den Ordner namens <strong class="nb">job-search</strong> auf den Desktop oder in Dokumente. Wenn du ihn öffnest und nur einen weiteren Ordner <span class="nowrap">job-search</span> siehst, nimm den inneren.</p></li>
+<li><h3>In Claude öffnen und hallo sagen</h3><p>Klicke in der Claude-Desktop-App oben im Fenster auf den Tab namens <strong>Code</strong>, wähle diesen Ordner und sag hallo. Du kannst in deiner Sprache schreiben. Ein Plugin ist nicht nötig.</p></li>
 </ol>
-<details class="plugin"><summary>Lieber einen fertigen Ordner?</summary>
-<p>Es ist eine einzelne Datei: ein Ordner für deine Jobsuche, mit den Anweisungen schon darin. Er ist kostenlos und enthält nichts von dir. Er landet in deinem Downloads-Ordner.</p>
-<p><a class="btn ghost" href="https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip"><span class="nowrap">job-search.zip</span> holen</a></p>
-<ol class="sub"><li><strong>Windows:</strong> Rechtsklick auf die Datei und <strong>Alle extrahieren</strong>. <strong>Mac:</strong> Doppelklick auf die Datei. Manche Mac-Browser entpacken sie von selbst.</li><li>Verschiebe den Ordner namens <strong class='nb'>job-search</strong> auf den Desktop oder in Dokumente. Wenn du ihn öffnest und nur einen weiteren Ordner <span class="nowrap">job-search</span> siehst, nimm den inneren.</li><li>Klicke in der Claude-Desktop-App auf den Tab namens <strong>Code</strong>, wähle diesen Ordner und sag hallo. Ein Plugin ist nicht nötig.</li></ol>
-</details>
-<p class="honest"><strong>Gut zu wissen:</strong> Die meisten Tests liefen mit Claude in einem Terminal unter Linux. Die Desktop-App liest den Ordner auf dieselbe Weise, wurde aber weniger getestet. Wenn eine Schaltfläche fehlt oder etwas nicht klappt, <a href="https://github.com/EdgarBarrantes/lucky-break/issues">sag uns bitte auf GitHub Bescheid</a>. Dafür brauchst du ein kostenloses GitHub-Konto. Meldungen sind öffentlich: Füge weder deinen Lebenslauf noch persönliche Daten ein.</p>
+</div></section>
+<section id="plugin"><div class="wrap">
+<h2>Ein anderer Weg: als Plugin hinzufügen</h2>
+<p>Nimm ihn, wenn du <span class="nowrap">lucky-break</span> lieber zu Claude selbst hinzufügst. Er leistet dasselbe wie der Ordner.</p>
+<ol class="steps">
+<li><h3>Das Plugin hinzufügen</h3><p>Klicke in der Claude-Desktop-App auf <strong>Customize</strong>, dann auf <strong>Plugins</strong>, dann auf <strong>Add</strong>, dann auf <strong>Add marketplace</strong>. Das heißt nur: &quot;Sag Claude, wo <span class=&quot;nowrap&quot;>lucky-break</span> liegt&quot;. Gib den Namen unten ein und bestätige, dann klicke neben <strong class="nb">lucky-break</strong> auf <strong>Install</strong>.</p>
+<div class="copybox"><code id="mk">EdgarBarrantes/lucky-break</code><button type="button" class="btn small ghost" data-copy data-done="Kopiert" aria-label="Den Namen kopieren" hidden>Kopieren</button></div>
+<p class="alt">Die Menünamen stehen so da, wie die Claude-App sie zeigt, auf Englisch. In deiner Version können sie übersetzt sein oder woanders stehen. Keine Schaltfläche <strong>Plugins</strong>? Aktualisiere die Claude-App oder nimm den Ordner oben. In Claude Code (Version 2.1.275 oder neuer) kannst du stattdessen <code>/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break</code> eingeben.</p></li>
+<li><h3>Einen neuen Ordner öffnen</h3><p>Lege auf dem Desktop einen neuen, leeren Ordner an, zum Beispiel mit dem Namen <strong class="nb">job-search</strong>. Klicke in der Claude-Desktop-App oben im Fenster auf den Tab namens <strong>Code</strong> und wähle diesen Ordner.</p></li>
+<li><h3>Sagen, was du brauchst</h3><p>Schreibe <strong>&quot;hilf mir, einen Job zu finden&quot;</strong>. Du kannst es auch in deiner Sprache sagen. Claude übernimmt den Rest.</p></li>
+</ol>
 </div></section>
 <section id="get"><div class="wrap">
 <h2>Was du bekommst</h2><ul>
-<li>Ein Lebenslauf, gemacht für jede Stelle, auf die du dich bewirbst. Er ist eine Datei, die sich in deinem Browser öffnet: Du drückst Strg+P (auf dem Mac Cmd+P), wählst &quot;Als PDF speichern&quot; und hast dein PDF. Zeigt die Seite oben oder unten ein Datum oder einen Dateinamen, entferne in der Druckansicht das Häkchen bei &quot;Kopf- und Fußzeilen&quot;. Es muss nichts installiert werden.</li>
+<li>Ein Lebenslauf, gemacht für jede Stelle, auf die du dich bewirbst. Er ist eine Seite, die sich in deinem Browser öffnet: Drücke Strg+P (auf dem Mac Cmd+P), wähle &quot;Als PDF speichern&quot; und du hast dein PDF. Zeigt die Seite oben oder unten ein Datum oder einen Dateinamen, entferne in der Druckansicht das Häkchen bei &quot;Kopf- und Fußzeilen&quot;.</li>
 <li>Anschreiben und Antworten für Bewerbungsformulare, geschrieben für diese Stelle. Hat Claude ein Browser-Werkzeug, kann es das Formular bis zur Schaltfläche Absenden ausfüllen; sonst bekommst du die Antworten zum Einfügen. Du drückst Absenden.</li>
-<li>Eine Liste, die deine Bewerbungen im Blick behält.</li>
-<li>Hilfe beim Finden von Stellen und bei der Vorbereitung auf ein Vorstellungsgespräch, mit einem Probegespräch.</li>
-<li>Dein Lebenslauf in 7 Sprachen: Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Niederländisch. Für andere Sprachen können die Überschriften von Hand eingestellt werden.</li>
-</ul><p>Claude spricht mit dir in der Sprache, in der du schreibst. Lebenslauf und Anschreiben schreibt er in der Sprache der jeweiligen Anzeige, außer du wünschst eine andere.</p><p><strong>Wie es weitergeht:</strong> Beim ersten Mal chattet Claude etwa 30 Minuten mit dir über deine Arbeit, was du willst und worauf du stolz bist. Am Ende hast du einen ersten Lebenslauf. Danach ist ein normaler Tag kurz: Du fügst den Link zu einer Stelle ein, sagst &quot;apply&quot; (bewerben), und bekommst eine Einschätzung, wie gut es passt, einen Lebenslauf für diese Stelle und vorformulierte Antworten zum Durchlesen.</p>
-<p class="sample"><strong>Ein Beispiel ansehen.</strong> Ein Lebenslauf, den <span class="nowrap">lucky-break</span> für eine <strong>erfundene</strong> Person gemacht hat. Es kommt niemand Echtes darin vor. Deiner passt zu deiner Arbeit.</p><p class="btns"><a class="btn ghost" href="../sample-cv.html">Eine erfundene Chefsekretärin (Lebenslauf auf Englisch)</a></p></div></section>
+<li>Eine Liste deiner Bewerbungen, immer auf dem neuesten Stand.</li>
+<li>Hilfe beim Finden von Stellen, wenn dein Claude Zugriff auf das Web hat, und bei der Vorbereitung auf ein Vorstellungsgespräch, mit einem Probegespräch.</li>
+<li>Dein Lebenslauf in 7 Sprachen: Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Niederländisch. Claude spricht mit dir in der Sprache, in der du schreibst.</li>
+</ul><p>Beim ersten Mal fragt Claude dich in einem Gespräch von etwa 30 Minuten nach deiner Arbeit. Am Ende hast du einen ersten Lebenslauf. Danach kannst du den Link zu einer Stelle einfügen und einen Lebenslauf und Antworten dafür verlangen.</p>
+<p class="sample"><strong>Ein Beispiel ansehen.</strong> Ein Lebenslauf, den <span class="nowrap">lucky-break</span> für eine <strong>erfundene</strong> Person gemacht hat. Es kommt niemand Echtes darin vor. Deiner passt zu deiner Arbeit. <a href="../sample-cv.html">Eine erfundene Chefsekretärin (Lebenslauf auf Englisch)</a></p></div></section>
 <section id="never"><div class="wrap"><h2>Was er nie tut</h2><p>Das sind die Regeln, die Claude bekommt. Er kann trotzdem Fehler machen, lies also immer, was er schreibt.</p><ul>
 <li>Für dich auf Absenden drücken, für dich eine Nachricht oder E-Mail verschicken oder ein Jobangebot annehmen. Das machst du selbst.</li>
 <li>Eine Fähigkeit, eine Zahl, eine Berufsbezeichnung oder ein Datum erfinden. Was nicht in deiner eigenen Liste von Fakten steht, kommt nicht in deinen Lebenslauf.</li>
 <li>Dein LinkedIn-Profil oder andere öffentliche Profile ändern, ohne dass du den genauen Wortlaut gebilligt hast.</li>
 <li>Etwas installieren, Programme auf deinem Computer ausführen oder deine Daten ins Internet stellen. Er liest und schreibt nur Dateien in deinem Ordner und sieht sich eine Stellenanzeige im Web nur an, wenn du ihm einen Link gibst oder nach Stellen fragst.</li>
-</ul></div></section>
+</ul>
+<p class="honest"><strong>Was getestet wurde:</strong> Die meisten Tests liefen mit Claude in einem Terminal unter Linux. Die Desktop-App liest den Ordner auf dieselbe Weise, wurde aber weniger getestet. Wenn etwas nicht klappt, <a href="https://github.com/EdgarBarrantes/lucky-break/issues">sag uns bitte auf GitHub Bescheid</a> (du brauchst ein kostenloses GitHub-Konto). Meldungen sind öffentlich: Füge weder deinen Lebenslauf noch persönliche Daten ein.</p></div></section>
 <section id="data"><div class="wrap"><h2>Wo deine Daten liegen</h2><ul>
 <li>In dem Ordner, den du geöffnet hast, auf deinem Computer: dein Profil und deine Fakten in einem Ordner namens <strong>me</strong>, deine Bewerbungen, Lebensläufe und Anschreiben in einem Ordner namens <strong>jobs</strong>.</li>
 <li>Nichts wird an den Autor von <span class="nowrap">lucky-break</span> geschickt. Es gibt keinen Server, kein Tracking und keine Anmeldung.</li>
-<li>Claude liest deine Dateien in deinem eigenen Claude-Chat, nach den Regeln von Anthropic für deinen Tarif, wie in jedem anderen Chat mit Claude.</li>
-<li>Wenn dein Claude Webseiten lesen kann, kann er das nutzen, um Stellenanzeigen und Firmenseiten anzusehen.</li>
-<li>Es gibt keine automatische Sicherung. Kopiere den Ordner ab und zu an einen sicheren Ort.</li>
-<li>Um alles zu löschen, lösche den Ordner.</li>
+<li>Claude liest deine Dateien in deinem eigenen Claude-Chat, nach den Regeln von Anthropic für deinen Tarif, wie in jedem anderen Chat mit Claude. Wenn dein Claude Webseiten lesen kann, kann er Stellenanzeigen und Firmenseiten ansehen.</li>
+<li>Es gibt keine automatische Sicherung. Kopiere den Ordner ab und zu an einen sicheren Ort. Um alles zu löschen, lösche den Ordner.</li>
 </ul><p><a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Die ganze Datenschutzseite lesen</a></p></div></section>
-<section id="fit"><div class="wrap"><h2>Ist das etwas für mich?</h2><p><strong>Ja, wenn</strong> du in fast jeder Branche Arbeit suchst (Pflege, Mechanik, Assistenz, Schule, Design), lieber redest als Formulare auszufüllen und gern alles liest, bevor es rausgeht.</p><p><strong>Nein, wenn</strong> du Entwicklerin oder Entwickler bist und viele Jobbörsen auf einmal durchsuchen oder mit Dashboards und Skripten arbeiten willst. Andere Werkzeuge passen besser zu dir. Er bewirbt sich auch nicht für dich: Claude schreibt, du drückst auf Absenden.</p></div></section>
-<section id="faq"><div class="wrap"><h2>Fragen</h2>
+<section id="help"><div class="wrap"><h2>Fragen</h2>
 <h3>Was kostet es?</h3><p><span class="nowrap">lucky-break</span> ist kostenlos und Open Source. Du brauchst aber die Claude-Desktop-App und einen bezahlten Claude-Tarif, den du an Anthropic zahlst.</p>
-<h3>Muss ich mich mit Technik auskennen?</h3><p>Nein. Du klickst einmal ein paar Schaltflächen an und danach chattest du. Von Programmierung musst du nichts wissen.</p>
-<h3>In welchen Sprachen funktioniert es?</h3><p>Du kannst in deiner Sprache chatten. Lebensläufe gibt es fertig auf Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Niederländisch. Für andere Sprachen müssen die Überschriften von Hand eingestellt werden.</p>
-<h3>Was, wenn ich nicht weiterkomme?</h3><p>Die Desktop-App wurde weniger getestet als das Terminal. Wenn eine Schaltfläche fehlt oder etwas nicht klappt, sag uns bitte Bescheid: Melde es auf der <a href="https://github.com/EdgarBarrantes/lucky-break/issues">GitHub-Issues-Seite</a> (auf Englisch). Dafür brauchst du ein kostenloses GitHub-Konto. Meldungen sind öffentlich: Füge dort weder deinen Lebenslauf noch persönliche Daten ein.</p>
-<h3>Muss ich etwas auf meinem Computer installieren?</h3><p>Nein. Claude liest und schreibt nur Dateien in deinem Ordner. Dein Lebenslauf ist eine Datei, die du im Browser öffnest und von dort als PDF speicherst. Auf deinem Computer läuft nichts.</p>
-<h3>Wie bekomme ich eine neuere Version?</h3><p>Aktualisiere das Plugin dort, wo du es hinzugefügt hast: in der Claude-App <strong>Customize</strong>, dann <strong>Plugins</strong>. Ein Update fasst deinen Ordner nie an. Wenn du den fertigen Ordner nutzt, hole <span class="nowrap">job-search.zip</span> noch einmal, entpacke es und kopiere deine Ordner <strong>me</strong> und <strong>jobs</strong> in den neuen Ordner.</p>
+<h3>Was, wenn ich nicht weiterkomme?</h3><p>Eröffne eine Meldung auf der <a href="https://github.com/EdgarBarrantes/lucky-break/issues">GitHub-Seite für Meldungen</a>. Dafür brauchst du ein kostenloses GitHub-Konto. Meldungen sind öffentlich: Füge dort weder deinen Lebenslauf noch persönliche Daten ein.</p>
 </div></section>
 </main>
-<footer><div class="wrap"><p>Gemacht von Edgar Barrantes. Kostenlos und Open Source (MIT-Lizenz), ohne Anmeldung und ohne Tracking auf dieser Seite. <a href="https://github.com/EdgarBarrantes/lucky-break">Der Code auf GitHub</a>. <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Datenschutz</a>.</p></div></footer>
+<footer><div class="wrap"><p>Gemacht von Edgar Barrantes. Kostenlos und Open Source (MIT-Lizenz). Keine Anmeldung, kein Tracking auf dieser Seite.</p><p><a href="https://github.com/EdgarBarrantes/lucky-break">Der Code auf GitHub</a> &nbsp; <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Datenschutz</a></p></div></footer>
 <script>(function(){var b=document.querySelector('[data-copy]');if(b){b.hidden=false;b.addEventListener('click',function(){var t=document.getElementById('mk');var s=t.textContent.trim();var done=function(){var o=b.textContent;b.textContent=b.getAttribute('data-done');setTimeout(function(){b.textContent=o},2000)};if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(s).then(done,function(){sel(t)})}else{sel(t)}})}function sel(t){var r=document.createRange();r.selectNodeContents(t);var g=window.getSelection();g.removeAllRanges();g.addRange(r)}var h=document.querySelector('[data-share]');if(h){h.hidden=false;h.addEventListener('click',function(){var u=location.href.split('#')[0];var ok=function(){var o=h.textContent;h.textContent=h.getAttribute('data-done');setTimeout(function(){h.textContent=o},2500)};var copy=function(){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(ok,old)}else{old()}};var old=function(){var a=document.createElement('textarea');a.value=u;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(a)};if(navigator.share){navigator.share({title:'lucky-break',url:u}).catch(function(e){if(!e||e.name!=='AbortError'){copy()}})}else{copy()}})}})();</script>
 </body></html>
