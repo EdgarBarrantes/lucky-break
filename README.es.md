@@ -10,15 +10,17 @@ Sitio web: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.
 
 ## Empieza
 
-Necesitas la aplicación de escritorio de Claude con un plan de pago de Claude, y unos 30 minutos.
+Necesitas Claude (la aplicación de escritorio o Claude Code) con un plan de pago de Claude, y unos 30 minutos.
 
-1. **Descarga.** [Descargar job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip). Es un solo archivo, sin nada tuyo dentro.
-2. **Descomprímelo.** Windows: clic con el botón derecho en el archivo y **Extraer todo**. Mac: doble clic. Mueve la carpeta `job-search` al Escritorio o a Documentos.
-3. **Ábrela en Claude.** En la aplicación de escritorio de Claude, haz clic en la pestaña **Code**, elige la carpeta `job-search` y saluda o escribe "ayúdame a buscar trabajo", en tu idioma.
+1. **Añade el plugin.** En la aplicación de Claude: **Customize**, **Plugins**, **Add**, **Add marketplace**, escribe `EdgarBarrantes/lucky-break` y pulsa **Install** junto a lucky-break. En Claude Code, escribe esto (versión 2.1.275 o posterior):
 
-Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/lucky-break/).
+   ```
+   /plugin install lucky-break --marketplace EdgarBarrantes/lucky-break
+   ```
+2. **Abre una carpeta.** Lo mejor es una carpeta vacía, por ejemplo una nueva llamada `job-search` en el Escritorio. En la aplicación de Claude, haz clic en la pestaña **Code** y elígela.
+3. **Escribe "ayúdame a buscar trabajo"**, en tu idioma.
 
-¿Lo prefieres como plugin? En Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Después abre una carpeta vacía y saluda.
+¿Prefieres una carpeta ya preparada? [Obtén job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip), descomprímelo, abre esa carpeta en Claude y saluda. Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/lucky-break/).
 
 ## Qué puedes decir
 
@@ -26,10 +28,10 @@ Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/l
 - "Hazme un CV para esto"
 - "Búscame trabajo"
 - "Tengo una entrevista el martes"
-- "Actualiza lucky-break"
 
 ## Conviene saber
 
+- No se instala ni se ejecuta nada en tu ordenador. Claude solo lee y escribe archivos en tu carpeta. Tu CV es un archivo que se abre en el navegador: lo guardas como PDF desde ahí (Ctrl+P, o Cmd+P en Mac, y "Guardar como PDF").
 - Claude nunca pulsa Enviar ni manda nada por ti, y tiene la instrucción de no inventar nada en tu CV. Aun así, lee lo que escribe.
 - Tus datos se quedan en esa carpeta de tu ordenador. Más en [PRIVACY.md](PRIVACY.md).
 - Los CV salen listos en inglés, español, francés, alemán, italiano, portugués y neerlandés.
@@ -39,4 +41,4 @@ Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/l
 
 Preguntas o problemas: la [página de issues](https://github.com/EdgarBarrantes/lucky-break/issues). Es pública, así que no pegues datos personales.
 
-Otras formas de instalar, cómo funciona por dentro, colaborar: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
+Cómo está hecho, colaborar: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)

@@ -10,15 +10,17 @@ Webseite: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.i
 
 ## Starten
 
-Du brauchst die Claude-Desktop-App mit einem bezahlten Claude-Tarif und etwa 30 Minuten.
+Du brauchst Claude (die Desktop-App oder Claude Code) mit einem bezahlten Claude-Tarif und etwa 30 Minuten.
 
-1. **Herunterladen.** [job-search.zip herunterladen](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip). Es ist eine einzelne Datei, ohne etwas von dir darin.
-2. **Entpacken.** Windows: Rechtsklick auf die Datei, dann **Alle extrahieren**. Mac: Doppelklick. Verschiebe den Ordner `job-search` auf den Desktop oder in Dokumente.
-3. **In Claude öffnen.** Klicke in der Claude-Desktop-App auf den Tab **Code**, wähle den Ordner `job-search` und sag Hallo oder "hilf mir, einen Job zu finden", in deiner Sprache.
+1. **Plugin hinzufügen.** In der Claude-App: **Customize**, **Plugins**, **Add**, **Add marketplace**, gib `EdgarBarrantes/lucky-break` ein und klicke neben lucky-break auf **Install**. In Claude Code gibst du das ein (Version 2.1.275 oder neuer):
 
-Mehr Hilfe, in vier Sprachen: [die Webseite](https://edgarbarrantes.github.io/lucky-break/).
+   ```
+   /plugin install lucky-break --marketplace EdgarBarrantes/lucky-break
+   ```
+2. **Einen Ordner öffnen.** Am besten ein leerer Ordner, zum Beispiel ein neuer namens `job-search` auf dem Desktop. Klicke in der Claude-App auf den Tab **Code** und wähle ihn.
+3. **Sag "hilf mir, einen Job zu finden"**, in deiner Sprache.
 
-Lieber als Plugin? In Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Öffne danach einen leeren Ordner und sag hallo.
+Lieber einen fertigen Ordner? [job-search.zip holen](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip), entpacken, den Ordner in Claude öffnen und hallo sagen. Mehr Hilfe, in vier Sprachen: [die Webseite](https://edgarbarrantes.github.io/lucky-break/).
 
 ## Was du sagen kannst
 
@@ -26,10 +28,10 @@ Lieber als Plugin? In Claude Code: `/plugin install lucky-break --marketplace Ed
 - "Mach mir einen Lebenslauf dafür"
 - "Finde Stellen für mich"
 - "Ich habe am Dienstag ein Vorstellungsgespräch"
-- "Aktualisiere lucky-break"
 
 ## Gut zu wissen
 
+- Auf deinem Computer wird nichts installiert oder ausgeführt. Claude liest und schreibt nur Dateien in deinem Ordner. Dein Lebenslauf ist eine Datei, die sich im Browser öffnet: dort speicherst du ihn als PDF (Strg+P, auf dem Mac Cmd+P, dann "Als PDF speichern").
 - Claude drückt nie auf Absenden und schickt nichts für dich ab, und es ist angewiesen, nichts in deinem Lebenslauf zu erfinden. Lies trotzdem, was es schreibt.
 - Deine Daten bleiben in diesem Ordner auf deinem Computer. Mehr in [PRIVACY.md](PRIVACY.md).
 - Lebensläufe gibt es fertig auf Englisch, Spanisch, Französisch, Deutsch, Italienisch, Portugiesisch und Niederländisch.
@@ -39,4 +41,4 @@ Lieber als Plugin? In Claude Code: `/plugin install lucky-break --marketplace Ed
 
 Fragen oder Probleme: die [Issues-Seite](https://github.com/EdgarBarrantes/lucky-break/issues). Sie ist öffentlich, also füge keine persönlichen Daten ein.
 
-Andere Wege zur Installation, wie es innen funktioniert, mitmachen: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
+Wie es gebaut ist, mitmachen: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)

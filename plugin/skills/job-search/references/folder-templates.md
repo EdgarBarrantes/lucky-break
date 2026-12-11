@@ -1,0 +1,133 @@
+# Folder templates
+
+Create these files, with the exact content shown, in the job-search folder, when they do not exist. Write each file once, with your file tools; never overwrite one that exists. Create the folders by writing a file in them (the empty folders `jobs/cv`, `jobs/letters`, `jobs/postings` and `jobs/prep` get a short placeholder note, see the end). Write no `CLAUDE.md` or other instruction file and use no git. Do this quietly: the person is told nothing about files.
+
+## me/profile.md
+
+```markdown
+# Profile
+
+setup: not started
+
+## Identity (exactly as it should appear)
+- Name on CV:
+- Headline (one line):
+- Email:
+- Phone (forms only):
+- Links (LinkedIn, portfolio, site):
+- Location for CV and public pages:
+- Location for application forms (can be more precise):
+- Time zone:
+- Spoken languages and levels:
+
+## Work rights and availability
+- Allowed to work in (countries or regions):
+- Needs a work permit or visa:
+- Notice period or earliest start:
+
+## What I'm looking for
+- Target roles (titles), in priority order:
+- Must-haves:
+- Deal-breakers:
+- Work setup (remote, hybrid, on site; which cities; travel):
+- Employment types (employee, contract, freelance, part-time):
+- Pay floor and target (currency; gross or net; per year, month or hour):
+- How to answer salary questions:
+- Companies, industries or missions I'd love:
+- Companies or industries to avoid:
+- Urgency (how soon income matters):
+
+## Never say publicly
+-
+
+## Standing answers (used in forms without asking)
+-
+
+## My own rules for Claude
+-
+
+## How Claude works with me
+- Draft first, or ask first:
+- Browser Claude can use to fill forms (Claude in Chrome, built-in browser, none):
+- CV paper size (A4 or Letter):
+- Language Claude talks to me in:
+- Language(s) for CVs and applications:
+```
+
+The `setup:` line is one of `not started`, `in progress (next: <phase>)`, `done`. Keep it in English.
+
+## me/facts.md
+
+```markdown
+# Fact bank
+
+One section per fact. Format: see the setup reference ("Writing a fact").
+```
+
+## me/voice.md
+
+```markdown
+# How I write
+
+## My style
+
+## Phrases that sound fake to me (never use)
+
+## Notes from my rewrites
+```
+
+## me/lessons.md
+
+```markdown
+# Lessons
+
+What outcomes taught: rejections, what worked, what to change.
+```
+
+## jobs/STATUS.md
+
+```markdown
+# Status
+
+Updated:
+
+## In flight
+
+## Open drafts
+
+## Next moves
+
+## Decisions
+```
+
+## jobs/applications.csv
+
+Write exactly this one header line and nothing else:
+
+```csv
+date_applied,company,role,link,source,contact,location,comp_asked,cv_used,status,last_update,next_step,next_step_date,notes
+```
+
+## jobs/prospects.csv
+
+Write exactly this one header line and nothing else:
+
+```csv
+added,priority,company,role,link,location,pay,why,gaps,status,added_by
+```
+
+## READ ME.txt
+
+Five lines, written in the person's language once you know it (English until then). The folder names are in English.
+
+```text
+This folder holds your job search.
+Open it in Claude and say hello: Claude picks up where you left off.
+Your CVs are in the folder "jobs", then "cv", and your letters in "jobs", then "letters". Double-click one to open it in your browser, then print it and choose "Save as PDF". If the page shows a date or a file name at the top or bottom, untick "Headers and footers" in the print window.
+The other folders are Claude's working files. There is nothing you need to open.
+Make a copy of this whole folder now and then, for example on a USB stick.
+```
+
+## Placeholder notes
+
+Write a one-line text file in each of `jobs/cv/`, `jobs/letters/`, `jobs/postings/`, `jobs/prep/` and `me/source/` named `notes.txt`, saying what the folder is for (for example "Your CVs and letters go here."). Delete nothing. CVs go in `jobs/cv/` and letters in `jobs/letters/`.

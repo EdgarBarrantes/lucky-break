@@ -1,5 +1,5 @@
 name: Idea or new language
-description: Suggest an improvement, a country note to correct, or CV headings for another language.
+description: Suggest an improvement, a country note to correct, or section headings for another language.
 labels: [idea]
 body:
   - type: markdown

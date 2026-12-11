@@ -19,7 +19,6 @@ jobs:
         os: [ubuntu-latest, windows-latest]
         python: ["3.13"]
         include:
-          # The oldest Python the scripts support. ubuntu-latest no longer offers it.
           - os: ubuntu-24.04
             python: "3.9"
           - os: windows-latest
@@ -29,22 +28,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python }}
-      - run: pip install -r requirements.txt
-      - run: python kit/tests/run.py
-      - name: The ready-made folder builds
-        run: python kit/scripts/bundle.py
-      - name: The start-up hook prints its note in PowerShell and bash
-        if: runner.os == 'Windows'
-        shell: bash
-        run: |
-          python -c "import json,pathlib; pathlib.Path('hook.txt').write_text(json.load(open('hooks/hooks.json'))['hooks']['SessionStart'][0]['hooks'][0]['command'], encoding='utf-8')"
-          export HOOK="$(cat hook.txt)"
-          powershell -NoProfile -Command '& ([scriptblock]::Create($env:HOOK))' | grep -F 'job-search/me/profile.md'
-          bash -c "$HOOK" | grep -F 'job-search/me/profile.md'
-      - name: No em or en dashes outside check.py and the tests
-        if: matrix.os == 'ubuntu-latest' && matrix.python == '3.13'
-        run: |
-          if git grep -nI -e "$(printf '\xe2\x80\x94')" -e "$(printf '\xe2\x80\x93')" -- . ':!kit/scripts/check.py' ':!kit/tests' ':!*.pdf'; then
-            echo "Found em or en dashes (listed above). Use commas, colons or 'to' instead."
-            exit 1
-          fi
+      - run: python tools/tests.py

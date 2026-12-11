@@ -10,15 +10,17 @@ Website: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io
 
 ## Start
 
-You need the Claude desktop app with a paid Claude plan, and about 30 minutes.
+You need Claude (the desktop app or Claude Code) with a paid Claude plan, and about 30 minutes.
 
-1. **Download.** [Download job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip). It is one file with nothing of yours in it.
-2. **Unpack it.** Windows: right-click the file and choose **Extract all**. Mac: double-click it. Move the folder `job-search` to your Desktop or Documents.
-3. **Open it in Claude.** In the Claude desktop app, click the **Code** tab, choose the `job-search` folder, and say hello or "help me find a job" in your own language.
+1. **Add the plugin.** In the Claude app: **Customize**, **Plugins**, **Add**, **Add marketplace**, type `EdgarBarrantes/lucky-break`, then **Install** next to lucky-break. In Claude Code, type this (version 2.1.275 or later):
 
-More help, in four languages: [the website](https://edgarbarrantes.github.io/lucky-break/).
+   ```
+   /plugin install lucky-break --marketplace EdgarBarrantes/lucky-break
+   ```
+2. **Open a folder.** An empty folder is best, for example a new one called `job-search` on your Desktop. In the Claude app, click the **Code** tab and choose it.
+3. **Say "help me find a job"**, in your own language.
 
-Prefer it as a plugin? In Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Then open an empty folder and say hello.
+Prefer a ready-made folder? [Get job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip), unpack it, open that folder in Claude and say hello. More help, in four languages: [the website](https://edgarbarrantes.github.io/lucky-break/).
 
 ## What you can say
 
@@ -26,10 +28,10 @@ Prefer it as a plugin? In Claude Code: `/plugin install lucky-break --marketplac
 - "Make me a CV for this"
 - "Find me jobs"
 - "I have an interview Tuesday"
-- "Update lucky-break"
 
 ## Good to know
 
+- Nothing is installed or run on your computer. Claude only reads and writes files in your folder. Your CV is a file that opens in your browser: you save it as a PDF there (Ctrl+P, or Cmd+P on a Mac, then "Save as PDF").
 - Claude never presses Submit or sends anything for you, and it is told never to invent anything on your CV. Still, read what it writes.
 - Your data stays in that folder on your computer. More in [PRIVACY.md](PRIVACY.md).
 - CVs come ready in English, Spanish, French, German, Italian, Portuguese and Dutch.
@@ -39,4 +41,4 @@ Prefer it as a plugin? In Claude Code: `/plugin install lucky-break --marketplac
 
 Questions or problems: the [issues page](https://github.com/EdgarBarrantes/lucky-break/issues). It is public, so do not paste personal data.
 
-Other ways to install, how it works inside, contributing: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)
+How it is built, contributing: [.github/CONTRIBUTING.md](.github/CONTRIBUTING.md)

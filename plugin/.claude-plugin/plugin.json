@@ -1,0 +1,28 @@
+{
+  "name": "lucky-break",
+  "displayName": "lucky-break",
+  "version": "0.5.0",
+  "description": "A job-search helper that Claude runs for you, made for people who are not programmers. Say \"help me find a job\": Claude interviews you, then writes tailored CVs and cover letters, keeps a list of your applications, helps find openings and prepares you for interviews, using only facts you gave it. Works in your language. It only reads and writes files in your folder.",
+  "author": {
+    "name": "Edgar Barrantes",
+    "url": "https://edgar.barrantes.dev"
+  },
+  "homepage": "https://github.com/EdgarBarrantes/lucky-break",
+  "repository": "https://github.com/EdgarBarrantes/lucky-break",
+  "license": "MIT",
+  "keywords": [
+    "job search",
+    "cv",
+    "resume",
+    "cover-letter",
+    "career",
+    "job-application",
+    "interview-prep",
+    "non-technical",
+    "multilingual"
+  ],
+  "icon": "./.claude-plugin/icon.png",
+  "supportUrl": "https://github.com/EdgarBarrantes/lucky-break/issues",
+  "documentationUrl": "https://github.com/EdgarBarrantes/lucky-break#readme",
+  "privacyPolicyUrl": "https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md"
+}
