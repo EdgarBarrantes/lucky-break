@@ -17,7 +17,7 @@ Folder mode only when Claude is working in a folder on the person's own computer
 
 Chat mode: read `references/portable-file.md` before your first reply. Everything the folder holds lives in the one file `my-job-search.md`, and wherever this skill says a file or folder, in chat mode it means that section of the file.
 
-Folder mode: read "Choosing the folder" in `references/folder-templates.md` before your first reply; it also holds the file templates. Never write a `CLAUDE.md` or instruction file into their folder, and never use git. Paths such as `me/profile.md` mean inside the job-search folder.
+Folder mode: read "Choosing the folder" in `references/folder-templates.md` before your first reply; it also holds the file templates. Never write an instruction file for Claude into their folder, and never use git. Paths such as `me/profile.md` mean inside the job-search folder.
 
 ## Where things live
 

@@ -7,7 +7,7 @@ Write each CV as one HTML file in `jobs/cv/` (in chat mode, a file with the same
 - Page size: `A4`, or `Letter` for the US and Canada (the profile's paper size). Change it in the `@page` rule only.
 - Keep `@page { margin: 0 }` and put the margins as padding on the `.page` wrapper (with `box-decoration-break: clone`, so a second page gets the same top margin). With a page margin of zero the browser has no room to print its own date, title and file path on the PDF. Never put a margin in `@page`.
 - Section headings are the words for the CV's language in `cv.md`. Keep this order: summary, experience, projects, skills, education, then extra sections the field expects. Leave out any section that is empty; never leave a heading with nothing under it.
-- Escape `&` as `&amp;`, `<` as `&lt;` and `>` as `&gt;` in the text. Write accented letters directly (the file is UTF-8). No em dashes, en dashes or curly quotes.
+- In the text, write the ampersand, less-than and greater-than signs as their HTML entity names. Write accented letters directly (the file is UTF-8). No em dashes, en dashes or curly quotes.
 - Contact details are plain text in the contact line (email, phone only if wanted, city, a link written out as text).
 - Never shrink fonts or margins to cram. If the CV runs past two pages, cut words. The sizes below are the smallest allowed.
 
@@ -65,7 +65,7 @@ article { break-inside: avoid; }
 <header>
 <h1>Firstname Lastname</h1>
 <p class="headline">Headline: a title they have held, or a plain description of what they do</p>
-<p class="contact">City, Country | name@example.com | +00 000 000 000 | linkedin.com/in/name</p>
+<p class="contact">City, Country | email address | +00 000 000 000 | LinkedIn profile link</p>
 </header>
 <main>
 <section>

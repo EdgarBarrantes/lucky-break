@@ -81,7 +81,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 
 ## Portugal and Brazil
 - Portugal: "CV" or "curriculum vitae"; one to two pages. Photo optional, leave out by default. Typical headings: Perfil, Experiência profissional, Formação (académica), Competências, Línguas. Dates "março de 2021 - atual", months in lower case. Paper A4. Decimal comma, space or point for thousands. Cover letter: "carta de apresentação", short. Pay is usually gross monthly (14 payments are common) or yearly: ask which.
-- Brazil: "currículo". One to two pages; a photo and personal details are not needed and best left out. Same headings as Portugal but spelling differs ("Projetos", "atual", "Idiomas"); keep to Brazilian spelling for Brazilian postings. Dates "março de 2021 - atual". Paper A4. Pay is monthly gross ("salário bruto") and often asked as "pretensão salarial". Job boards: Catho, Vagas.com, Gupy, LinkedIn.
+- Brazil: "currículo". One to two pages; a photo and personal details are not needed and best left out. Same headings as Portugal but spelling differs ("Projetos", "atual", "Idiomas"); keep to Brazilian spelling for Brazilian postings. Dates "março de 2021 - atual". Paper A4. Pay is monthly gross ("salário bruto") and often asked as "pretensão salarial". Job boards: Catho, Vagas, Gupy, LinkedIn.
 - `lang="pt"` serves both; set the headings by hand where the spelling differs. Qualifications keep their names (Licenciatura, Mestrado, Ensino Médio, Graduação).
 
 ## Netherlands

@@ -10,7 +10,7 @@ In chat mode (`portable-file.md`) the posting files, the two lists and `jobs/STA
 - Check against `me/profile.md`: location and right to work, work setup, employment type, pay floor, deal-breakers, time-zone demands.
 - Read `me/facts.md` and find the evidence for each must-have of the posting. List each as met (with the fact that shows it), not met, or unknown. Ask about every unknown in the same message as the verdict; never assume. After the answer, state the gap plainly and how much it matters, and rewrite the row's `why` and `gaps` cells in `jobs/prospects.csv` (and `notes` in `jobs/applications.csv`) so they say it plainly, without "(to confirm)".
 - Give a verdict in two or three plain sentences, no list, no bold: why it fits, real gaps (be honest), pay if listed, and a recommendation (apply now, apply with caveats, skip). Example: "This looks like a good fit: you have managed the agendas and the seminar they ask for. The one gap is Spanish at B1, and the posting says it is a plus. I would apply now." Ask for any profile answer the application needs (notice, pay floor) now, and save it in `me/profile.md`. Do not ask an EU citizen working in an EU country about a work permit; ask about right to work only when the facts leave it open.
-- If they are not applying right away, add a row to `jobs/prospects.csv` and say "saved to your list of openings", never "added to your applications". Fill location, pay, why and gaps from the posting. The link column takes a web address only (empty if none); an email address to apply to and the deadline go in the posting file and `jobs/STATUS.md`.
+- If they are not applying right away, add a row to `jobs/prospects.csv` and say "saved to your list of openings", never "added to your applications". Fill location, pay, why and gaps from the posting. The link column takes the posting's link only (empty if none); an email address to apply to and the deadline go in the posting file and `jobs/STATUS.md`.
 
 ## 3. Prepare the application (when they want to apply)
 1. **CV**: make a tailored CV (`cv.md`). Never skip tailoring; generic CVs lose at the first screen.
@@ -46,7 +46,7 @@ Apply in a posting's first days; good roles close within a week or two. Keep vol
 ## Recruiters and scams
 - Two agencies on the same role: tell the second you are already in touch through another, and send no CV there.
 - Draft replies in their voice; they send them.
-- Scams: unsolicited "recruiters" with vague startups, flattery that mirrors the CV's keywords, a "test project" or a meeting app they ask you to use. Decline their code and software. Check the real company domain (lookalikes such as `.org` for a `.com`), the person's history, and whether the job is on the company's own site.
+- Scams: unsolicited "recruiters" with vague startups, flattery that mirrors the CV's keywords, a "test project" or a meeting app they ask you to use. Decline their code and software. Check the real company domain (lookalikes with a different ending), the person's history, and whether the job is on the company's own site.
 
 ## Follow-ups
 Only with a named person, about two weeks after the last contact, ideally with something new to say. Job forms and general inboxes get none: mark them No reply after about four weeks. Avoid holiday weeks.

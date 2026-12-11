@@ -288,11 +288,17 @@ def _():
     assert not (ROOT / ".claude-plugin" / "plugin.json").exists()
 
 
-@check("plugin README: at least 40 words, one-line add command in a fence, LICENSE.txt and PRIVACY present")
+@check("plugin README: at least 40 words, no install steps or addresses in plugin text, LICENSE.txt and PRIVACY present")
 def _():
     rd = (PLUGIN / "README.md").read_text(encoding="utf-8")
     assert words(rd) >= 40
-    assert "/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break" in "\n".join(b for _, b in fences(rd))
+    # directory policy: no install steps, web addresses, emails, agent or settings file names in plugin text
+    import re as _re
+    bad = _re.compile(r"https?://|www\.|[\w.-]+@[\w-]+\.\w+|\b[\w-]+\.(com|org|net|dev|io)\b|/plugin |--marketplace|\binstall|download|CLAUDE\.md|AGENTS\.md|\.mcp\.json|node_modules|\bnpm\b|\bpip\b|&#?\w+;|\$\{", _re.I)
+    for f in PLUGIN.rglob("*"):
+        if f.is_file() and f.suffix in (".md", ".txt"):
+            for i, line in enumerate(f.read_text(encoding="utf-8").splitlines(), 1):
+                assert not bad.search(line), f"{f.relative_to(PLUGIN)}:{i}: {bad.search(line).group(0)}"
     assert (PLUGIN / "LICENSE.txt").is_file() and not (PLUGIN / "LICENSE").exists() and (PLUGIN / "PRIVACY.md").is_file()
 
 

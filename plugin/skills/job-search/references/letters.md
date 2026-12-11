@@ -23,4 +23,4 @@ In chat mode, hand the letter over as a file (`portable-file.md`) and keep its p
 - Greeting and closing fit the country; the letter says nothing the CV contradicts.
 
 ## Telling the person where it is
-As for a CV (`cv.md`; in chat mode: "Here is your file, [name].", with no folders and no word about downloads or where the file went), but in folder mode in the folders "jobs", then "letters": the file name and the folders to click through, double-click to open it in the browser, then Ctrl+P (Cmd+P on a Mac) and "Save as PDF"; if the page shows a date or a file name at the top or bottom, untick "Headers and footers" in the print window. Say once that you send nothing.
+As for a CV (`cv.md`; in chat mode: "Here is your file, [name].", with no folders and no word about where on their device the file went), but in folder mode in the folders "jobs", then "letters": the file name and the folders to click through, double-click to open it in the browser, then Ctrl+P (Cmd+P on a Mac) and "Save as PDF"; if the page shows a date or a file name at the top or bottom, untick "Headers and footers" in the print window. Say once that you send nothing.

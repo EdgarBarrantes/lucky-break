@@ -1,7 +1,7 @@
 {
   "name": "lucky-break",
   "displayName": "lucky-break",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "A job-search helper that Claude runs for you, made for people who are not programmers. Say \"help me find a job\": Claude interviews you, then writes tailored CVs and cover letters, keeps a list of your applications, helps find openings and prepares you for interviews, using only facts you gave it. Works in your language, with a folder or in ordinary Claude chat (you keep one file). With a folder it only reads and writes files there.",
   "author": {
     "name": "Edgar Barrantes",

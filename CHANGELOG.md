@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 (2026-12-12)
+
+- For the plugin directory's policy check: the plugin's own text no longer holds install steps, web addresses, email placeholders, or names of agent and settings files. The CV and letter templates use plain placeholders ("email address", "LinkedIn profile link"). No behaviour changes. How to add the plugin stays in the repository's README.
+
 ## 0.6.0 (2026-12-12)
 
 lucky-break now works two ways, so a person without a paid Claude plan can use it. The owner's rule: if a folder exists and is in use, use it; otherwise work in ordinary chat.

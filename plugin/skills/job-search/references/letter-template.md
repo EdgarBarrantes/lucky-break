@@ -40,7 +40,7 @@ p { margin: 0 0 10px; }
 <body>
 <div class="page">
 <p class="name">Firstname Lastname</p>
-<p class="contact">City | name@example.com | +00 000 000 000</p>
+<p class="contact">City | email address | +00 000 000 000</p>
 <p class="block">Recipient name, when known<br>Company<br>Address</p>
 <p>City, date</p>
 <p class="subject">Subject line</p>
