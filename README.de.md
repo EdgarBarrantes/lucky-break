@@ -4,7 +4,7 @@
 
 Ein Helfer für die Jobsuche, den Claude für dich führt. Er ist für Menschen gemacht, die keine Programmierer sind: jeder Beruf, jedes Fachgebiet.
 
-Ich habe das während meiner eigenen Jobsuche 2026 gebaut. Es hat mir geholfen, in weniger als drei Wochen ein Angebot zu bekommen, und das im aktuellen Markt. Ich hoffe, es bringt auch dir Glück. (Edgar)
+Ich habe das während einer Suche gebaut, und es hat mir geholfen, im aktuellen Markt Angebote zu bekommen. Ich hoffe, es bringt auch dir Glück. :)
 
 Webseite: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io/lucky-break/)
 

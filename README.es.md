@@ -4,7 +4,7 @@
 
 Un ayudante de búsqueda de empleo que Claude gestiona por ti. Está pensado para personas que no son programadoras: cualquier trabajo, cualquier sector.
 
-Lo creé durante mi propia búsqueda de empleo en 2026. Me ayudó a conseguir una oferta en menos de tres semanas, con el mercado como está. Ojalá te traiga suerte a ti también. (Edgar)
+Lo creé durante una búsqueda y me ayudó a conseguir ofertas con el mercado como está. Ojalá te traiga suerte a ti también. :)
 
 Sitio web: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io/lucky-break/)
 

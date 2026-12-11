@@ -4,7 +4,7 @@
 
 Un assistant de recherche d'emploi piloté par Claude pour vous. Il est conçu pour les personnes qui ne sont pas programmeuses : n'importe quel métier, n'importe quel domaine.
 
-J'ai créé ce kit pendant ma propre recherche d'emploi en 2026. Il m'a aidé à décrocher une offre en moins de trois semaines, dans le marché actuel. J'espère qu'il vous portera chance aussi. (Edgar)
+J'ai créé ce kit pendant une recherche et il m'a aidé à obtenir des offres dans le marché actuel. J'espère qu'il vous portera chance aussi. :)
 
 Site web : [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io/lucky-break/)
 

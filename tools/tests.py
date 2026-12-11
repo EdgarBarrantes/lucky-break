@@ -38,10 +38,10 @@ CSV_HEADERS = {
 }
 # sha256 of line 7 of each root README (the owner's own words, which must stay byte for byte)
 LINE7 = {
-    "README.md": "0ebd2afb684cca8ecd6fe211395a7db2918828f1aa883da02e375e98d306f067",
-    "README.es.md": "4738a09601c6f850bc9f432dcb181d586b71c6b63f8f1c50f071e7a4c4a29206",
-    "README.fr.md": "64776167c63d9fb6892c4dbb9cff19b76bd8d539bc539de71487ac0dc16b362f",
-    "README.de.md": "e5f956473a18a422cb4936ec23532fda6ce35b2d47a88f67fdb04e75f11ef0ad",
+    "README.md": "6a32c1cef5e42e973e50167daaaf3814c5fc9c04e482cbea419dd11e460db72a",
+    "README.es.md": "cda16da01443176301e3de042e0db63e98ae803e21909ad80d5af6dfabdccf5d",
+    "README.fr.md": "76d6d0bd9a0d6589e1be329432838c872b929046ba72625fb9c139ef44ec3b9a",
+    "README.de.md": "70ffe2d73a917c379e30cf3864e64185a7f7e5f42fa73afc2a8d93fdf4acf254",
 }
 
 results = []

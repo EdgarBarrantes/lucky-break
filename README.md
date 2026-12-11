@@ -4,7 +4,7 @@ English | [Español](README.es.md) | [Français](README.fr.md) | [Deutsch](READM
 
 A job-search helper that Claude runs for you. It is made for people who are not programmers: any job, any field.
 
-I built this during my own job search in 2026. It helped me land an offer in less than three weeks, in the current market. I hope it brings you luck too. (Edgar)
+I built this during a search and it helped me get offers in the current market. I hope it brings you luck too. :)
 
 Website: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io/lucky-break/)
 
