@@ -1300,7 +1300,7 @@ def install_sets_up_an_empty_folder():
         write_file(target, ".DS_Store", "x")
         write_file(target, ".claude/settings.local.json", "{}")
         code, out, err = install(target)
-        ok(code == 0 and out.startswith("set up: lucky-break 0.4.0 in "), (code, out, err))
+        ok(code == 0 and out.startswith("set up: lucky-break 0.4.1 in "), (code, out, err))
         snap = snapshot(target)
         for rel in ("CLAUDE.md", "AGENTS.md", "requirements.txt", "kit/scripts/cv.py", "kit/scripts/install.py",
                     "kit/playbook/cv.md", "kit/MANIFEST", "kit/fonts/DejaVuSans.ttf", "READ ME.txt",
@@ -1308,7 +1308,7 @@ def install_sets_up_an_empty_folder():
                     "jobs/STATUS.md", "jobs/applications.csv", "jobs/cv/pdf/.gitkeep"):
             ok(rel in snap, f"{rel} missing after set-up")
         ok(snap["me/profile.md"] == open(os.path.join(ROOT, "me", "profile.md"), "rb").read(), "me/profile.md is the template")
-        ok(read_file(target, "kit/VERSION").strip() == "0.4.0", "kit/VERSION")
+        ok(read_file(target, "kit/VERSION").strip() == "0.4.1", "kit/VERSION")
         for rel in snap:
             ok(not rel.startswith((".claude/skills", ".claude-plugin", ".github", "examples", "hooks")) and rel not in ("LICENSE", "CHANGELOG.md")
                and not rel.startswith("README") and "__pycache__" not in rel, f"{rel} must not be copied")
@@ -1405,7 +1405,7 @@ def install_is_idempotent():
         write_file(tmp, "me/profile.md", "my own profile\n")
         before = snapshot(tmp)
         code, out, _ = install(tmp)
-        ok(code == 0 and out == "ok: up to date (0.4.0)", (code, out))
+        ok(code == 0 and out == "ok: up to date (0.4.1)", (code, out))
         ok(snapshot(tmp) == before, "a second run changed files")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
@@ -1700,7 +1700,7 @@ def install_handles_spaces_and_non_ascii_in_the_path():
         ok(code == 0 and out.startswith("set up:"), (code, out, err))
         ok(os.path.exists(os.path.join(target, "me", "profile.md")), "no profile")
         code, out, _ = install(target)
-        ok(out == "ok: up to date (0.4.0)", out)
+        ok(out == "ok: up to date (0.4.1)", out)
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 
@@ -1743,7 +1743,7 @@ def install_copies_are_writable_when_the_source_is_read_only():
         for rel in ("kit/playbook/cv.md", "kit/update.sh", "CLAUDE.md"):
             ok(os.access(os.path.join(target, *rel.split("/")), os.W_OK), f"{rel} is not writable")
         ok(os.access(os.path.join(target, "kit", "update.sh"), os.X_OK), "update.sh lost its executable bit")
-        write_file(src, "kit/VERSION", "0.4.0\n")
+        write_file(src, "kit/VERSION", "0.4.1\n")
         code, out, err = install(target, script=script)
         ok(code == 0 and out.startswith("updated:"), (code, out, err))
         ok(os.access(os.path.join(target, "kit", "playbook", "cv.md"), os.W_OK), "refreshed copy not writable")
@@ -2412,10 +2412,10 @@ def install_update_refreshes_a_ready_made_folder_and_keeps_the_persons_files():
         with zipfile.ZipFile(os.path.join(tmp, "job-search.zip")) as zf:
             zf.extractall(new)
         code, out, err = install(folder, "--update", script=os.path.join(new, "kit", "scripts", "install.py"))
-        ok(code == 0 and out.startswith("updated: 0.0.1 -> 0.4.0"), (code, out, err))
+        ok(code == 0 and out.startswith("updated: 0.0.1 -> 0.4.1"), (code, out, err))
         ok(read_file(folder, "me/profile.md") == "mine\n" and read_file(folder, "jobs/STATUS.md") == "mine too\n", "personal files changed")
         ok(read_file(folder, ".claude/skills/setup/SKILL.md") == read_file(new, ".claude/skills/setup/SKILL.md"), "skills not refreshed")
-        ok(read_file(folder, "READ ME.txt") == "keep\n" and read_file(folder, "kit/VERSION").strip() == "0.4.0", "read me or version")
+        ok(read_file(folder, "READ ME.txt") == "keep\n" and read_file(folder, "kit/VERSION").strip() == "0.4.1", "read me or version")
         code, out, _ = install(folder, "--update", script=os.path.join(new, "kit", "scripts", "install.py"))
         ok(code == 0 and out.startswith("ok: nothing to update"), out)
     finally:

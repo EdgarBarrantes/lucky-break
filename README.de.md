@@ -18,6 +18,8 @@ Du brauchst die Claude-Desktop-App mit einem bezahlten Claude-Tarif und etwa 30 
 
 Mehr Hilfe, in vier Sprachen: [die Webseite](https://edgarbarrantes.github.io/lucky-break/).
 
+Lieber als Plugin? In Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Öffne danach einen leeren Ordner und sag hallo.
+
 ## Was du sagen kannst
 
 - Ein Link zu einer Stelle, oder "hilf mir bei der Bewerbung"

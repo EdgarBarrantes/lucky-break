@@ -18,6 +18,8 @@ Il vous faut l'application de bureau Claude avec un abonnement Claude payant, et
 
 Plus d'aide, en quatre langues : [le site web](https://edgarbarrantes.github.io/lucky-break/).
 
+Vous le préférez en plugin ? Dans Claude Code : `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Ouvrez ensuite un dossier vide et dites bonjour.
+
 ## Ce que vous pouvez dire
 
 - Un lien vers une offre, ou "aidez-moi à postuler"

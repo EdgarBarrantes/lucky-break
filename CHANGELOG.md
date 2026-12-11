@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1 (2026-12-11)
+
+- READMEs are short (about 280 words): start in three steps, what you can say, good to know, help. Technical detail moved to `.github/CONTRIBUTING.md`.
+- For the plugin directory: the README carries the one-line plugin install, `plugin.json` declares the sites the kit reaches (PyPI for the PDF library, GitHub for updates), and `.gitattributes` no longer excludes `docs/` from archives.
+- Website: the share button works everywhere (share sheet where there is one, otherwise it copies the link and says so).
+
 ## 0.4.0 (2026-12-10)
 
 - A ready-made folder is now the main way to start. `kit/scripts/bundle.py` builds `dist/job-search.zip` (same input, same bytes; no wrapper folder inside): unpack it and you have one folder, `job-search`, with the manual, the five skills in `.claude/skills`, the kit, empty `me/` and `jobs/` and a short `READ ME.txt`. Open it in Claude (the Code tab) with no plugin and say hello. The plugin stays as a second route. The zip is attached to each release next to `lucky-break.zip`; the contributing guide lists the release steps, and CI builds it on every run.

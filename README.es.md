@@ -18,6 +18,8 @@ Necesitas la aplicación de escritorio de Claude con un plan de pago de Claude, 
 
 Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/lucky-break/).
 
+¿Lo prefieres como plugin? En Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Después abre una carpeta vacía y saluda.
+
 ## Qué puedes decir
 
 - Un enlace a una oferta, o "ayúdame a candidatarme"

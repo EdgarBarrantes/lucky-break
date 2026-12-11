@@ -18,6 +18,8 @@ You need the Claude desktop app with a paid Claude plan, and about 30 minutes.
 
 More help, in four languages: [the website](https://edgarbarrantes.github.io/lucky-break/).
 
+Prefer it as a plugin? In Claude Code: `/plugin install lucky-break --marketplace EdgarBarrantes/lucky-break`. Then open an empty folder and say hello.
+
 ## What you can say
 
 - A job link, or "help me apply"
