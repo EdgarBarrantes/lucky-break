@@ -2500,6 +2500,32 @@ def first_message_rule_is_near_the_top_of_claude_md():
 
 
 @test
+def readmes_are_short_and_alike():
+    import re
+    names = ("README.md", "README.es.md", "README.fr.md", "README.de.md")
+    heads, links = set(), set()
+    for name in names:
+        text = read_file(ROOT, name)
+        lines = text.split("\n")
+        ok("\u2014" not in text and "\u2013" not in text, f"{name}: em or en dash")
+        ok(len(text.split()) <= 350, f"{name}: too long for a one-minute read")
+        ok(lines[6].endswith("(Edgar)"), f"{name}: line 7 (the author's note) must stay on line 7")
+        heads.add(tuple(ln.split(" ")[0] for ln in lines if ln.startswith("#")))
+        ok("releases/latest/download/job-search.zip" in text and "edgarbarrantes.github.io/lucky-break" in text, f"{name}: download or site link")
+        for want in ("PRIVACY.md", "LICENSE", ".github/CONTRIBUTING.md", "lucky-break/issues"):
+            ok(want in text, f"{name}: lacks a link to {want}")
+        ok(len(re.findall(r"^\d\. ", text, re.M)) == 3, f"{name}: the Start section needs three steps")
+        for target in re.findall(r"\]\((?!https?:)([^)#]+)\)", text):
+            ok(os.path.exists(os.path.join(ROOT, target)), f"{name}: link to missing {target}")
+        links.add(len(re.findall(r"\]\(", text)))
+    ok(len(heads) == 1, "the four READMEs must have the same number and levels of headings")
+    ok(len(links) == 1, "the four READMEs must have the same number of links")
+    contributing = read_file(ROOT, ".github/CONTRIBUTING.md")
+    for want in ("What the plugin runs on its own", "Do not use **Fork**", "lucky-break.zip", "/plugin install", "kit/update.sh"):
+        ok(want in contributing, f"CONTRIBUTING.md lacks {want}")
+
+
+@test
 def site_pages_match():
     import re
     pages = {c: read_file(ROOT, f"docs/{d}index.html") for c, d in (("en", ""), ("es", "es/"), ("fr", "fr/"), ("de", "de/"))}
