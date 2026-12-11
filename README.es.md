@@ -10,7 +10,9 @@ Sitio web: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.
 
 ## Empieza
 
-Necesitas Claude (la aplicación de escritorio o Claude Code) con un plan de pago de Claude, y unos 30 minutos.
+Necesitas Claude y unos 30 minutos. Funciona de dos maneras.
+
+**Con una carpeta** (requiere un plan de pago de Claude; nada que gestionar):
 
 1. **Añade el plugin.** En la aplicación de Claude: **Customize**, **Plugins**, **Add**, **Add marketplace**, escribe `EdgarBarrantes/lucky-break` y pulsa **Install** junto a lucky-break. En Claude Code, escribe esto (versión 2.1.275 o posterior):
 
@@ -20,21 +22,15 @@ Necesitas Claude (la aplicación de escritorio o Claude Code) con un plan de pag
 2. **Abre una carpeta.** Lo mejor es una carpeta vacía, por ejemplo una nueva llamada `job-search` en el Escritorio. En la aplicación de Claude, haz clic en la pestaña **Code** y elígela.
 3. **Escribe "ayúdame a buscar trabajo"**, en tu idioma.
 
-¿Prefieres una carpeta ya preparada? [Obtén job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip), descomprímelo, abre esa carpeta en Claude y saluda. Más ayuda, en cuatro idiomas: [el sitio web](https://edgarbarrantes.github.io/lucky-break/).
+**En el chat normal de Claude** (novedad): según la documentación de Anthropic, el chat gratuito admite plugins. Sube [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) en **Customize**, **Plugins** (o añade el plugin como arriba). Nunca probado en una cuenta gratuita real (solo simulación). Luego escribe "ayúdame a buscar trabajo". Guardas un solo archivo, `my-job-search.md`: Claude te lo da al final y lo adjuntas la próxima vez. Para el CV como archivo, activa "Code execution and file creation" en Settings, Capabilities.
 
-## Qué puedes decir
-
-- Un enlace a una oferta, o "ayúdame a candidatarme"
-- "Hazme un CV para esto"
-- "Búscame trabajo"
-- "Tengo una entrevista el martes"
+O una carpeta ya preparada: [job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip).
 
 ## Conviene saber
 
-- No se instala ni se ejecuta nada en tu ordenador. Claude solo lee y escribe archivos en tu carpeta. Tu CV es un archivo que se abre en el navegador: lo guardas como PDF desde ahí (Ctrl+P, o Cmd+P en Mac, y "Guardar como PDF").
+- No se instala nada en tu ordenador. Tu CV es un archivo que se abre en el navegador: lo guardas como PDF desde ahí (Ctrl+P, o Cmd+P en Mac, y "Guardar como PDF").
 - Claude nunca pulsa Enviar ni manda nada por ti, y tiene la instrucción de no inventar nada en tu CV. Aun así, lee lo que escribe.
-- Tus datos se quedan en esa carpeta de tu ordenador. Más en [PRIVACY.md](PRIVACY.md).
-- Los CV salen listos en inglés, español, francés, alemán, italiano, portugués y neerlandés.
+- Tus datos se quedan en tu carpeta, o en el archivo que guardas y en tu historial de chats de Claude (términos de Anthropic). Más en [PRIVACY.md](PRIVACY.md).
 - Es gratis y de código abierto ([MIT](LICENSE)).
 
 ## Ayuda

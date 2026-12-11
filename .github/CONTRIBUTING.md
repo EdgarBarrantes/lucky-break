@@ -33,5 +33,5 @@ Issues and pull requests are public. Do not paste a real CV, profile or fact ban
 
 1. Bump `version` in `plugin/.claude-plugin/plugin.json` and add a section at the top of `CHANGELOG.md` with the same version.
 2. Run the tests and the two validate commands.
-3. Build the ready-made folder: `python3 tools/bundle.py` writes `dist/job-search.zip` (not tracked). Attach it to the GitHub release; the website links to `releases/latest/download/job-search.zip`.
+3. Build the ready-made folder: `python3 tools/bundle.py` writes `dist/job-search.zip` and `dist/lucky-break-plugin.zip` (not tracked; the second is the plugin folder at the zip root, for Upload plugin in Claude's Customize, Plugins). Attach both to the GitHub release; the READMEs and the website link to `releases/latest/download/job-search.zip` and `.../lucky-break-plugin.zip`.
 4. Tag the release.

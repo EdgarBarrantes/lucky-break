@@ -37,11 +37,11 @@
 <p class="lead">You tell Claude about your work. <span class="nowrap">lucky-break</span> then helps you write a CV and cover letters for each job, keeps a list of your applications and helps you prepare for interviews. It is made for people who are not programmers: a nurse, a warehouse worker, a teacher, anyone looking for a job.</p>
 <ul class="trust">
 <li>Nothing is installed or run on your computer.</li>
-<li>Your details stay in one folder on your computer. <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">How your data is handled</a>.</li>
+<li>Your details stay in one folder on your computer, or in the one file you keep. <a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">How your data is handled</a>.</li>
 <li>Free and open source. No sign-up, no tracking on this page. <a href="https://github.com/EdgarBarrantes/lucky-break">See the code</a>.</li>
 </ul>
 <p class="small"><span class="nowrap">lucky-break</span> is made by Edgar Barrantes (<a href="https://github.com/EdgarBarrantes/lucky-break">GitHub</a>). It is a separate project and is not made by Anthropic, the company behind Claude.</p>
-<p class="need"><strong>You need:</strong> the Claude desktop app (<a href="https://claude.com/download">from Claude's website</a>) and a paid Claude plan. Claude is an AI assistant made by Anthropic. Plan about 30 minutes for the first chat. An old CV helps if you have one, but you can start without it.</p>
+<p class="need"><strong>You need:</strong> Claude, an AI assistant made by Anthropic. It works two ways. With a folder: the Claude desktop app (<a href="https://claude.com/download">from Claude's website</a>) and a paid Claude plan; there is nothing to keep track of. In ordinary Claude chat (Anthropic's documentation says plugins are available there on the free plan; this has not yet been tried on a real free account): <a href="https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip">upload lucky-break-plugin.zip</a> under Customize, Plugins, then chat as usual; you keep one file, <strong class="nb">my-job-search.md</strong>, that Claude hands you at the end and you attach next time, and to get your CV as a file you switch on &quot;Code execution and file creation&quot; in Settings, Capabilities. The steps below are for the folder. Plan about 30 minutes for the first chat. An old CV helps if you have one, but you can start without it.</p>
 <div class="phone" role="note"><p><strong>On a phone?</strong> The steps below only work on a computer. Send this page to yourself and carry on there.</p><p class="btns"><a class="btn" href="mailto:?subject=lucky-break&amp;body=https%3A%2F%2Fedgarbarrantes.github.io%2Flucky-break%2F">Email this page to myself</a> <button type="button" class="btn ghost" data-share data-done="Link copied" hidden>Share this page</button></p></div>
 </div></section>
 <section id="start"><div class="wrap">
@@ -77,17 +77,17 @@
 <li>Press Submit for you, send a message or an email for you, or accept a job offer. You do those yourself.</li>
 <li>Invent a skill, a number, a job title or a date. If it is not in your own list of facts, it does not go on your CV.</li>
 <li>Change your LinkedIn or other public profiles unless you have approved the exact words.</li>
-<li>Install anything, run programs on your computer, or put your data online. It only reads and writes files in your folder, and it looks at a job posting on the web only when you give it a link or ask for openings.</li>
+<li>Install anything, run programs on your computer, or put your data online. With a folder it only reads and writes files there, and it looks at a job posting on the web only when you give it a link or ask for openings.</li>
 </ul>
-<p class="honest"><strong>What has been tested:</strong> most testing was done with Claude in a terminal on Linux. The desktop app reads the folder in the same way but has had less testing. If something does not work, <a href="https://github.com/EdgarBarrantes/lucky-break/issues">tell us on GitHub</a> (a free GitHub account is needed). Reports are public, so do not paste your CV or personal details.</p></div></section>
+<p class="honest"><strong>What has been tested:</strong> the chat way (no folder, one file you keep) is new and has only been tested by simulation, not yet in the real Claude apps, so treat it as unproven. The folder way: most testing was done with Claude in a terminal on Linux. The desktop app reads the folder in the same way but has had less testing. If something does not work, <a href="https://github.com/EdgarBarrantes/lucky-break/issues">tell us on GitHub</a> (a free GitHub account is needed). Reports are public, so do not paste your CV or personal details.</p></div></section>
 <section id="data"><div class="wrap"><h2>Where your data lives</h2><ul>
 <li>In the folder you opened, on your computer: your profile and facts in a folder called <strong>me</strong>, your applications, CVs and letters in a folder called <strong>jobs</strong>.</li>
 <li>Nothing is sent to the author of <span class="nowrap">lucky-break</span>. There is no server, no tracking and no sign-up.</li>
 <li>Claude reads your files inside your own Claude chat, under Anthropic's rules for your plan, like any other chat with Claude. If your Claude can read web pages, it may look at job postings and company pages.</li>
-<li>There is no automatic backup. Copy the folder somewhere safe now and then. To delete everything, delete the folder.</li>
+<li>There is no automatic backup. Copy the folder somewhere safe now and then. In chat, your data lives in the file you keep and in your Claude chat history, under Anthropic's terms. To delete everything, delete the folder, or the file and the chats.</li>
 </ul><p><a href="https://github.com/EdgarBarrantes/lucky-break/blob/main/PRIVACY.md">Read the full privacy page</a></p></div></section>
 <section id="help"><div class="wrap"><h2>Questions</h2>
-<h3>What does it cost?</h3><p><span class="nowrap">lucky-break</span> is free and open source. You do need the Claude desktop app and a paid Claude plan, which you pay to Anthropic.</p>
+<h3>What does it cost?</h3><p><span class="nowrap">lucky-break</span> is free and open source. With a folder you need the Claude desktop app and a paid Claude plan, which you pay to Anthropic; in ordinary chat, Anthropic's documentation says the free plan works, within its limits (not yet tried on a real free account).</p>
 <h3>What if I get stuck?</h3><p>Open an issue on the <a href="https://github.com/EdgarBarrantes/lucky-break/issues">GitHub issues page</a>. You need a free GitHub account. Issues are public, so do not paste your CV or any personal details there.</p>
 </div></section>
 </main>

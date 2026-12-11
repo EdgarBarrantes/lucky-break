@@ -1,6 +1,6 @@
 {
   "name": "lucky-break",
-  "description": "lucky-break: a job-search helper run by Claude, for people who are not programmers. Add the plugin, open a folder, say \"help me find a job\".",
+  "description": "lucky-break: a job-search helper run by Claude, for people who are not programmers. Add the plugin, open a folder (or just chat), say \"help me find a job\".",
   "owner": {
     "name": "Edgar Barrantes",
     "url": "https://edgar.barrantes.dev"
@@ -9,7 +9,7 @@
     {
       "name": "lucky-break",
       "source": "./plugin",
-      "description": "Job-search help for people who are not programmers: a chat about your work, then tailored CVs and letters, a list of your applications, openings and interview prep, in your language. Only reads and writes files in your folder.",
+      "description": "Job-search help for people who are not programmers: a chat about your work, then tailored CVs and letters, a list of your applications, openings and interview prep, in your language. Works with a folder or in ordinary Claude chat.",
       "category": "productivity",
       "tags": ["job-search", "cv", "resume", "career", "interview-prep", "non-technical", "multilingual"]
     }

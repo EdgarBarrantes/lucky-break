@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Build dist/job-search.zip: a ready-made job-search folder for people who are handed the folder directly.
+"""Build dist/job-search.zip (a ready-made job-search folder for people who are handed the folder directly) and
+dist/lucky-break-plugin.zip (the plugin folder at the zip root, for Customize, Plugins, Upload plugin).
 
-Usage: python3 tools/bundle.py [OUTPUT.zip]
+Usage: python3 tools/bundle.py [OUTPUT.zip]   (with an argument, builds only the ready-made folder there)
 
 Repo-only: this file is never part of the plugin folder. The zip has no wrapper folder, so unpacking it
 makes one folder named like the zip. It holds the skill in .claude/skills/job-search/, a short CLAUDE.md that
@@ -17,7 +18,9 @@ import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+PLUGIN = ROOT / "plugin"
 SKILL = ROOT / "plugin" / "skills" / "job-search"
+PLUGIN_EXT = {".md", ".txt", ".json", ".yml", ".yaml", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".svg"}
 TEMPLATES = SKILL / "references" / "folder-templates.md"
 STAMP = (2020, 1, 1, 0, 0, 0)
 FORBIDDEN_PARTS = {"__pycache__", ".git", ".DS_Store"}
@@ -102,7 +105,25 @@ def entries():
 
 
 def build(out):
-    items = entries()
+    return write_zip(out, entries())
+
+
+def plugin_entries():
+    """Every file of plugin/, relative to it; allowlist of file types, stops on anything else."""
+    items = {}
+    for p in sorted(PLUGIN.rglob("*")):
+        if p.is_dir():
+            continue
+        rel = p.relative_to(PLUGIN)
+        if set(rel.parts) & FORBIDDEN_PARTS or p.is_symlink() or ".." in rel.parts or p.suffix.lower() not in PLUGIN_EXT:
+            fail(f"unexpected file in the plugin folder: {rel}")
+        items[rel.as_posix()] = p.read_bytes()
+    if "skills/job-search/SKILL.md" not in items or ".claude-plugin/plugin.json" not in items:
+        fail("the plugin folder is incomplete")
+    return items
+
+
+def write_zip(out, items):
     out.parent.mkdir(parents=True, exist_ok=True)
     with zipfile.ZipFile(out, "w", zipfile.ZIP_DEFLATED) as z:
         for name in sorted(items):
@@ -114,10 +135,18 @@ def build(out):
     return len(items)
 
 
+def build_plugin(out):
+    return write_zip(out, plugin_entries())
+
+
 def main():
-    out = Path(sys.argv[1]) if len(sys.argv) > 1 else ROOT / "dist" / "job-search.zip"
-    n = build(out)
-    print(f"{out}: {out.stat().st_size} bytes, {n} entries")
+    if len(sys.argv) > 1:
+        out = Path(sys.argv[1])
+        print(f"{out}: {build(out)} entries")
+        return
+    for out, fn in ((ROOT / "dist" / "job-search.zip", build), (ROOT / "dist" / "lucky-break-plugin.zip", build_plugin)):
+        n = fn(out)
+        print(f"{out}: {out.stat().st_size} bytes, {n} entries")
 
 
 if __name__ == "__main__":

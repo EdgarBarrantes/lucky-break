@@ -1,6 +1,6 @@
 # Interview prep: walk in ready
 
-Talk to the person in their language and run the mock interview in the language of the interview. Read the posting (`jobs/postings/`), `me/profile.md` (pay, logistics) and your notes on the company.
+In chat mode (`portable-file.md`) the brief in step 7 is given in the chat or as one file, not a saved file, and the logistics and new facts go into the sections of `my-job-search.md`, handed over at the end. Talk to the person in their language and run the mock interview in the language of the interview. Read the posting (folder mode: `jobs/postings/`; chat mode: its lines in the file), `me/profile.md` (pay, logistics) and your notes on the company.
 
 1. **Logistics first:** date, time and time zone, format (video, phone, on site), who is on it, how long. Put it in the application's row (`status` `First call` or `Interviewing`, with `next_step` and `next_step_date`) and in `jobs/STATUS.md`.
 2. **Research,** only what is useful in the room: what the company sells and to whom, recent news, the interview process if they publish it, the interviewers' public background. Save it with sources in the prep file.

@@ -1,6 +1,6 @@
 # Letter template (one page, one HTML file)
 
-Write each cover letter as one HTML file in `jobs/letters/`, named `Firstname_Lastname_<Word>_Company.html` (plain ASCII letters only; the name inside the letter keeps its accents), where the word is "letter" in the posting's language: `Letter`, `Carta`, `Lettre`, `Anschreiben`, `Lettera`, `Brief`. The text follows `letters.md`. Same rules as the CV template: system fonts, no images, no scripts, no external files, no em or en dashes, `&` escaped, `lang` set, `@page` size A4 or Letter, `<title>` is exactly the file name without `.html`. Keep `@page { margin: 0 }` and the margins as padding on the `.page` wrapper, so the browser has no room to print its own date, title or file path on the PDF.
+Write each cover letter as one HTML file in `jobs/letters/` (in chat mode, a file with the same name), named `Firstname_Lastname_<Word>_Company.html` (plain ASCII letters only; the name inside the letter keeps its accents), where the word is "letter" in the posting's language: `Letter`, `Carta`, `Lettre`, `Anschreiben`, `Lettera`, `Brief`. The text follows `letters.md`. Same rules as the CV template: system fonts, no images, no scripts, no external files, no em or en dashes, `&` escaped, `lang` set, `@page` size A4 or Letter, `<title>` is exactly the file name without `.html`. Keep `@page { margin: 0 }` and the margins as padding on the `.page` wrapper, so the browser has no room to print its own date, title or file path on the PDF.
 
 ```html
 <!DOCTYPE html>

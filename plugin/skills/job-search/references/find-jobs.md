@@ -1,6 +1,6 @@
 # Find jobs: the next applications
 
-Read `me/profile.md` (targets, location, setup, pay, deal-breakers) and `me/lessons.md`, and read both lists (`jobs/prospects.csv`, `jobs/applications.csv`) so you add no duplicates.
+In chat mode, the lists are the Openings and Applications sections of `my-job-search.md` (`portable-file.md`); hand the file over after a search, and keep the report short. Read `me/profile.md` (targets, location, setup, pay, deal-breakers) and `me/lessons.md`, and read both lists (`jobs/prospects.csv`, `jobs/applications.csv`) so you add no duplicates.
 
 ## Search
 If you cannot search the web from here, say so ("I can't search the web from here") and ask them to paste links. Otherwise do several targeted searches, one per target title and place, rather than one broad one. Search in the language of the local market, with the local job titles (ask the person what the role is called there, and use the terms from their fact tags). Report in their language. The sources below lean English and US; for their country and language, first find the national and regional boards: search for "<job title in local language> <city or country>" and for "job boards <country>", see which sites keep coming back, and ask the person which ones their field really uses. A few well-known ones, as a starting point only (check they are still current):
@@ -24,6 +24,6 @@ A short list: the top 1 to 3 to apply to today with one line each, then the rest
 
 ## A regular search
 Offer it once ever, in one sentence in their language, right after the first successful search (or at the end of setup): "Shall I look for new openings every Monday and Thursday morning and have a short list ready when you open Claude?" Write `offered: regular search (YYYY-MM-DD)` and their answer under Decisions in `jobs/STATUS.md`. Skip it if that line exists, unless they ask.
-- Offer it only where the app has scheduled tasks that can open this folder (the Claude desktop app). If there is no such feature, do not offer it; if they ask, say plainly that it needs scheduled tasks in the Claude desktop app. Never set one up without their yes.
+- Offer it only in folder mode, and only where the app has scheduled tasks that can open this folder (the Claude desktop app). Never in chat mode. If there is no such feature, do not offer it; if they ask, say plainly that it needs scheduled tasks in the Claude desktop app. Never set one up without their yes.
 - The task's instruction: open the job-search folder, search for new openings that fit the profile, add at most 5 good ones to the list of openings, note which follow-ups are due, write a short "Today" note at the top of `jobs/STATUS.md`, send nothing, apply to nothing.
 - When it is set up, say once that they can stop it any time by asking.

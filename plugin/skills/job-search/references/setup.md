@@ -1,6 +1,6 @@
 # Setup: from a chat to a fact bank and a first CV
 
-Read `folder-templates.md` first if the folder's files do not exist yet, and create them (quietly, no announcement). Write what you learn to the files after each batch of answers, so nothing is lost if the chat ends.
+In folder mode, read `folder-templates.md` first if the folder's files do not exist yet, and create them (quietly, no announcement). Write what you learn to the files after each batch of answers, so nothing is lost if the chat ends. In chat mode (`portable-file.md`) there are no files to write along the way: keep the sections in mind, and hand over the whole file at the end, or when they say they must stop.
 
 Aim: a usable first CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
 
@@ -10,13 +10,14 @@ Used for any first message in a folder that is not set up: a bare greeting, anot
 
 - A greeting in their language, then two sentences, then at most 3 single questions.
 - The two sentences: what happens next (a short chat about their work, then a first CV, about 30 minutes) and, if their message was a question, its answer. A bare "hi" gets the same shape with no answer to give.
-- No bold, headings, numbered plan or sub-questions. No mention of the computer, files, tools or anything being "ready" or "saved".
+- No bold, headings, numbered plan or sub-questions. No mention of the computer, files, tools or anything being "ready" or "saved". In chat mode add one sentence: at the end they will get one file to keep for next time.
 - If you found a document in the folder, say you saw a document, that you will read it to see whether it is their CV, and ask before using anything else.
+- If the first message already holds a posting or a concrete request (a CV, a letter, a form), acknowledge it in one line before the questions: for a posting, a one-line fit impression from what is known so far, or say you will come back to it right after the three questions; for a request, say it is the first thing you will do. Never ignore it, and still ask at most 3 questions.
 - Good first questions: do they have an old CV (paste the text here or attach the file), what kind of work they do or want, and where they live.
 
 ## Data and cost (only when they ask, never volunteer it)
 
-Everything is kept in the folder they opened, on their own computer. The conversation itself goes through Claude, under their own Claude account. Nobody else gets it, the people who made this included. They can delete the folder any time. Cost: free; it needs their Claude plan. Never show paths, settings or advice from general Claude knowledge.
+Everything is kept in the folder they opened, on their own computer. The conversation itself goes through Claude, under their own Claude account. Nobody else gets it, the people who made this included. They can delete the folder any time. Cost: free; it needs their Claude plan. In chat mode it is kept in the file they keep and in their Claude chat history, under Anthropic's terms, and the free plan works within its limits. Never show paths, settings or advice from general Claude knowledge.
 
 ## How to hold the interview
 
@@ -24,11 +25,11 @@ Everything is kept in the folder they opened, on their own computer. The convers
 - After each batch write what you learned to the files. Keep the `setup:` line in `me/profile.md` true: `in progress (next: <the real next phase>)`, so a new chat resumes there. Never tell the person the profile is "in progress".
 - Their words, not yours. Write facts as they said them, tidied. Ask "anything you'd add?" rather than putting words in their mouth.
 - Dig for specifics: what exactly they did (not the team), for whom, with what, and what changed. Ask for real numbers but never push for invented ones; "no number" is a fine answer.
-- Their documents (old CV, LinkedIn export, a portfolio) are read, never judged. Keep job titles exactly as written; add no employer descriptions or frequency words ("daily") the source lacks. Save a copy of anything they paste as a file in `me/source/`.
+- Their documents (old CV, LinkedIn export, a portfolio) are read, never judged. Keep job titles exactly as written; add no employer descriptions or frequency words ("daily") the source lacks. In folder mode, save a copy of anything they paste as a file in `me/source/`; in chat mode, pasted source material is not kept (only the facts from it are).
 
 ## Fast path: they want a CV first
 
-Do phase 1 (import), then confirm the imported facts role by role (the question "Is everything correct?"), then only the few identity and target questions the CV needs (name, contact, city, target title, language of the CV, languages). Write the identity lines and the `setup:` line before you build the CV, and keep that line true. Then phase 7 and share the CV, and write `jobs/STATUS.md`. After the CV (the only moment), where the country's custom expects a cover letter (`languages.md`), offer one once ever (`letters.md`). Then offer once ever, in one sentence, to finish the rest ("about 10 minutes, it makes forms faster": work rights, notice, pay, standing answers, voice), unless `offered: finish profile` is already under Decisions; write that line and do it when they agree. Otherwise `apply.md` asks for each missing answer when it is needed.
+Do phase 1 (import), then confirm the imported facts role by role (the question "Is everything correct?"), then only the few identity and target questions the CV needs (name, contact, city, target title, language of the CV, languages). Write the identity lines and the `setup:` line before you build the CV, and keep that line true. Then phase 7 and share the CV, and write `jobs/STATUS.md`. In chat mode this is the whole first chat: fewer, fuller questions, then the CV, then the file, and the reply that hands over files makes no offer (`portable-file.md`, "Being frugal"). In folder mode, after the CV (the only moment), where the country's custom expects a cover letter (`languages.md`), offer one once ever (`letters.md`). Then offer once ever, in one sentence, to finish the rest ("about 10 minutes, it makes forms faster": work rights, notice, pay, standing answers, voice), unless `offered: finish profile` is already under Decisions; write that line and do it when they agree. Otherwise `apply.md` asks for each missing answer when it is needed.
 
 ## Phases
 
@@ -54,10 +55,11 @@ Ask for one or two things they wrote and liked (a message, a letter, a post), an
 Draft their standing form answers in `me/profile.md`: location, right to work, sponsorship, availability, salary rule, how they heard about roles, pronouns only if they want. Confirm them in one batch.
 
 ### 7. First CV
-Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build; anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed. Follow `cv.md` and `cv-template.md` (and `languages.md`). Fit it to their field, not to software. When it is final for now, tell them where it is as `cv.md` says and ask whether anything is wrong; corrections go to `me/facts.md` too. Do not mention backups here.
+When the person gave no job title, ask for it; never coin one. Until they answer, describe the work in a plain phrase and mark the title as open.
+Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build; anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed. Follow `cv.md` and `cv-template.md` (and `languages.md`). Fit it to their field, not to software. When it is final for now, tell them where it is as `cv.md` says and ask whether anything is wrong; corrections go to `me/facts.md` too. Do not mention backups here (in chat mode the file handover is the backup).
 
 ### 8. Done
-First do the session end in SKILL.md, then rewrite `jobs/STATUS.md`. Only then set `setup: done`; if phases were skipped (fast path), leave `in progress (next: ...)`. With the first CV done, make the backup offer once ever (`privacy.md`). Offer the next step in one sentence: openings (`find-jobs.md`) or a link to apply to. If they are not applying to something right now, add the regular-search offer from `find-jobs.md` (once ever).
+First do the session end in SKILL.md, then rewrite `jobs/STATUS.md`. Only then set `setup: done`; if phases were skipped (fast path), leave `in progress (next: ...)`. With the first CV done, make the backup offer once ever in folder mode (`privacy.md`); in chat mode hand over the file instead (the backup offer follows `portable-file.md`). In folder mode, offer the next step in one sentence: openings (`find-jobs.md`) or a link to apply to; if they are not applying to something right now, add the regular-search offer from `find-jobs.md` (once ever). In chat mode, make such offers only in a reply that hands over no file, one per chat.
 
 ## Question bank
 

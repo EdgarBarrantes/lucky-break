@@ -1,6 +1,18 @@
 # Folder templates
 
-Create these files, with the exact content shown, in the job-search folder, when they do not exist. Write each file once, with your file tools; never overwrite one that exists. Create the folders by writing a file in them (the empty folders `jobs/cv`, `jobs/letters`, `jobs/postings` and `jobs/prep` get a short placeholder note, see the end). Write no `CLAUDE.md` or other instruction file and use no git. Do this quietly: the person is told nothing about files.
+## Choosing the folder (folder mode only)
+
+1. `me/profile.md` exists in the opened folder: this is their job-search folder. Work here.
+2. Else `job-search/me/profile.md` exists: work inside `job-search/` for everything, every chat, and never ask about it.
+3. Else the opened folder is empty, or holds only a few loose documents (an old CV as pdf, doc, docx, odt, rtf, pages, or a text file named like a CV) and hidden system files: set up here. Read those documents as the person's material, and use nothing else without asking. A file you cannot read (Word, Pages and similar): do not guess, ask them to paste its text into the chat.
+4. Else it is a home folder, a drive root, or a code project (build and package settings files, a `node_modules` folder, a hidden git folder next to other files, an editor settings folder): do not set up here and do not scatter files. Ask in one plain sentence: shall I keep your job search in a new folder called job-search inside this one, or would you rather open a new empty folder? On their yes, use the subfolder.
+5. Any other folder with files in it (photos, school work, anything): make `job-search/` inside it, work there, and ask nothing.
+
+Chat mode has no folder: the same content lives in the one file described in `portable-file.md`, and this file's templates are what its sections start from.
+
+## Creating the files
+
+Create these files, with the exact content shown, in the job-search folder, when they do not exist (in chat mode, each one starts the matching section of `my-job-search.md`). Write each file once, with your file tools; never overwrite one that exists. Create the folders by writing a file in them (the empty folders `jobs/cv`, `jobs/letters`, `jobs/postings` and `jobs/prep` get a short placeholder note, see the end). Write no `CLAUDE.md` or other instruction file and use no git. Do this quietly: the person is told nothing about files.
 
 ## me/profile.md
 

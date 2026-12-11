@@ -1,10 +1,10 @@
 # Apply: a job link arrives
 
-Reply in the person's language; write the CV, answers and letter in the posting's language unless the profile says otherwise (`languages.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you have not this chat.
+In chat mode (`portable-file.md`) the posting files, the two lists and `jobs/STATUS.md` are sections of `my-job-search.md`: the lists are its two csv blocks, a draft in progress is a line under Open drafts, and you hand the file over at the end. Reply in the person's language; write the CV, answers and letter in the posting's language unless the profile says otherwise (`languages.md`). Read `me/profile.md`, `me/voice.md` and `me/lessons.md` first if you have not this chat.
 
 ## 1. Read the posting
 - Read the web page first. Pages that need a sign-in or scripts (LinkedIn, some Workday or Ashby pages) may come back empty: then ask them to paste the text.
-- Save it as `jobs/postings/<company>-<role-slug>.md` (link, date if you know it, full text). Drafts go in the same file later, each headed "draft, not sent yet".
+- Folder mode: save it as `jobs/postings/<company>-<role-slug>.md` (link, date if you know it, full text); drafts go in the same file later, each headed "draft, not sent yet". Chat mode: the posting's key lines go into the Openings or Applications notes, and a draft in progress is a line under Open drafts.
 
 ## 2. Eligibility and fit (keep it short)
 - Check against `me/profile.md`: location and right to work, work setup, employment type, pay floor, deal-breakers, time-zone demands.

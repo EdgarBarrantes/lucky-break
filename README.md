@@ -10,7 +10,9 @@ Website: [edgarbarrantes.github.io/lucky-break](https://edgarbarrantes.github.io
 
 ## Start
 
-You need Claude (the desktop app or Claude Code) with a paid Claude plan, and about 30 minutes.
+You need Claude and about 30 minutes. It works two ways.
+
+**With a folder** (needs a paid Claude plan; nothing to keep track of):
 
 1. **Add the plugin.** In the Claude app: **Customize**, **Plugins**, **Add**, **Add marketplace**, type `EdgarBarrantes/lucky-break`, then **Install** next to lucky-break. In Claude Code, type this (version 2.1.275 or later):
 
@@ -20,21 +22,15 @@ You need Claude (the desktop app or Claude Code) with a paid Claude plan, and ab
 2. **Open a folder.** An empty folder is best, for example a new one called `job-search` on your Desktop. In the Claude app, click the **Code** tab and choose it.
 3. **Say "help me find a job"**, in your own language.
 
-Prefer a ready-made folder? [Get job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip), unpack it, open that folder in Claude and say hello. More help, in four languages: [the website](https://edgarbarrantes.github.io/lucky-break/).
+**In ordinary Claude chat** (new): Anthropic's documentation says plugins are available in chat on the free plan. Upload [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) under **Customize**, **Plugins** (or add the plugin as above). This has not yet been tried on a real free account, and the chat way is tested only by simulation. Then say "help me find a job". You keep one file, `my-job-search.md`: Claude hands it over at the end, you attach it next time. For your CV as a file, switch on "Code execution and file creation" in Settings, Capabilities.
 
-## What you can say
-
-- A job link, or "help me apply"
-- "Make me a CV for this"
-- "Find me jobs"
-- "I have an interview Tuesday"
+Or a ready-made folder: [job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip).
 
 ## Good to know
 
-- Nothing is installed or run on your computer. Claude only reads and writes files in your folder. Your CV is a file that opens in your browser: you save it as a PDF there (Ctrl+P, or Cmd+P on a Mac, then "Save as PDF").
+- Nothing is installed on your computer. Your CV is a file that opens in your browser: you save it as a PDF there (Ctrl+P, or Cmd+P on a Mac, then "Save as PDF").
 - Claude never presses Submit or sends anything for you, and it is told never to invent anything on your CV. Still, read what it writes.
-- Your data stays in that folder on your computer. More in [PRIVACY.md](PRIVACY.md).
-- CVs come ready in English, Spanish, French, German, Italian, Portuguese and Dutch.
+- Your data stays in your folder, or in the file you keep and your Claude chat history (Anthropic's terms). More in [PRIVACY.md](PRIVACY.md).
 - It is free and open source ([MIT](LICENSE)).
 
 ## Help

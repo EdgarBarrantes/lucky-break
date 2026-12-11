@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.6.0 (2026-12-12)
+
+lucky-break now works two ways, so a person without a paid Claude plan can use it. The owner's rule: if a folder exists and is in use, use it; otherwise work in ordinary chat.
+
+- Folder mode is as before (`me/` and `jobs/` in a folder on the person's computer; needs a paid plan). Chat mode is new: ordinary Claude chat on the web, desktop or phone, free plan included. There is no folder, so one portable file, `my-job-search.md`, holds everything: a format line, then Profile, Facts, Voice, Lessons, Status and decisions, Applications and Openings (the last two as fenced csv blocks with the same columns as the folder's csv files). New `references/portable-file.md` defines it, with a template and the mapping from each folder file to each section, both ways.
+- `SKILL.md` has a "Which mode" rule: folder mode only for a folder on the person's own computer that Claude can write to; a temporary sandbox, an uploads or outputs area, or no file tools means chat mode; when unsure, one plain question; never create `me/` and `jobs/` in a cloud sandbox. In chat mode Claude reads an attached file first, asks once whether they have their file when it is not clearly a first visit, hands over the complete updated file at the end of any chat that changed something (never a part), and adds one sentence to the first reply about the file to keep. Its description also triggers in chat when `my-job-search.md` is attached.
+- CVs and letters are the same self-contained pages, handed over as downloads (or an artifact); a phone gets a line that it works best from a computer. With no file creation at all, the file goes in one fenced block to copy, and the CV waits for "Code execution and file creation" (Settings, Capabilities) or the folder route. Chat mode is frugal for free limits: a first chat of only what a first CV needs, fewer and fuller questions, one document per request.
+- Moving between modes: a folder with an attached file offers once to unpack it; "give me my file" packs the folder into one.
+- The folder choice rules moved from `SKILL.md` to "Choosing the folder" in `folder-templates.md` to make room (SKILL.md stays under 2000 words). Every reference file says what chat mode changes for it, in a sentence.
+- `tools/bundle.py` also builds `dist/lucky-break-plugin.zip` (the plugin folder at the zip root, for Customize, Plugins, Upload plugin; same input, same bytes). `tools/tests.py` checks the portable-file template against the folder templates, the zip, the word limit, and that the READMEs and the website name both ways.
+- The root READMEs dropped the "What you can say" list and the languages line to stay short (the languages are still on the site and in `plugin/README.md`).
+- Claims about the free plan are worded as what Anthropic's documentation says (plugins are available in chat on the free plan) and state plainly that this has not yet been tried on a real free account.
+- Review fixes: a download is never located ("Here is your file"); one closing sentence and no offers in the hand-over reply; a posting or request in the first message is acknowledged before the setup questions; folder-only steps are labelled; private facts in chat live only in the file the person keeps; empty profile fields are one compact line; a damaged file is repaired without inventing; titles are never coined.
+- READMEs, PRIVACY (both copies) and the website say it works two ways, where the data lives in chat (the file you keep and your Claude chat history, under Anthropic's terms), and that the chat way has only been tested by simulation, not yet in the real Claude apps.
+
 ## 0.5.0 (2026-12-11)
 
 lucky-break is now instructions only: nothing in it runs. Anthropic's plugin directory accepts, from publishers that are not verified organizations, only Markdown, plain text, JSON, YAML and images in a plugin folder, with no scripts and no hooks. The scripted version (0.4.1 and before) stays reachable in git history at the tag `v0.4.1`.

@@ -371,6 +371,84 @@ def _():
     assert all(not n.startswith("job-search/") for n in names), "wrapper folder"
 
 
+CHAT_EXEMPT = {"languages.md": "country customs only: nothing about where files live"}
+SECTIONS = ["Profile", "Facts", "Voice", "Lessons", "Status and decisions", "Applications", "Openings"]
+
+
+def portable_template():
+    text = (REFS / "portable-file.md").read_text(encoding="utf-8")
+    m = re.search(r"^~~~markdown\n(.*?)^~~~$", text, re.S | re.M)
+    assert m, "no ~~~markdown template"
+    return m.group(1)
+
+
+@check("portable file: template has every section in order and the CSV headers of the folder templates")
+def _():
+    tpl = portable_template()
+    first = tpl.splitlines()[0]
+    assert re.match(r"lucky-break file, format \d+(, saved \d{4}-\d{2}-\d{2})?$", first), first
+    heads = re.findall(r"^# (.+)$", tpl, re.M)
+    assert heads == SECTIONS, heads
+    csvs = [b.strip() for lang, b in fences(tpl) if lang == "csv"]
+    assert csvs == [CSV_HEADERS["jobs/applications.csv"], CSV_HEADERS["jobs/prospects.csv"]], csvs
+    for h in ("In flight", "Open drafts", "Next moves", "Decisions"):
+        assert f"## {h}" in tpl, h
+    assert "Updated:" in tpl and "setup: not started" in tpl
+    doc = (REFS / "portable-file.md").read_text(encoding="utf-8")
+    for p in ("me/profile.md", "me/facts.md", "me/voice.md", "me/lessons.md", "jobs/STATUS.md", "jobs/applications.csv", "jobs/prospects.csv"):
+        assert f"`{p}`" in doc, f"mapping for {p}"
+
+
+@check("chat mode: every reference file mentions chat mode or is exempt for a stated reason")
+def _():
+    bad = []
+    for p in sorted(REFS.glob("*.md")):
+        if p.name in CHAT_EXEMPT:
+            continue
+        if "chat mode" not in p.read_text(encoding="utf-8").lower():
+            bad.append(p.name)
+    assert not bad, bad
+    sk = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
+    assert "Which mode" in sk and "my-job-search.md" in sk and "Never create `me/` and `jobs/` folders in a cloud sandbox" in sk
+    d = parse_frontmatter(sk)[0]["description"]
+    assert "my-job-search.md" in d
+
+
+@check("plugin zip: builds, is deterministic, holds only allowed types with the plugin at the root")
+def _():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import bundle
+    import zipfile
+    with tempfile.TemporaryDirectory() as d:
+        a, b = Path(d) / "a.zip", Path(d) / "b.zip"
+        bundle.build_plugin(a)
+        bundle.build_plugin(b)
+        assert a.read_bytes() == b.read_bytes(), "not deterministic"
+        names = zipfile.ZipFile(a).namelist()
+    assert ".claude-plugin/plugin.json" in names and "skills/job-search/SKILL.md" in names
+    assert "skills/job-search/references/portable-file.md" in names
+    for n in names:
+        parts = n.split("/")
+        assert ".." not in parts and not n.startswith("/") and parts[0] != "plugin", n
+        assert Path(n).suffix.lower() in ALLOWED_EXT, n
+    on_disk = {p.relative_to(PLUGIN).as_posix() for p in plugin_files()}
+    assert set(names) == on_disk
+
+
+@check("both ways: READMEs, plugin README, privacy and the four pages name the folder and the chat way, and the simulation-only test")
+def _():
+    for n in ("README.md", "README.es.md", "README.fr.md", "README.de.md", "docs/index.html", "docs/es/index.html",
+              "docs/fr/index.html", "docs/de/index.html"):
+        t = (ROOT / n).read_text(encoding="utf-8")
+        assert "my-job-search.md" in t and "Code execution and file creation" in t, n
+        assert "lucky-break-plugin.zip" in t, n
+    for n in ("plugin/README.md", "PRIVACY.md", "plugin/PRIVACY.md"):
+        assert "chat" in (ROOT / n).read_text(encoding="utf-8").lower(), n
+    assert "simulation" in (ROOT / "plugin/README.md").read_text(encoding="utf-8")
+    for n in ("docs/index.html", "docs/es/index.html", "docs/fr/index.html", "docs/de/index.html"):
+        assert re.search(r"simulat|simulac", (ROOT / n).read_text(encoding="utf-8"), re.I), n
+
+
 def main():
     failed = 0
     for name, err in results:

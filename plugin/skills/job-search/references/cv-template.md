@@ -1,6 +1,6 @@
 # CV template (one self-contained HTML file)
 
-Write each CV as one HTML file in `jobs/cv/`, named `Firstname_Lastname_CV.html` (plain ASCII letters only, no accents or spaces: Lefevre, not Lefèvre; the name inside the document keeps its accents) for the general CV and `Firstname_Lastname_CV_Company.html` for one made for a company (letters: `letter-template.md`). Fill the template below, keeping the structure. Rules for the file:
+Write each CV as one HTML file in `jobs/cv/` (in chat mode, a file with the same name), named `Firstname_Lastname_CV.html` (plain ASCII letters only, no accents or spaces: Lefevre, not Lefèvre; the name inside the document keeps its accents) for the general CV and `Firstname_Lastname_CV_Company.html` for one made for a company (letters: `letter-template.md`). Fill the template below, keeping the structure. Rules for the file:
 
 - One column. System fonts only. Real text. No images, no tables, no columns, no icons, no scripts, no external links or files, no web fonts.
 - `lang` on the `html` tag is the CV's language code (`en`, `es`, `fr`, `de`, `it`, `pt`, `nl`). `<title>` is exactly the file name without `.html`, so the saved PDF gets that name and the browser has no other title to print.
