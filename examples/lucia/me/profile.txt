@@ -7,7 +7,7 @@ setup: done
 - Headline (one line): Enfermera colegiada: hospitalización medicoquirúrgica y urgencias
 - Email: lucia.fernandez@example.com
 - Phone (forms only): +34 600 000 000
-- Links (LinkedIn, portfolio, GitHub, site):
+- Profiles and sites (LinkedIn, portfolio):
 - Location for CV and public pages: Valencia, España
 - Location for application forms (can be more precise): Valencia, España
 - Time zone: CET (UTC+1, UTC+2 en verano)

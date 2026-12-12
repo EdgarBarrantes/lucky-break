@@ -5,7 +5,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 ## How to use this file
 1. Find the country and language of the posting (not only where the person lives).
 2. Read the matching section, then check two or three real CVs or postings from that country and field, and ask the person.
-3. Set the `lang` code on the CV's `html` tag (or write the headings by hand, see `cv.md`) and write the CV in the posting's language unless `me/profile.md` says otherwise.
+3. Set the `lang` code on the CV's `html` tag (or write the headings by hand, see `cv`) and write the CV in the posting's language unless `me/profile.txt` says otherwise.
 4. Never translate a job title, qualification or employer name into something it is not. Keep the official name; add a short gloss in brackets only where the local convention does ("Grado en Enfermería (BSc Nursing equivalent)"). A gloss is a help for the reader, not a claim of equivalence: say "equivalent" only if the person or an official source says so.
 5. Personal details (photo, date of birth, marital status, nationality, children, religion, a national ID number) are never added by default. Include one only when the posting or the local norm clearly asks for it and the person agrees. In every country below, leaving them out is safe for the applicant in practice.
 
@@ -51,7 +51,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 ## France
 - Word: "CV" (not "résumé", which means summary). One page is the norm, two for long careers. The CV is usually reverse chronological.
 - Photo: optional and less common than before; leave out unless the person wants it or the posting asks. Age, marital status, children, nationality: not needed.
-- Cover letter: "lettre de motivation" is still often expected, unless the posting says it is not needed. Structure (recipient block, place and date such as "Lyon, le 10 décembre 2026", a subject line "Objet : ...", "Madame, Monsieur,", body, closing, name): `letters.md`. Written applications use "vous" and a polite closing formula ("Je vous prie d'agréer..." in traditional settings, shorter in modern companies). Match the posting's register; startups may be lighter in tone but "vous" stays the safe default in writing.
+- Cover letter: "lettre de motivation" is still often expected, unless the posting says it is not needed. Structure (recipient block, place and date such as "Lyon, le 10 décembre 2026", a subject line "Objet : ...", "Madame, Monsieur,", body, closing, name): `letters`. Written applications use "vous" and a polite closing formula ("Je vous prie d'agréer..." in traditional settings, shorter in modern companies). Match the posting's register; startups may be lighter in tone but "vous" stays the safe default in writing.
 - Dates: "mars 2021 à aujourd'hui" or "03/2021 - aujourd'hui". Numbers: decimal comma, thin space for thousands (45 000 EUR). Paper: A4.
 - Typical headings: Profil, Expérience professionnelle, Formation, Compétences, Langues, Centres d'intérêt (a short list of interests is common and optional). Driving licence ("permis B") is often listed where it matters for the job.
 - Diplomas and grades have their own names (Licence, Master, BTS, DUT, BUT, Grande École); keep them. A gloss for a foreign employer is fine.
@@ -60,7 +60,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Europass: sometimes accepted by public bodies or in EU contexts; a normal CV is fine elsewhere.
 
 ## Germany, Austria, Switzerland
-- Word: "Lebenslauf" (the CV, most recent first, in short dated entries; keep it one column). "Bewerbung" is the whole application: cover letter ("Anschreiben"; in Switzerland also "Motivationsschreiben"), Lebenslauf, and often copies of certificates and references (Zeugnisse, "Anlagen" or attachments). Many employers now accept the Lebenslauf and cover letter only, and ask for papers later. The Anschreiben has a recipient block (when known), place and date ("Berlin, 10. Dezember 2026", the day it is sent), a subject line without the word "Betreff", then "Sehr geehrte Frau ...," ("Sehr geehrte Damen und Herren," if no name), body, "Mit freundlichen Grüßen" and the name: `letters.md`.
+- Word: "Lebenslauf" (the CV, most recent first, in short dated entries; keep it one column). "Bewerbung" is the whole application: cover letter ("Anschreiben"; in Switzerland also "Motivationsschreiben"), Lebenslauf, and often copies of certificates and references (Zeugnisse, "Anlagen" or attachments). Many employers now accept the Lebenslauf and cover letter only, and ask for papers later. The Anschreiben has a recipient block (when known), place and date ("Berlin, 10. Dezember 2026", the day it is sent), a subject line without the word "Betreff", then "Sehr geehrte Frau ...," ("Sehr geehrte Damen und Herren," if no name), body, "Mit freundlichen Grüßen" and the name: `letters`.
 - Length: one to two pages. Reverse chronological, with dates as "03/2021 - heute". Gaps are noticed, so explain them in one honest line.
 - Photo, date of birth, nationality and marital status were traditionally on German CVs. Today they are optional, and many applicants and large or international employers leave them out; Germany's equal treatment act (AGG) is one reason employers do not ask. Switzerland and Austria tend to keep them a little more often. Default to leaving them out unless the person wants them or the posting asks; if the person is not an EU or Swiss citizen, work-permit status can matter and is better stated.
 - Address: "Sie" in applications and in first contact, "du" only if the employer uses it first (common in startups, where the posting itself says "du"). Match the posting's register.
@@ -77,7 +77,7 @@ These are rough notes, written from general knowledge, not rules. Conventions di
 - Cover letter: "lettera di presentazione", short, often optional. Address "Lei" in writing; match the posting's register.
 - Dates: "marzo 2021 - oggi", months in lower case. Numbers: decimal comma, point for thousands (45.000 EUR). Paper: A4.
 - Typical headings: Profilo, Esperienza professionale, Istruzione e formazione, Competenze, Lingue. Titles and qualifications (Laurea, Diploma, qualifica professionale) stay as they are.
-- Pay: "RAL" (gross yearly salary) is the usual term. Job boards: InfoJobs.it, Indeed, LinkedIn, Subito Lavoro, and the regional employment centres.
+- Pay: "RAL" (gross yearly salary) is the usual term. Job boards: InfoJobs, Indeed, LinkedIn, Subito Lavoro, and the regional employment centres.
 
 ## Portugal and Brazil
 - Portugal: "CV" or "curriculum vitae"; one to two pages. Photo optional, leave out by default. Typical headings: Perfil, Experiência profissional, Formação (académica), Competências, Línguas. Dates "março de 2021 - atual", months in lower case. Paper A4. Decimal comma, space or point for thousands. Cover letter: "carta de apresentação", short. Pay is usually gross monthly (14 payments are common) or yearly: ask which.
@@ -100,5 +100,5 @@ Europass is a European Union CV format with an online editor. Some public bodies
 ## Anywhere else (fallback)
 - Check two or three local examples: postings in the same field, and, if the person has contacts, a CV that got someone hired there.
 - Ask the person what is normal in their field and country: length, photo, personal details, cover letter, references, language of the application, formal or informal address.
-- Default to the safest minimum: one clean text-based page or two, no photo or personal details unless asked, dates in the local style, headings written by hand (see `cv.md`), and the posting's language.
+- Default to the safest minimum: one clean text-based page or two, no photo or personal details unless asked, dates in the local style, headings written by hand (see `cv`), and the posting's language.
 - Say plainly what you are unsure about.

@@ -22,7 +22,7 @@ Il vous faut Claude et environ 30 minutes. Deux façons de faire.
 2. **Ouvrez un dossier.** Un dossier vide est idéal, par exemple un nouveau dossier `job-search` sur le Bureau. Dans l'application Claude, cliquez sur l'onglet **Code** et choisissez-le.
 3. **Dites "aide-moi à trouver un emploi"**, dans votre langue.
 
-**Dans le chat Claude ordinaire** (nouveau) : selon la documentation d'Anthropic, le chat gratuit accepte les plugins. Importez [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) sous **Customize**, **Plugins** (ou ajoutez le plugin comme ci-dessus). Jamais essayé sur un vrai compte gratuit (simulation seulement). Puis dites "aide-moi à trouver un emploi". Vous gardez un seul fichier, `my-job-search.md` : Claude vous le remet à la fin, vous le joignez la fois suivante. Pour le CV en fichier, activez "Code execution and file creation" dans Settings, Capabilities.
+**Dans le chat Claude ordinaire** (nouveau) : selon la documentation d'Anthropic, le chat gratuit accepte les plugins. Importez [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) sous **Customize**, **Plugins** (ou ajoutez le plugin comme ci-dessus). Jamais essayé sur un vrai compte gratuit (simulation seulement). Puis dites "aide-moi à trouver un emploi". Vous gardez un seul fichier, `my-job-search.txt` : Claude vous le remet à la fin, vous le joignez la fois suivante. Pour le CV en fichier, activez "Code execution and file creation" dans Settings, Capabilities.
 
 Ou un dossier tout prêt : [job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip).
 

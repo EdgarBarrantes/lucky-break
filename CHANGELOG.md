@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.6.2 (2026-12-12)
+
+- The person's files now end in txt instead of md (`me/profile.txt`, `me/facts.txt`, `jobs/STATUS.txt`, the portable file `my-job-search.txt`, saved postings and interview briefs), so one opens with a double-click on any computer. The content format is unchanged. Files from an earlier version, with the older ending, are still read, and saved under the new name on the next write; nothing is removed unasked. The examples and the ready-made folder use the new names.
+- In the plugin's text the reference files are named without their ending (`references/setup`), and `SKILL.md` says so in one sentence. The files themselves keep their ending on disk. Why: the directory's word check reads a name such as one ending in md as a web address (md is a country domain), and kept failing. The plugin text also lost other address-like tokens (angle-bracket path patterns, CSS values with a decimal and a unit, a job board written like a domain) and most uses of the word "link".
+- New test: no dotted token in plugin text except txt, csv, html and plain numbers, and none of the words the check dislikes. CONTRIBUTING lists them.
+
 ## 0.6.1 (2026-12-12)
 
 - For the plugin directory's policy check: the plugin's own text no longer holds install steps, web addresses, email placeholders, or names of agent and settings files. The CV and letter templates use plain placeholders ("email address", "LinkedIn profile link"). No behaviour changes. How to add the plugin stays in the repository's README.

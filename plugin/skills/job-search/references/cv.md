@@ -1,6 +1,6 @@
 # CVs: how they are read, how to write one, how to check it
 
-Use with `cv-template.md` (the file to fill) and `languages.md` (country customs). Write the CV in the posting's language unless the profile says otherwise.
+Use with `cv-template` (the file to fill) and `languages` (country customs). Write the CV in the posting's language unless the profile says otherwise.
 
 ## Who reads a CV, in order
 1. **Parser (ATS).** Pulls text into fields. Breaks on columns, tables, text boxes, headers and footers, creative headings, icons, and sometimes em dashes and curly quotes. The template is one column of real text with contact details in the body and standard headings.
@@ -11,7 +11,7 @@ Use with `cv-template.md` (the file to fill) and `languages.md` (country customs
 ## Writing rules
 - One tailored CV per application. The headline and summary use only titles the person has actually held, exactly as held ("Assistant store manager" stays that, not "Store manager"), or a plain description of what they do. When the person gave no job title, ask for it; never coin one. Until they answer, describe the work in a plain phrase and mark the title as open. A target title they have not held appears only as a clearly marked aim where the local convention has one (French "Objectif : ..."; or a summary sentence "seeking a store manager role"), never as their title. Never coin a title.
 - Order: summary, experience, projects, skills, education, then extras (certifications, languages, publications) as the field expects. Career changers or new graduates can put projects or education higher.
-- The summary and first role carry the posting's must-haves, in its words, where true. Note the must-have terms first (tools, skills, domain words), and make sure each true one appears, the important ones in the top third.
+- The summary and first role carry the posting's must-haves, in its words, where true. Note the must-have terms first (tools, skills, field words), and make sure each true one appears, the important ones in the top third.
 - Each bullet: action + what it was for + how (tools, methods), in the posting's words. Lead each role with its most relevant bullet for this posting.
 - Bullets start with a verb and never use "I" or "my". Do not repeat the same number or phrase in several bullets of one role, and do not pad a thin role with filler lines: a role with little to say gets one good line, or goes in the earlier-roles block.
 - Do not add frequency, scope, size or quality words the fact does not contain ("every shift", "daily", "large", "fast-paced"). Do not say the same thing twice in one document.
@@ -20,12 +20,12 @@ Use with `cv-template.md` (the file to fill) and `languages.md` (country customs
 - Older or less relevant roles go in the "Earlier roles" block, one line each.
 - A date line has no nested brackets. Use one date format everywhere in the CV.
 - The CV must match LinkedIn and any public site. Screeners cross-check.
-- Every claim comes from `me/facts.md` (the `fact`, `cv`, `numbers` and `story` lines, never `tags`). Reword and reorder freely; never add. Use a `check` fact only after a yes; never use or name a `private` one.
+- Every claim comes from `me/facts.txt` (the `fact`, `cv`, `numbers` and `story` lines, never `tags`). Reword and reorder freely; never add. Use a `check` fact only after a yes; never use or name a `private` one.
 - Keep years of experience honest: count from the earliest relevant role and never round up.
 
 ## Tailoring
-1. Save the posting if it is not saved (folder mode: in `jobs/postings/`; chat mode: its key lines go into Open drafts or the Openings or Applications notes). Read `me/facts.md` and pick the facts whose content and tags match what the posting asks.
-2. Write `jobs/cv/Firstname_Lastname_CV_Company.html` (folder mode; in chat mode only the file name, handed over as in `portable-file.md`) from the template: headline, summary, bullets reordered and reworded with the posting's terms, skills reordered, noise cut.
+1. Save the posting if it is not saved (folder mode: in `jobs/postings/`; chat mode: its key lines go into Open drafts or the Openings or Applications notes). Read `me/facts.txt` and pick the facts whose content and tags match what the posting asks.
+2. Write `jobs/cv/Firstname_Lastname_CV_Company.html` (folder mode; in chat mode only the file name, handed over as in `portable-file`) from the template: headline, summary, bullets reordered and reworded with the posting's terms, skills reordered, noise cut.
 3. A missing must-have is either missing evidence (search the facts again, or ask the person, then add a true fact and bullet) or a real gap (leave it out of the CV; address it in the form only if asked).
 4. Go through the read-through below, then tell the person where it is.
 
@@ -55,14 +55,14 @@ Set the `lang` code on the `html` tag and use these. Any other language: write t
 | nl | Profiel | Werkervaring | Projecten | Vaardigheden | Opleiding | Eerdere functies |
 
 - French puts a space before a colon: "Outils : ...". Other languages: no space.
-- German graduates may head education "Ausbildung und Studium" or "Studium"; A languages line or section uses the local word: Languages, Idiomas, Langues, Sprachkenntnisse, Lingue, Línguas, Talen. Other conventions (photo, personal details, length): `languages.md`.
+- German graduates may head education "Ausbildung und Studium" or "Studium"; A languages line or section uses the local word: Languages, Idiomas, Langues, Sprachkenntnisse, Lingue, Línguas, Talen. Other conventions (photo, personal details, length): `languages`.
 - Months are lower case in `es`, `fr`, `it`, `pt` and `nl` ("marzo 2021", not "Marzo 2021"); English and German capitalise them. A date range uses one style throughout: "Mar 2021 to Present", "marzo 2021 a la actualidad", "mars 2021 à aujourd'hui", "03/2021 - heute". Use the right words for "to" and "present" in the language.
 - Names and characters outside Western European alphabets work as they are inside the document: the file is UTF-8 and the browser picks a font that has them. The file's own name uses plain ASCII letters (Lefevre_CV, not Lefèvre_CV), but the name written in the document keeps its accents and characters.
 
 ## Checks while you write (what a parser or screener trips on)
-- No tables, columns, text boxes, headers or footers carrying content, icons or text in images. No photo unless the person wants it and the country's custom is clear (`languages.md`); then it is their own decision and not in this template.
+- No tables, columns, text boxes, headers or footers carrying content, icons or text in images. No photo unless the person wants it and the country's custom is clear (`languages`); then it is their own decision and not in this template.
 - Standard section names (above), never creative ones ("My journey", "What I bring").
-- Contact details as plain text in the body: email, city, phone if wanted, links written out.
+- Contact details as plain text in the body: email, city, phone if wanted, profiles written out.
 - No em dashes, en dashes or curly quotes. Straight apostrophes with the letters around them ("l'annonce").
 - Dates in one format; no overlaps or gaps you did not state; months in the right case for the language.
 - Length: one full page, or two only if both are full. Cut words, never shrink the type.
@@ -76,10 +76,10 @@ Re-read the file you wrote, top to bottom.
 4. Is every line traceable to a fact (not a `check` fact without a yes, not a private one)? Any claim they could not defend for five minutes in an interview? Cut it.
 5. Anything that could read as stale or unexplained (a gap, a "Present" role with nothing current, a long stint in an unrelated field)? Address it with a true line or leave it for the form.
 6. Do the years of experience match the dates?
-7. Headings are the standard words for the language; no empty section; no tables, columns or images; no scripts or links to outside files in the HTML.
+7. Headings are the standard words for the language; no empty section; no tables, columns or images; no scripts and nothing loaded from outside the file in the HTML.
 8. Month names, date style, apostrophes and dashes are right for the language; the HTML tags are all closed; `&` is escaped.
 9. Length: about one page (55 to 60 lines at 10pt), two only if both are full.
 10. Any noise for this role (old tools, unrelated skills)? Cut it to make room.
 
 ## Telling the person where it is
-One or two plain sentences, no jargon, no mention of checks. Say all three: the folders to click through and the file's name (for example: open the folder "jobs", then "cv", and double-click Maria_Lopez_CV_Tidewater.html); that it opens in their browser; and how to save it as a PDF, always with both keys: "press Ctrl+P (Cmd+P on a Mac), choose Save as PDF and save it"; add that if the page shows a date or a file name at the top or bottom, they should untick "Headers and footers" in the print window. Do not try to open the file or run anything. In chat mode there are no folders to click through: hand the page over as a file (or an artifact) and say "Here is your file, [name]." Never say where on their device the file went. Then give the same two lines about the browser and the PDF; on a phone say it works best from a computer, as `portable-file.md` says. Then hand over the updated `my-job-search.md`. In folder mode ask whether anything is wrong (in chat mode ask nothing in the reply that hands over files, and list nothing still open); put corrections to facts in `me/facts.md` too. If the work is in a `job-search` subfolder, start the folder names with it. After the first CV, write `jobs/STATUS.md` (SKILL.md, Session end) and, in folder mode, where the country's custom expects a cover letter (`languages.md`), offer one once ever (`offered: cover letter`, `letters.md`); in chat mode that offer waits for a reply that hands over no file (`portable-file.md`).
+One or two plain sentences, no jargon, no mention of checks. Say all three: the folders to click through and the file's name (for example: open the folder "jobs", then "cv", and double-click Maria_Lopez_CV_Tidewater.html); that it opens in their browser; and how to save it as a PDF, always with both keys: "press Ctrl+P (Cmd+P on a Mac), choose Save as PDF and save it"; add that if the page shows a date or a file name at the top or bottom, they should untick "Headers and footers" in the print window. Do not try to open the file or run anything. In chat mode there are no folders to click through: hand the page over as a file (or an artifact) and say "Here is your file, [name]." Never say where on their device the file went. Then give the same two lines about the browser and the PDF; on a phone say it works best from a computer, as `portable-file` says. Then hand over the updated `my-job-search.txt`. In folder mode ask whether anything is wrong (in chat mode ask nothing in the reply that hands over files, and list nothing still open); put corrections to facts in `me/facts.txt` too. If the work is in a `job-search` subfolder, start the folder names with it. After the first CV, write `jobs/STATUS.txt` (the main instructions, Session end) and, in folder mode, where the country's custom expects a cover letter (`languages`), offer one once ever (`offered: cover letter`, `letters`); in chat mode that offer waits for a reply that hands over no file (`portable-file`).

@@ -7,7 +7,7 @@ setup: done
 - Headline (one line): Senior Backend Engineer: Python, PostgreSQL, event-driven systems
 - Email: maya@example.com
 - Phone (forms only): +351 900 000 000
-- Links (LinkedIn, portfolio, GitHub, site): linkedin.com/in/maya-ortiz-example
+- Profiles and sites (LinkedIn, portfolio): linkedin.com/in/maya-ortiz-example
 - Location for CV and public pages: Lisbon, Portugal
 - Location for application forms (can be more precise): Lisbon, Portugal
 - Time zone: WET (UTC+0, UTC+1 in summer)

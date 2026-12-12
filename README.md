@@ -22,7 +22,7 @@ You need Claude and about 30 minutes. It works two ways.
 2. **Open a folder.** An empty folder is best, for example a new one called `job-search` on your Desktop. In the Claude app, click the **Code** tab and choose it.
 3. **Say "help me find a job"**, in your own language.
 
-**In ordinary Claude chat** (new): Anthropic's documentation says plugins are available in chat on the free plan. Upload [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) under **Customize**, **Plugins** (or add the plugin as above). This has not yet been tried on a real free account, and the chat way is tested only by simulation. Then say "help me find a job". You keep one file, `my-job-search.md`: Claude hands it over at the end, you attach it next time. For your CV as a file, switch on "Code execution and file creation" in Settings, Capabilities.
+**In ordinary Claude chat** (new): Anthropic's documentation says plugins are available in chat on the free plan. Upload [lucky-break-plugin.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/lucky-break-plugin.zip) under **Customize**, **Plugins** (or add the plugin as above). This has not yet been tried on a real free account, and the chat way is tested only by simulation. Then say "help me find a job". You keep one file, `my-job-search.txt`: Claude hands it over at the end, you attach it next time. For your CV as a file, switch on "Code execution and file creation" in Settings, Capabilities.
 
 Or a ready-made folder: [job-search.zip](https://github.com/EdgarBarrantes/lucky-break/releases/latest/download/job-search.zip).
 

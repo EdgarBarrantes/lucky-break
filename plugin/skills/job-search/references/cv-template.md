@@ -1,14 +1,14 @@
 # CV template (one self-contained HTML file)
 
-Write each CV as one HTML file in `jobs/cv/` (in chat mode, a file with the same name), named `Firstname_Lastname_CV.html` (plain ASCII letters only, no accents or spaces: Lefevre, not Lefèvre; the name inside the document keeps its accents) for the general CV and `Firstname_Lastname_CV_Company.html` for one made for a company (letters: `letter-template.md`). Fill the template below, keeping the structure. Rules for the file:
+Write each CV as one HTML file in `jobs/cv/` (in chat mode, a file with the same name), named `Firstname_Lastname_CV.html` (plain ASCII letters only, no accents or spaces: Lefevre, not Lefèvre; the name inside the document keeps its accents) for the general CV and `Firstname_Lastname_CV_Company.html` for one made for a company (letters: `letter-template`). Fill the template below, keeping the structure. Rules for the file:
 
-- One column. System fonts only. Real text. No images, no tables, no columns, no icons, no scripts, no external links or files, no web fonts.
+- One column. System fonts only. Real text. No images, no tables, no columns, no icons, no scripts, nothing loaded from outside the file, no web fonts.
 - `lang` on the `html` tag is the CV's language code (`en`, `es`, `fr`, `de`, `it`, `pt`, `nl`). `<title>` is exactly the file name without `.html`, so the saved PDF gets that name and the browser has no other title to print.
 - Page size: `A4`, or `Letter` for the US and Canada (the profile's paper size). Change it in the `@page` rule only.
 - Keep `@page { margin: 0 }` and put the margins as padding on the `.page` wrapper (with `box-decoration-break: clone`, so a second page gets the same top margin). With a page margin of zero the browser has no room to print its own date, title and file path on the PDF. Never put a margin in `@page`.
-- Section headings are the words for the CV's language in `cv.md`. Keep this order: summary, experience, projects, skills, education, then extra sections the field expects. Leave out any section that is empty; never leave a heading with nothing under it.
+- Section headings are the words for the CV's language in `cv`. Keep this order: summary, experience, projects, skills, education, then extra sections the field expects. Leave out any section that is empty; never leave a heading with nothing under it.
 - In the text, write the ampersand, less-than and greater-than signs as their HTML entity names. Write accented letters directly (the file is UTF-8). No em dashes, en dashes or curly quotes.
-- Contact details are plain text in the contact line (email, phone only if wanted, city, a link written out as text).
+- Contact details are plain text in the contact line (email, phone only if wanted, city, a profile written out as text).
 - Never shrink fonts or margins to cram. If the CV runs past two pages, cut words. The sizes below are the smallest allowed.
 
 ```html
@@ -41,7 +41,7 @@ h1 { font-size: 21pt; line-height: 1.15; margin: 0 0 2px; }
 .contact { font-size: 9pt; color: #444444; margin: 0 0 8px; }
 h2 {
   font-size: 10pt;
-  letter-spacing: 0.06em;
+  letter-spacing: 1px;
   text-transform: uppercase;
   color: #0b5c8a;
   border-bottom: 1px solid #c9c9c9;
@@ -49,7 +49,7 @@ h2 {
   padding-bottom: 2px;
   break-after: avoid;
 }
-h3 { font-size: 10.5pt; margin: 8px 0 0; break-after: avoid; }
+h3 { font-size: 11pt; margin: 8px 0 0; break-after: avoid; }
 .when { font-size: 9pt; color: #555555; font-style: italic; margin: 0 0 1px; }
 p { margin: 3px 0; }
 ul { margin: 2px 0 0; padding-left: 16px; }
@@ -65,7 +65,7 @@ article { break-inside: avoid; }
 <header>
 <h1>Firstname Lastname</h1>
 <p class="headline">Headline: a title they have held, or a plain description of what they do</p>
-<p class="contact">City, Country | email address | +00 000 000 000 | LinkedIn profile link</p>
+<p class="contact">City, Country | Email | +00 000 000 000 | LinkedIn profile</p>
 </header>
 <main>
 <section>
@@ -114,7 +114,7 @@ article { break-inside: avoid; }
 Notes on using it:
 
 - The "Projects" section (`h2` with the word for projects, an `article` per project with a one-line bullet) goes between experience and skills, only when the person has projects that add evidence and the field uses them.
-- Extra sections (certifications, licences, registrations, volunteering, publications) are more `section` blocks with an `h2`, in the place `cv.md` says for the field.
-- The "Earlier roles" block takes the older or less relevant roles, one line each. Use the word for it in the CV's language (`cv.md`).
+- Extra sections (certifications, licences, registrations, volunteering, publications) are more `section` blocks with an `h2`, in the place `cv` says for the field.
+- The "Earlier roles" block takes the older or less relevant roles, one line each. Use the word for it in the CV's language (`cv`).
 - The `.page` padding is the page margin in print too (the `@page` margin is zero on purpose, see above), so the saved PDF has clean margins on every page.
 - To check the length, count: one full page holds roughly 55 to 60 lines of 10pt text. Aim for one full page; two only if both are full. A near-empty second page looks like a slip.

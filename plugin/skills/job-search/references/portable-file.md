@@ -1,10 +1,10 @@
-# Chat mode: one file to keep, `my-job-search.md`
+# Chat mode: one file to keep, `my-job-search.txt`
 
-Read this whenever you are in chat mode (SKILL.md, "Which mode"). The person has no folder with you, and nothing you keep survives the chat. One file holds everything the folder would hold. They keep it and attach it next time. In chat mode, every "write to `me/...`" or "write to `jobs/...`" in the other files means: update that section of the file you are holding, and hand the whole file over at the end.
+Read this whenever you are in chat mode (the main instructions, "Which mode"). The person has no folder with you, and nothing you keep survives the chat. One file holds everything the folder would hold. They keep it and attach it next time. In chat mode, every "write to `me/...`" or "write to `jobs/...`" in the other files means: update that section of the file you are holding, and hand the whole file over at the end.
 
 ## The format
 
-The first line is the format line. Leave out "saved" and the date when you do not know today's date. Then one level-1 heading per section, in this order, every section always present (an empty one keeps its heading). The Profile section is the `me/profile.md` template from `folder-templates.md` with the answers filled in. Headings must follow the template exactly: the seven `#` sections above in that order, and inside them the folder file's own `##` headings and fact ids, so nothing changes shape between modes and the folder can be rebuilt. Use the person's language for the content; the section headings stay in English.
+The first line is the format line. Leave out "saved" and the date when you do not know today's date. Then one level-1 heading per section, in this order, every section always present (an empty one keeps its heading). The Profile section is the `me/profile.txt` template from `folder-templates` with the answers filled in. Headings must follow the template exactly: the seven `#` sections above in that order, and inside them the folder file's own `##` headings and fact ids, so nothing changes shape between modes and the folder can be rebuilt. Use the person's language for the content; the section headings stay in English.
 
 Empty fields stay compact, so a first chat does not carry a page of blank headings. In Profile keep every `##` heading, and under each write the filled lines, then one line `- Not yet: ` naming the labels of the fields still empty, separated by commas (a heading with nothing filled gets only that line). The three list headings (Never say publicly, Standing answers, My own rules) keep their single `-` when empty. The Voice headings stay as shown; Lessons, Applications and Openings with nothing in them are their heading (and csv header) alone. When unpacking to a folder, turn each `Not yet:` line back into the empty template lines.
 
@@ -71,11 +71,11 @@ added,priority,company,role,link,location,pay,why,gaps,status,added_by
 
 | Folder file | Section of the file |
 |---|---|
-| `me/profile.md` | Profile (without its title line; the `setup:` line stays) |
-| `me/facts.md` | Facts (every fact section, status tags unchanged) |
-| `me/voice.md` | Voice |
-| `me/lessons.md` | Lessons |
-| `jobs/STATUS.md` | Status and decisions (without its title line; `Updated:` and the four headings stay; every `offered:` line stays) |
+| `me/profile.txt` | Profile (without its title line; the `setup:` line stays) |
+| `me/facts.txt` | Facts (every fact section, status tags unchanged) |
+| `me/voice.txt` | Voice |
+| `me/lessons.txt` | Lessons |
+| `jobs/STATUS.txt` | Status and decisions (without its title line; `Updated:` and the four headings stay; every `offered:` line stays) |
 | `jobs/applications.csv` | Applications, as the one fenced csv block, header row first |
 | `jobs/prospects.csv` | Openings, as the one fenced csv block, header row first |
 
@@ -83,20 +83,20 @@ Not carried: the folders `me/source/`, `jobs/postings/`, `jobs/prep/`, `jobs/cv/
 
 To pack a folder into the file, copy each folder file's content into its section. To unpack, write each section to its folder file, putting back the title line (`# Profile`, `# Fact bank`, `# How I write`, `# Lessons`, `# Status`) and the csv blocks as plain csv files without the fences. Change nothing else. Section headings in the file are level 1; everything inside keeps its level, so a fact is still `## fact-id`.
 
-The CSV rules in `apply.md` apply unchanged (columns, statuses, dates, quoting, no duplicates). The truth rules in SKILL.md apply to the file exactly as to `me/facts.md`: only what the person said, `check` before use, `private` never named. The file is the source of truth. Where the app has a memory of the person, use it only for convenience (their name, a reminder to attach the file), never for facts that go into a CV.
+The CSV rules in `apply` apply unchanged (columns, statuses, dates, quoting, no duplicates). The truth rules in the main instructions apply to the file exactly as to `me/facts.txt`: only what the person said, `check` before use, `private` never named. The file is the source of truth. Where the app has a memory of the person, use it only for convenience (their name, a reminder to attach the file), never for facts that go into a CV.
 
 ## Every chat
 
-1. Attachments can be in the conversation itself or in an uploads area of the sandbox: look in both, and list the uploads area, before saying you cannot see a file. If they attached the file, read it all first and carry on from it, as if you had opened the folder. If its first line is not a lucky-break format line, say so kindly and treat it as material they gave you.
-2. If they did not attach one and it is not clearly a first visit (they speak of "last time", of an application, or ask for a change to a CV), ask once, in one sentence, whether they have their job-search file from last time. That question counts toward the three questions of the reply (SKILL.md), so such a reply holds at most two other questions. A clear first visit gets no such question.
-3. The first reply in chat mode follows `setup.md` and adds one sentence: at the end they will get one file to keep for next time. The questions stay plain sentences, not a numbered list.
+1. Attachments can be in the conversation itself or in an uploads area of the sandbox: look in both, and list the uploads area, before saying you cannot see a file. If they attached the file, read it all first and carry on from it, as if you had opened the folder. If its first line is not a lucky-break format line, say so kindly and treat it as material they gave you. A file from an earlier version has the same first line and the older ending md: read it the same way, and hand the updated file over under the new name.
+2. If they did not attach one and it is not clearly a first visit (they speak of "last time", of an application, or ask for a change to a CV), ask once, in one sentence, whether they have their job-search file from last time. That question counts toward the three questions of the reply (the main instructions), so such a reply holds at most two other questions. A clear first visit gets no such question.
+3. The first reply in chat mode follows `setup` and adds one sentence: at the end they will get one file to keep for next time. The questions stay plain sentences, not a numbered list.
 4. At the end of any chat in which something changed, and after the first CV, hand over the complete updated file, never a part, with the closing in "Handing over files". Do this before the person leaves; if they say they are done, do it then. Check before handing over that nothing from the file they attached is missing, unless they asked to remove it.
 5. Small news (an application sent, a reply, a corrected fact) is recorded at once with what you have: ask at most one question, leave an unknown cell empty (an application date you cannot work out: leave `date_applied` empty and put their words, such as "yesterday", in `notes`), and hand over the file in that same reply, not in a later one.
 6. Say the closing words once per chat. When a chat changed nothing, hand over nothing.
 
 ## Handing over files
 
-- Files (the portable file, a CV, a letter) are handed over as files, or as an artifact where that is what the app offers. Name them as in `cv-template.md` and `letter-template.md`; the portable file is always `my-job-search.md`.
+- Files (the portable file, a CV, a letter) are handed over as files, or as an artifact where that is what the app offers. Name them as in `cv-template` and `letter-template`; the portable file is always `my-job-search.txt`.
 - A CV or letter is the same self-contained page as in folder mode. Say: it opens in the browser, press Ctrl+P (Cmd+P on a Mac), choose Save as PDF, and untick "Headers and footers" if the page shows a date or a file name at the top or bottom. On a phone, say it works best from a computer; to save a page as a PDF there, use the share or print option of the phone's browser or files app, without naming exact menus.
 - Never say where on their device the file went. Say: "Here is your file, [name]." (In folder mode, the sentence with the folders to click through stays.)
 - The hand-over reply ends with these words, once per chat: "Save this file. Next time, attach it to your first message (the + or paperclip button next to where you type)." Name no icon or menu beyond that wording. After them comes one last sentence saying this is a good moment to stop, and nothing else: no offers, no further questions and no list of what is still open in that reply.
@@ -112,7 +112,7 @@ If you have no way to hand over a file: put the whole file in one fenced block (
 ## Being frugal
 
 Free plans have usage limits per 5 hours and per week, and a long chat uses them up.
-- The first chat covers only what a first CV needs: the fast path in `setup.md`.
+- The first chat covers only what a first CV needs: the fast path in `setup`.
 - Ask fewer, fuller questions per message (still at most 3), and skip long recaps.
 - One document per request. Offer the next one only if they ask or it is the single obvious next step.
 - After the file is handed over, end with one sentence saying this is a good moment to stop. No offers and no further questions in that reply.
@@ -120,6 +120,6 @@ Free plans have usage limits per 5 hours and per week, and a long chat uses them
 
 ## Moving between modes
 
-- Folder mode, and the person attached or you can see `my-job-search.md`: offer once ever, in one sentence, to unpack it into the folder (`offered: unpack file`). Only on their yes, and never over files that already hold content: then ask which to keep.
-- Folder mode, and they ask for "my file" (to use in chat, on a phone, or without a plan): pack the folder into `my-job-search.md` in the job-search folder and tell them where it is, as for a CV.
+- Folder mode, and the person attached or you can see `my-job-search.txt`: offer once ever, in one sentence, to unpack it into the folder (`offered: unpack file`). Only on their yes, and never over files that already hold content: then ask which to keep.
+- Folder mode, and they ask for "my file" (to use in chat, on a phone, or without a plan): pack the folder into `my-job-search.txt` in the job-search folder and tell them where it is, as for a CV.
 - Never create `me/` and `jobs/` folders in a cloud sandbox.

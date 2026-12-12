@@ -7,7 +7,7 @@ setup: done
 - Headline (one line): Assistante de direction : agendas, comités et séminaires
 - Email: claire.lefevre@example.com
 - Phone (forms only): 06 00 00 00 00
-- Links (LinkedIn, portfolio, GitHub, site): linkedin.com/in/claire-lefevre-exemple
+- Profiles and sites (LinkedIn, portfolio): linkedin.com/in/claire-lefevre-exemple
 - Location for CV and public pages: Lyon, France
 - Location for application forms (can be more precise): Lyon (69), France
 - Time zone: CET (UTC+1, UTC+2 en été)

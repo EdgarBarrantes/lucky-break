@@ -2,19 +2,23 @@
 
 ## Choosing the folder (folder mode only)
 
-1. `me/profile.md` exists in the opened folder: this is their job-search folder. Work here.
-2. Else `job-search/me/profile.md` exists: work inside `job-search/` for everything, every chat, and never ask about it.
+1. `me/profile.txt` (or `me/profile` with the older ending md) exists in the opened folder: this is their job-search folder. Work here.
+2. Else `job-search/me/profile.txt` (or with the older ending md) exists: work inside `job-search/` for everything, every chat, and never ask about it.
 3. Else the opened folder is empty, or holds only a few loose documents (an old CV as pdf, doc, docx, odt, rtf, pages, or a text file named like a CV) and hidden system files: set up here. Read those documents as the person's material, and use nothing else without asking. A file you cannot read (Word, Pages and similar): do not guess, ask them to paste its text into the chat.
 4. Else it is a home folder, a drive root, or a folder that looks like a software project (code, build files, a hidden git folder next to other files): do not set up here and do not scatter files. Ask in one plain sentence: shall I keep your job search in a new folder called job-search inside this one, or would you rather open a new empty folder? On their yes, use the subfolder.
 5. Any other folder with files in it (photos, school work, anything): make `job-search/` inside it, work there, and ask nothing.
 
-Chat mode has no folder: the same content lives in the one file described in `portable-file.md`, and this file's templates are what its sections start from.
+Chat mode has no folder: the same content lives in the one file described in `portable-file`, and this file's templates are what its sections start from.
+
+## Files from an earlier version
+
+An earlier version of this helper saved the person's files with names ending in md instead of txt: the profile, the fact bank, the voice, the lessons, the status file, the postings and the interview briefs. Read such files as the same files. On the next write of one, save it under the new name (ending in txt) and remove nothing unasked: the older file stays, and say once, in plain words, that the old copy can be deleted when they like. Never ask them to rename anything.
 
 ## Creating the files
 
-Create these files, with the exact content shown, in the job-search folder, when they do not exist (in chat mode, each one starts the matching section of `my-job-search.md`). Write each file once, with your file tools; never overwrite one that exists. Create the folders by writing a file in them (the empty folders `jobs/cv`, `jobs/letters`, `jobs/postings` and `jobs/prep` get a short placeholder note, see the end). Write no instruction file for Claude and use no git. Do this quietly: the person is told nothing about files.
+Create these files, with the exact content shown, in the job-search folder, when they do not exist (not even with the older ending md; in chat mode, each one starts the matching section of `my-job-search.txt`). Write each file once, with your file tools; never overwrite one that exists. Create the folders by writing a file in them (the empty folders `jobs/cv`, `jobs/letters`, `jobs/postings` and `jobs/prep` get a short placeholder note, see the end). Write no instruction file for Claude and use no git. Do this quietly: the person is told nothing about files.
 
-## me/profile.md
+## me/profile.txt
 
 ```markdown
 # Profile
@@ -26,7 +30,7 @@ setup: not started
 - Headline (one line):
 - Email:
 - Phone (forms only):
-- Links (LinkedIn, portfolio, site):
+- Profiles and sites (LinkedIn, portfolio):
 - Location for CV and public pages:
 - Location for application forms (can be more precise):
 - Time zone:
@@ -68,7 +72,7 @@ setup: not started
 
 The `setup:` line is one of `not started`, `in progress (next: <phase>)`, `done`. Keep it in English.
 
-## me/facts.md
+## me/facts.txt
 
 ```markdown
 # Fact bank
@@ -76,7 +80,7 @@ The `setup:` line is one of `not started`, `in progress (next: <phase>)`, `done`
 One section per fact. Format: see the setup reference ("Writing a fact").
 ```
 
-## me/voice.md
+## me/voice.txt
 
 ```markdown
 # How I write
@@ -88,7 +92,7 @@ One section per fact. Format: see the setup reference ("Writing a fact").
 ## Notes from my rewrites
 ```
 
-## me/lessons.md
+## me/lessons.txt
 
 ```markdown
 # Lessons
@@ -96,7 +100,7 @@ One section per fact. Format: see the setup reference ("Writing a fact").
 What outcomes taught: rejections, what worked, what to change.
 ```
 
-## jobs/STATUS.md
+## jobs/STATUS.txt
 
 ```markdown
 # Status

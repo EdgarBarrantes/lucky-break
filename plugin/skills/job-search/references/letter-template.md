@@ -1,6 +1,6 @@
 # Letter template (one page, one HTML file)
 
-Write each cover letter as one HTML file in `jobs/letters/` (in chat mode, a file with the same name), named `Firstname_Lastname_<Word>_Company.html` (plain ASCII letters only; the name inside the letter keeps its accents), where the word is "letter" in the posting's language: `Letter`, `Carta`, `Lettre`, `Anschreiben`, `Lettera`, `Brief`. The text follows `letters.md`. Same rules as the CV template: system fonts, no images, no scripts, no external files, no em or en dashes, `&` escaped, `lang` set, `@page` size A4 or Letter, `<title>` is exactly the file name without `.html`. Keep `@page { margin: 0 }` and the margins as padding on the `.page` wrapper, so the browser has no room to print its own date, title or file path on the PDF.
+Write each cover letter as one HTML file in `jobs/letters/` (in chat mode, a file with the same name), named `Firstname_Lastname_Letter_Company.html` (plain ASCII letters only; the name inside the letter keeps its accents), where Letter is the word for "letter" in the posting's language: `Letter`, `Carta`, `Lettre`, `Anschreiben`, `Lettera`, `Brief`. The text follows `letters`. Same rules as the CV template: system fonts, no images, no scripts, no external files, no em or en dashes, `&` escaped, `lang` set, `@page` size A4 or Letter, `<title>` is exactly the file name without `.html`. Keep `@page { margin: 0 }` and the margins as padding on the `.page` wrapper, so the browser has no room to print its own date, title or file path on the PDF.
 
 ```html
 <!DOCTYPE html>
@@ -28,7 +28,7 @@ body {
   -webkit-box-decoration-break: clone;
 }
 .name { font-size: 13pt; font-weight: bold; margin: 0; }
-.contact { font-size: 9.5pt; color: #444444; margin: 0 0 14px; }
+.contact { font-size: 10pt; color: #444444; margin: 0 0 14px; }
 p { margin: 0 0 10px; }
 .block { margin: 0 0 12px; }
 .subject { font-weight: bold; }
@@ -40,7 +40,7 @@ p { margin: 0 0 10px; }
 <body>
 <div class="page">
 <p class="name">Firstname Lastname</p>
-<p class="contact">City | email address | +00 000 000 000</p>
+<p class="contact">City | Email | +00 000 000 000</p>
 <p class="block">Recipient name, when known<br>Company<br>Address</p>
 <p>City, date</p>
 <p class="subject">Subject line</p>

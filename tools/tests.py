@@ -218,8 +218,8 @@ def _():
 
 @check("skill: every reference file is named in SKILL.md and every named file exists")
 def _():
-    named = set(re.findall(r"references/([A-Za-z0-9_-]+\.md)", (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")))
-    have = {p.name for p in REFS.glob("*.md")}
+    named = set(re.findall(r"references/([A-Za-z0-9_-]+)\b(?!\.)", (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")))
+    have = {p.stem for p in REFS.glob("*.md")}
     assert named == have, f"named only: {sorted(named - have)}; unnamed: {sorted(have - named)}"
     assert all(p.suffix == ".md" for p in REFS.iterdir())
 
@@ -252,7 +252,7 @@ def _():
         block = fences(text[i:])[0]
         assert block[0] == "csv" and block[1].strip() == header, path
         assert header in apply_text.replace("`", ""), f"apply.md columns for {path}"
-    prof = text[text.index("## me/profile.md"):]
+    prof = text[text.index("## me/profile.txt"):]
     assert "setup: not started" in prof
 
 
@@ -368,7 +368,7 @@ def _():
         assert a.read_bytes() == b.read_bytes(), "not deterministic"
         names = zipfile.ZipFile(a).namelist()
     assert "CLAUDE.md" in names and ".claude/skills/job-search/SKILL.md" in names
-    assert "me/profile.md" in names and "jobs/applications.csv" in names and "READ ME.txt" in names
+    assert "me/profile.txt" in names and "jobs/applications.csv" in names and "READ ME.txt" in names
     for n in names:
         parts = n.split("/")
         assert ".." not in parts and not n.startswith("/"), n
@@ -401,7 +401,7 @@ def _():
         assert f"## {h}" in tpl, h
     assert "Updated:" in tpl and "setup: not started" in tpl
     doc = (REFS / "portable-file.md").read_text(encoding="utf-8")
-    for p in ("me/profile.md", "me/facts.md", "me/voice.md", "me/lessons.md", "jobs/STATUS.md", "jobs/applications.csv", "jobs/prospects.csv"):
+    for p in ("me/profile.txt", "me/facts.txt", "me/voice.txt", "me/lessons.txt", "jobs/STATUS.txt", "jobs/applications.csv", "jobs/prospects.csv"):
         assert f"`{p}`" in doc, f"mapping for {p}"
 
 
@@ -415,9 +415,9 @@ def _():
             bad.append(p.name)
     assert not bad, bad
     sk = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
-    assert "Which mode" in sk and "my-job-search.md" in sk and "Never create `me/` and `jobs/` folders in a cloud sandbox" in sk
+    assert "Which mode" in sk and "my-job-search.txt" in sk and "Never create `me/` and `jobs/` folders in a cloud sandbox" in sk
     d = parse_frontmatter(sk)[0]["description"]
-    assert "my-job-search.md" in d
+    assert "my-job-search.txt" in d
 
 
 @check("plugin zip: builds, is deterministic, holds only allowed types with the plugin at the root")
@@ -446,13 +446,59 @@ def _():
     for n in ("README.md", "README.es.md", "README.fr.md", "README.de.md", "docs/index.html", "docs/es/index.html",
               "docs/fr/index.html", "docs/de/index.html"):
         t = (ROOT / n).read_text(encoding="utf-8")
-        assert "my-job-search.md" in t and "Code execution and file creation" in t, n
+        assert "my-job-search.txt" in t and "Code execution and file creation" in t, n
         assert "lucky-break-plugin.zip" in t, n
     for n in ("plugin/README.md", "PRIVACY.md", "plugin/PRIVACY.md"):
         assert "chat" in (ROOT / n).read_text(encoding="utf-8").lower(), n
     assert "simulation" in (ROOT / "plugin/README.md").read_text(encoding="utf-8")
     for n in ("docs/index.html", "docs/es/index.html", "docs/fr/index.html", "docs/de/index.html"):
         assert re.search(r"simulat|simulac", (ROOT / n).read_text(encoding="utf-8"), re.I), n
+
+
+BANNED_WORDS = re.compile(r"\b(web address(es)?|urls?|href|https?|www|domains?|downloads?|downloaded)\b|\]\(", re.I)
+DOTTED = re.compile(r"[\w<>/-]+(?:\.[\w-]+)+")
+OK_ENDINGS = {"txt", "csv", "html"}
+
+
+def plugin_word_check_texts():
+    """(label, text) for every plugin text file the directory's word check reads; LICENSE.txt is exempt."""
+    out = []
+    for p in plugin_files():
+        rel = p.relative_to(PLUGIN)
+        if p.suffix == ".md" or (p.suffix == ".txt" and p.name != "LICENSE.txt"):
+            out.append((str(rel), p.read_text(encoding="utf-8")))
+    manifest = json.loads((PLUGIN / ".claude-plugin" / "plugin.json").read_text(encoding="utf-8"))
+    out.append((".claude-plugin/plugin.json (description)", manifest["description"]))
+    return out
+
+
+@check("directory word check: no dotted token in plugin text except txt, csv, html endings and numbers; no banned words")
+def _():
+    bad = []
+    for label, text in plugin_word_check_texts():
+        for n, line in enumerate(text.splitlines(), 1):
+            for m in DOTTED.finditer(line):
+                tok = m.group(0)
+                parts = tok.split(".")
+                if all(re.fullmatch(r"\d+", x) for x in parts):
+                    continue
+                if parts[-1] in OK_ENDINGS and "." not in ".".join(parts[:-1]) and not re.search(r"[<>]", tok):
+                    continue
+                bad.append(f"{label}:{n}: {tok}")
+            m = BANNED_WORDS.search(line)
+            if m:
+                bad.append(f"{label}:{n}: banned {m.group(0)!r}")
+    assert not bad, "; ".join(bad[:10])
+
+
+@check("directory word check: the old name pattern is gone (no md ending in a file name, no angle-bracket path)")
+def _():
+    bad = []
+    for label, text in plugin_word_check_texts():
+        for n, line in enumerate(text.splitlines(), 1):
+            if re.search(r"\.md\b", line) or re.search(r"/<[a-z-]+>", line):
+                bad.append(f"{label}:{n}")
+    assert not bad, "; ".join(bad[:10])
 
 
 def main():

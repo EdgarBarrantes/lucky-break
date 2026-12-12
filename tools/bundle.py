@@ -84,7 +84,7 @@ def templates():
             buf = []
         elif line.startswith("## "):
             head = line[3:].strip()
-    need = ["me/profile.md", "me/facts.md", "me/voice.md", "me/lessons.md", "jobs/STATUS.md",
+    need = ["me/profile.txt", "me/facts.txt", "me/voice.txt", "me/lessons.txt", "jobs/STATUS.txt",
             "jobs/applications.csv", "jobs/prospects.csv", "READ ME.txt"]
     for n in need:
         if n not in found:

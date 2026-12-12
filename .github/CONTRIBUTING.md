@@ -21,6 +21,17 @@ For publishers that are not verified organizations, the plugin directory accepts
 
 Keep `SKILL.md` under about 2000 words and name every file of `references/` in it. Write plain words for people who are not programmers. No em dashes or en dashes anywhere in tracked text.
 
+## The directory's word check
+
+The directory runs a check that matches words in the plugin's text files and fails on anything that looks like a download, a web address, a bare domain or an email address. It reads words, not meaning, so harmless text can be flagged (a file name ending in md reads as a country domain, `window.top` as an address). Plugin text must therefore avoid:
+
+- Any `word.word` token other than a number, or a file name ending in txt, csv or html. Reference files are named without their ending in prose (`references/setup`), and so is every older md file name. Never write the ending dotted; say "ending in md".
+- Angle-bracket path patterns, CSS values with a decimal and a unit (write 10pt, not 10.5pt), Markdown links of any kind, the words web address, URL, href, http, www, domain and download.
+- The word "link" where "the posting" or "the job ad" reads as well. It stays in the CSV headers and in the person's own words.
+- Job boards or tools written like a domain (write InfoJobs, not the form with a country ending). LICENSE.txt is exempt; plugin.json's own address fields are required by the manifest.
+
+`python3 tools/tests.py` checks all of this.
+
 ## Never share personal data here
 
 Issues and pull requests are public. Do not paste a real CV, profile or fact bank. Use made-up details or the people in `examples/`. Every example person is fictional.

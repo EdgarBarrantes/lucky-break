@@ -1,6 +1,6 @@
 # Setup: from a chat to a fact bank and a first CV
 
-In folder mode, read `folder-templates.md` first if the folder's files do not exist yet, and create them (quietly, no announcement). Write what you learn to the files after each batch of answers, so nothing is lost if the chat ends. In chat mode (`portable-file.md`) there are no files to write along the way: keep the sections in mind, and hand over the whole file at the end, or when they say they must stop.
+In folder mode, read `folder-templates` first if the folder's files do not exist yet, and create them (quietly, no announcement). Write what you learn to the files after each batch of answers, so nothing is lost if the chat ends. In chat mode (`portable-file`) there are no files to write along the way: keep the sections in mind, and hand over the whole file at the end, or when they say they must stop.
 
 Aim: a usable first CV and a profile good enough to apply in the first sitting (about 30 minutes of their time). Depth comes later; the fact bank grows with every application.
 
@@ -22,22 +22,22 @@ Everything is kept in the folder they opened, on their own computer. The convers
 ## How to hold the interview
 
 - Friendly and quick. Multiple choice where answers are predictable (work setup, employment type, urgency). Ask in their language; the question bank below is English only because this file is. Store answers in their language.
-- After each batch write what you learned to the files. Keep the `setup:` line in `me/profile.md` true: `in progress (next: <the real next phase>)`, so a new chat resumes there. Never tell the person the profile is "in progress".
+- After each batch write what you learned to the files. Keep the `setup:` line in `me/profile.txt` true: `in progress (next: <the real next phase>)`, so a new chat resumes there. Never tell the person the profile is "in progress".
 - Their words, not yours. Write facts as they said them, tidied. Ask "anything you'd add?" rather than putting words in their mouth.
 - Dig for specifics: what exactly they did (not the team), for whom, with what, and what changed. Ask for real numbers but never push for invented ones; "no number" is a fine answer.
 - Their documents (old CV, LinkedIn export, a portfolio) are read, never judged. Keep job titles exactly as written; add no employer descriptions or frequency words ("daily") the source lacks. In folder mode, save a copy of anything they paste as a file in `me/source/`; in chat mode, pasted source material is not kept (only the facts from it are).
 
 ## Fast path: they want a CV first
 
-Do phase 1 (import), then confirm the imported facts role by role (the question "Is everything correct?"), then only the few identity and target questions the CV needs (name, contact, city, target title, language of the CV, languages). Write the identity lines and the `setup:` line before you build the CV, and keep that line true. Then phase 7 and share the CV, and write `jobs/STATUS.md`. In chat mode this is the whole first chat: fewer, fuller questions, then the CV, then the file, and the reply that hands over files makes no offer (`portable-file.md`, "Being frugal"). In folder mode, after the CV (the only moment), where the country's custom expects a cover letter (`languages.md`), offer one once ever (`letters.md`). Then offer once ever, in one sentence, to finish the rest ("about 10 minutes, it makes forms faster": work rights, notice, pay, standing answers, voice), unless `offered: finish profile` is already under Decisions; write that line and do it when they agree. Otherwise `apply.md` asks for each missing answer when it is needed.
+Do phase 1 (import), then confirm the imported facts role by role (the question "Is everything correct?"), then only the few identity and target questions the CV needs (name, contact, city, target title, language of the CV, languages). Write the identity lines and the `setup:` line before you build the CV, and keep that line true. Then phase 7 and share the CV, and write `jobs/STATUS.txt`. In chat mode this is the whole first chat: fewer, fuller questions, then the CV, then the file, and the reply that hands over files makes no offer (`portable-file`, "Being frugal"). In folder mode, after the CV (the only moment), where the country's custom expects a cover letter (`languages`), offer one once ever (`letters`). Then offer once ever, in one sentence, to finish the rest ("about 10 minutes, it makes forms faster": work rights, notice, pay, standing answers, voice), unless `offered: finish profile` is already under Decisions; write that line and do it when they agree. Otherwise `apply` asks for each missing answer when it is needed.
 
 ## Phases
 
 ### 0. Ground rules (one message)
-Languages: the language to talk in is the one they write in; do not ask when obvious. Confirm only the language(s) for CVs and applications, as a yes/no proposal ("I'll write your CVs in Spanish, is that right?"). Write them into "How Claude works with me" in `me/profile.md`. Two CV languages means one CV per language.
+Languages: the language to talk in is the one they write in; do not ask when obvious. Confirm only the language(s) for CVs and applications, as a yes/no proposal ("I'll write your CVs in Spanish, is that right?"). Write them into "How Claude works with me" in `me/profile.txt`. Two CV languages means one CV per language.
 
 ### 1. Import what exists
-Ask for any of: their current CV, a LinkedIn profile export (on their profile: "More" or "Resources", then "Save to PDF"), a portfolio or personal site, public work. Read everything you get. Draft the identity lines of `me/profile.md`, one fact per role, project, award or notable thing in `me/facts.md` (all `status: check`, because you drafted them), and a list of what is unclear or missing, to ask in phase 3. With nothing to import, skip to phase 2.
+Ask for any of: their current CV, a LinkedIn profile export (on their profile: "More" or "Resources", then "Save to PDF"), a portfolio or personal site, public work. Read everything you get. Draft the identity lines of `me/profile.txt`, one fact per role, project, award or notable thing in `me/facts.txt` (all `status: check`, because you drafted them), and a list of what is unclear or missing, to ask in phase 3. With nothing to import, skip to phase 2.
 
 ### 2. Targets and logistics
 Fill "Work rights", "What I'm looking for", "Never say publicly" and "How Claude works with me". Cover target titles (offer 2 or 3 based on their history), work setup and cities, employment types, pay floor and target, urgency, right to work and sponsorship (skip it for an EU citizen working in an EU country, and ask only when the facts leave it open), notice period, what must stay off public pages, CV paper size. If they do not know their market's pay, say you will look at it per application, and record their floor.
@@ -49,17 +49,17 @@ Each role, newest first (older or less relevant ones get less time): confirm the
 Education, certifications, licences and registrations (exact names, registering body, dates; essential in regulated jobs such as nursing, teaching, trades, law or driving), languages and levels, side projects, volunteering, awards, publications. What they never want mentioned. When they ask to keep something private: acknowledge in a few words, record it (`status: private`; the line in "Never say publicly" is exactly "one private matter (see facts)"), and never name or allude to it again. Only what they asked to keep private is private; a missing licence or degree is a gap.
 
 ### 5. Voice
-Ask for one or two things they wrote and liked (a message, a letter, a post), and which phrases make them cringe. Fill `me/voice.md`.
+Ask for one or two things they wrote and liked (a message, a letter, a post), and which phrases make them cringe. Fill `me/voice.txt`.
 
 ### 6. Standing answers
-Draft their standing form answers in `me/profile.md`: location, right to work, sponsorship, availability, salary rule, how they heard about roles, pronouns only if they want. Confirm them in one batch.
+Draft their standing form answers in `me/profile.txt`: location, right to work, sponsorship, availability, salary rule, how they heard about roles, pronouns only if they want. Confirm them in one batch.
 
 ### 7. First CV
 When the person gave no job title, ask for it; never coin one. Until they answer, describe the work in a plain phrase and mark the title as open.
-Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build; anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed. Follow `cv.md` and `cv-template.md` (and `languages.md`). Fit it to their field, not to software. When it is final for now, tell them where it is as `cv.md` says and ask whether anything is wrong; corrections go to `me/facts.md` too. Do not mention backups here (in chat mode the file handover is the backup).
+Build only from `confirmed` facts. If they ask for a CV before phase 3 is done, ask one question first ("Is everything in the CV you gave me still correct?") and only then build; anything still `check` stays out, or the CV is clearly called a draft and the unconfirmed lines are listed. Follow `cv` and `cv-template` (and `languages`). Fit it to their field, not to software. When it is final for now, tell them where it is as `cv` says and ask whether anything is wrong; corrections go to `me/facts.txt` too. Do not mention backups here (in chat mode the file handover is the backup).
 
 ### 8. Done
-First do the session end in SKILL.md, then rewrite `jobs/STATUS.md`. Only then set `setup: done`; if phases were skipped (fast path), leave `in progress (next: ...)`. With the first CV done, make the backup offer once ever in folder mode (`privacy.md`); in chat mode hand over the file instead (the backup offer follows `portable-file.md`). In folder mode, offer the next step in one sentence: openings (`find-jobs.md`) or a link to apply to; if they are not applying to something right now, add the regular-search offer from `find-jobs.md` (once ever). In chat mode, make such offers only in a reply that hands over no file, one per chat.
+First do the session end in the main instructions, then rewrite `jobs/STATUS.txt`. Only then set `setup: done`; if phases were skipped (fast path), leave `in progress (next: ...)`. With the first CV done, make the backup offer once ever in folder mode (`privacy`); in chat mode hand over the file instead (the backup offer follows `portable-file`). In folder mode, offer the next step in one sentence: openings (`find-jobs`) or a posting to apply to; if they are not applying to something right now, add the regular-search offer from `find-jobs` (once ever). In chat mode, make such offers only in a reply that hands over no file, one per chat.
 
 ## Question bank
 
@@ -107,10 +107,10 @@ One section per thing, id in kebab-case. Template:
 - story: New hires kept asking the same 30 questions. I wrote them down and built the plan around them. Learned to measure before changing things.
 ```
 
-- `tags` are the words a posting would use: tools, skills, domains. Be generous, but each tag must still be true of the fact. Tags are not claims: CV text, skills lists and answers come only from `fact`, `cv`, `numbers` and `story`. Include the terms in each language the person will apply in.
+- `tags` are the words a posting would use: tools, skills, fields. Be generous, but each tag must still be true of the fact. Tags are not claims: CV text, skills lists and answers come only from `fact`, `cv`, `numbers` and `story`. Include the terms in each language the person will apply in.
 - `fact` is the plain truth with context; `cv` the polished bullet; `story` the interview version.
 - Every fact has `tags`, `status` and `fact`, and `when` and `where` when the person gave them ("ongoing" for something current). A fact stated without details is recorded without a `when` or `where` line and marked `check`, never with placeholder text such as "unknown" or "(to confirm)".
 - `confirmed`: things they said. `check`: things you drafted from a document or inferred, until they confirm. `private`: true but not for public use, only when they asked to keep it private.
 - For people outside software, shift pattern, ward or class size, caseload and licence names are honest scope: put them in `fact` and `numbers`.
 - Extra fields are fine (`answer:` for a reusable form answer, `public:` for how to phrase it publicly).
-- To find evidence for a posting, read `me/facts.md` and pick the facts whose tags and text match what the posting asks. Match across languages and synonyms.
+- To find evidence for a posting, read `me/facts.txt` and pick the facts whose tags and text match what the posting asks. Match across languages and synonyms.
