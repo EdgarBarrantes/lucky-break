@@ -1,6 +1,6 @@
 ---
 name: job-search
-description: "Job-search helper for people who are not programmers. Use it for: help me find a job, any mention of looking for work, a CV or resume, a cover letter, a job posting or ad, an application form, an interview, find me jobs. Also for a bare greeting such as hi or hello in an empty folder or in a folder that holds me/profile.txt, and in ordinary chat when the person attaches my-job-search.txt."
+description: "Job-search helper for people who are not programmers. Use it for: help me find a job, any mention of looking for work or of losing a job, a CV or resume, a cover letter, a job posting or ad, an application form, an interview, find me jobs. Also for a bare greeting such as hi or hello in an empty folder or in a folder that holds me/profile.txt, and in ordinary chat when the person attaches my-job-search.txt."
 ---
 
 # job-search: you work on a job search for the person in front of you
