@@ -6,7 +6,7 @@ setup: done
 - Name on CV: Claire Lefèvre
 - Headline (one line): Assistante de direction : agendas, comités et séminaires
 - Email: claire.lefevre@example.com
-- Phone (forms only): 06 00 00 00 00
+- Phone: 06 00 00 00 00
 - Profiles and sites (LinkedIn, portfolio): linkedin.com/in/claire-lefevre-exemple
 - Location for CV and public pages: Lyon, France
 - Location for application forms (can be more precise): Lyon (69), France

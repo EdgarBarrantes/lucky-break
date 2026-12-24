@@ -29,7 +29,7 @@ setup: not started
 - Name on CV:
 - Headline (one line):
 - Email:
-- Phone (forms only):
+- Phone:
 - Profiles and sites (LinkedIn, portfolio):
 - Location for CV and public pages:
 - Location for application forms (can be more precise):

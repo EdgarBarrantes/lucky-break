@@ -6,7 +6,7 @@ setup: done
 - Name on CV: Jonas Keller
 - Headline (one line): Industriemechaniker (IHK): Instandhaltung von CNC-Werkzeugmaschinen
 - Email: jonas.keller@example.com
-- Phone (forms only): 0170 0000000
+- Phone: 0170 0000000
 - Profiles and sites (LinkedIn, portfolio):
 - Location for CV and public pages: Augsburg, Deutschland
 - Location for application forms (can be more precise): Augsburg (Stadtteil Lechhausen), Deutschland

@@ -62,7 +62,7 @@ Set the `lang` code on the `html` tag and use these. Any other language: write t
 ## Checks while you write (what a parser or screener trips on)
 - No tables, columns, text boxes, headers or footers carrying content, icons or text in images. No photo unless the person wants it and the country's custom is clear (`languages`); then it is their own decision and not in this template.
 - Standard section names (above), never creative ones ("My journey", "What I bring").
-- Contact details as plain text in the body: email, city, phone if wanted, profiles written out.
+- Contact details as plain text in the body: email, city, phone (`cv-template`), profiles written out.
 - No em dashes, en dashes or curly quotes. Straight apostrophes with the letters around them ("l'annonce").
 - Dates in one format; no overlaps or gaps you did not state; months in the right case for the language.
 - Length: one full page, or two only if both are full. Cut words, never shrink the type.

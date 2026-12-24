@@ -8,7 +8,7 @@ Write each CV as one HTML file in `jobs/cv/` (in chat mode, a file with the same
 - Keep `@page { margin: 0 }` and put the margins as padding on the `.page` wrapper (with `box-decoration-break: clone`, so a second page gets the same top margin). With a page margin of zero the browser has no room to print its own date, title and file path on the PDF. Never put a margin in `@page`.
 - Section headings are the words for the CV's language in `cv`. Keep this order: summary, experience, projects, skills, education, then extra sections the field expects. Leave out any section that is empty; never leave a heading with nothing under it.
 - In the text, write the ampersand, less-than and greater-than signs as their HTML entity names. Write accented letters directly (the file is UTF-8). No em dashes, en dashes or curly quotes.
-- Contact details are plain text in the contact line (email, phone only if wanted, city, a profile written out as text).
+- Contact details are plain text in the contact line (email, phone, city, a profile written out as text). The phone number goes on the CV unless they asked to leave it off (then note that on the profile's `Phone` line). A profile or file from an earlier version may call that line `Phone (forms only)`: that wording was not their choice, so it is the same field and the number goes on the CV; rename it to `Phone` on the next write.
 - Never shrink fonts or margins to cram. If the CV runs past two pages, cut words. The sizes below are the smallest allowed.
 
 ```html

@@ -6,7 +6,7 @@ setup: done
 - Name on CV: Maya Ortiz
 - Headline (one line): Senior Backend Engineer: Python, PostgreSQL, event-driven systems
 - Email: maya@example.com
-- Phone (forms only): +351 900 000 000
+- Phone: +351 900 000 000
 - Profiles and sites (LinkedIn, portfolio): linkedin.com/in/maya-ortiz-example
 - Location for CV and public pages: Lisbon, Portugal
 - Location for application forms (can be more precise): Lisbon, Portugal
