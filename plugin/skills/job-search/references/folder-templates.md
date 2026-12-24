@@ -140,8 +140,8 @@ Five lines, written in the person's language once you know it (English until the
 This folder holds your job search.
 Open it in Claude and say hello: Claude picks up where you left off.
 Your CVs are in the folder "jobs", then "cv", and your letters in "jobs", then "letters". Double-click one to open it in your browser, then print it and choose "Save as PDF". If the page shows a date or a file name at the top or bottom, untick "Headers and footers" in the print window.
-The other folders are Claude's working files. There is nothing you need to open.
-Make a copy of this whole folder now and then, for example on a USB stick.
+The other folders are Claude's working files and hold personal details. Share only your CV and letter files.
+Make a copy of this whole folder now and then, for example on a USB stick that only you use.
 ```
 
 ## Placeholder notes
