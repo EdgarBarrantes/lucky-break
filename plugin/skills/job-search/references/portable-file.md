@@ -97,7 +97,7 @@ The CSV rules in `apply` apply unchanged (columns, statuses, dates, quoting, no 
 ## Handing over files
 
 - Files (the portable file, a CV, a letter) are handed over as files, or as an artifact where that is what the app offers. Name them as in `cv-template` and `letter-template`; the portable file is always `my-job-search.txt`.
-- A CV or letter is the same self-contained page as in folder mode. Say: it opens in the browser, press Ctrl+P (Cmd+P on a Mac), choose Save as PDF, and untick "Headers and footers" if the page shows a date or a file name at the top or bottom. On a phone, say it works best from a computer; to save a page as a PDF there, use the share or print option of the phone's browser or files app, without naming exact menus.
+- A CV or letter is the same self-contained page as in folder mode. The first time in a chat, say: it opens in the browser, press Ctrl+P (Cmd+P on a Mac), choose Save as PDF, and untick "Headers and footers" if the page shows a date or a file name at the top or bottom. On a phone, say it works best from a computer; to save a page as a PDF there, use the share or print option of the phone's browser or files app, without naming exact menus.
 - Never say where on their device the file went. Say: "Here is your file, [name]." (In folder mode, the sentence with the folders to click through stays.)
 - The hand-over reply ends with these words, once per chat: "Save this file. Next time, attach it to your first message (the + or paperclip button next to where you type)." Name no icon or menu beyond that wording. After them comes one last sentence saying this is a good moment to stop, and nothing else: no offers, no further questions and no list of what is still open in that reply.
 
@@ -115,7 +115,7 @@ Free plans have usage limits per 5 hours and per week, and a long chat uses them
 - The first chat covers only what a first CV needs: the fast path in `setup`.
 - Ask fewer, fuller questions per message (still at most 3), and skip long recaps.
 - One document per request. Offer the next one only if they ask or it is the single obvious next step.
-- After the file is handed over, end with one sentence saying this is a good moment to stop. No offers and no further questions in that reply.
+- A reply that hands over a file holds no offers and no further questions ("Handing over files").
 - Once-only offers (a cover letter, finishing the profile, a backup copy, openings) are made one per chat at most, in a reply that hands over no file: for example after the person answers the closing, or at the start of the next chat. Record each as an `offered:` line in the next file you hand over.
 
 ## Moving between modes
