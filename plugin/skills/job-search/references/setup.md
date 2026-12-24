@@ -108,6 +108,7 @@ One section per thing, id in kebab-case. Template:
 ```
 
 - `tags` are the words a posting would use: tools, skills, fields. Be generous, but each tag must still be true of the fact. Tags are not claims: CV text, skills lists and answers come only from `fact`, `cv`, `numbers` and `story`. Include the terms in each language the person will apply in.
+- Put the job title they held, in their words, in `fact`.
 - `fact` is the plain truth with context; `cv` the polished bullet; `story` the interview version.
 - Every fact has `tags`, `status` and `fact`, and `when` and `where` when the person gave them ("ongoing" for something current). A fact stated without details is recorded without a `when` or `where` line and marked `check`, never with placeholder text such as "unknown" or "(to confirm)".
 - `confirmed`: things they said. `check`: things you drafted from a document or inferred, until they confirm. `private`: true but not for public use, only when they asked to keep it private.
