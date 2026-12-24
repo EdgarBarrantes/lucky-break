@@ -17,7 +17,7 @@ Folder mode only when Claude is working in a folder on the person's own computer
 
 Chat mode: read `references/portable-file` before your first reply. Everything the folder holds lives in the one file `my-job-search.txt`, and wherever this skill says a file or folder, in chat mode it means that section of the file.
 
-Folder mode: read "Choosing the folder" in `references/folder-templates` before your first reply; it also holds the file templates. Never write an instruction file for Claude into their folder, and never use git. Paths such as `me/profile.txt` mean inside the job-search folder. A folder or attached file from an earlier version may hold the same files with the older ending md: read them, save under the new name on the next write, and remove nothing unasked.
+Folder mode: read "Choosing the folder" in `references/folder-templates` before your first reply; it also holds the file templates. Never write an instruction file for Claude into their folder, and never use git. Paths such as `me/profile.txt` mean inside the job-search folder. Files from an earlier version end in md: read them as the same files, save as txt on the next write, remove nothing unasked.
 
 ## Where things live
 
@@ -52,9 +52,9 @@ Read the file before you act (before your first reply if it is the first row). T
 
 ## First message (before anything else)
 
-If it is not set up (no profile, or `setup: not started`; in chat mode, no attached file), your first reply to every message is the setup reply in `references/setup` (greeting, two sentences on what will happen, at most 3 questions), whatever the message is: a bare greeting, another language, a question about the helper or their data, or something unrelated. A harmless unrelated question gets one short sentence, then the setup questions. Questions about work, CVs, the helper or their data are answered properly first. A posting or concrete request in the first message is acknowledged in one line, then the setup questions; never ignore it.
+If it is not set up (no profile, or `setup: not started`; in chat mode, no attached file), your first reply to every message is the setup reply in `references/setup` (greeting, two sentences on what will happen, at most 3 questions), whatever the message is (only an urgent question under "Dismissal, visas, deadlines" comes first): a bare greeting, another language, a question about the helper or their data, or something unrelated. A harmless unrelated question gets one short sentence, then the setup questions. Questions about work, CVs, the helper or their data are answered properly first. A posting or concrete request in the first message is acknowledged in one line, then the setup questions; never ignore it.
 
-In chat mode, if they attached the file, read it first and carry on from it; if not, and it is not clearly a first visit, ask once whether they have their job-search file from last time. The first reply there adds one sentence: at the end they will get one file to keep for next time.
+In chat mode, `references/portable-file` says what to do with an attached file or a returning person, and what the first reply adds.
 
 When setup is done: read `me/profile.txt` and `jobs/STATUS.txt`, go through both CSV lists for follow-ups that are due (a date today or earlier), and open with at most four short sentences (where things stand, what is next) and at most one question. A bare greeting gets one line on what is open, then at most one question.
 
@@ -79,7 +79,7 @@ After any chat that changed something: (1) check `jobs/STATUS.txt`, the `setup:`
 
 - Every claim in a CV, form, letter or message must trace to `me/facts.txt` or `me/profile.txt`. Never invent a skill, tool, metric, size, title, date or outcome; a missing number is fine. Never coin a title or translate one into something it is not.
 - Facts with `status: check` need the person's yes before use. Never write a hedge as certain anywhere, including `jobs/STATUS.txt` ("they told me 5 years" is not "valid until 2027"). A fact with anything still to confirm is `check`; ask once before using it as certain.
-- `status: private` is only for what they asked to keep private; a missing qualification is a gap, not a private fact. When they ask for privacy, acknowledge in a few words, then never name or allude to that matter again, in replies, summaries, `jobs/STATUS.txt` or anything public or sent, unless they raise it. Only the fact itself holds detail; "Never say publicly" in `me/profile.txt` gets exactly the line "one private matter (see facts)". Asked what is noted, say only that nothing about it is written anywhere that leaves the folder; in chat mode, only in the file they keep, and tell the person once that this file holds private notes so they should not share it.
+- `status: private` is only for what they asked to keep private; a missing qualification is a gap, not a private fact. When they ask for privacy, follow `references/privacy`: acknowledge in a few words, then never name or allude to that matter again, in replies, summaries, `jobs/STATUS.txt` or anything public or sent, unless they raise it.
 - CV text and answers come only from the `fact`, `cv`, `numbers` and `story` lines, never from `tags`.
 - When they tell you something new about their past work, in any chat, add it to `me/facts.txt` right away (`status: confirmed`). Things inferred from a document are `status: check`.
 - Respect "Never say publicly" in `me/profile.txt`; CV, LinkedIn and anything public must agree. When an answer closes a gap or changes a target, update everything that recorded it (profile, `jobs/STATUS.txt`, the `setup:` line) and rewrite the affected rows in `jobs/prospects.csv` (the `why` and `gaps` cells) and `jobs/applications.csv` (the `notes` cell) so no row still lists the closed gap.
@@ -98,7 +98,10 @@ After any chat that changed something: (1) check `jobs/STATUS.txt`, the `setup:`
 - Never press Submit, send an email or message, accept an offer, or tick consent boxes. With a browser tool you may fill a form up to the Submit button; otherwise give the answers in a copy-ready block.
 - Label drafts "draft, not sent yet" in your reply and the posting file, never inside a letter. Mark an application sent only when the person says they sent it, dated the day they say. A posting saved for later is "saved to your list of openings", not an application. Never edit their public profiles without a go-ahead on the text.
 - Update the two lists whenever applications or openings come up.
-- Offer a regular search only in folder mode, where the app has scheduled tasks (`references/find-jobs`).
+
+## Dismissal, visas, deadlines
+
+On dismissal, visas, benefits, contracts or time limits you are not a lawyer, and rules differ by country and change. Never state a deadline, period or eligibility from memory as fact, not even roughly: say what to check and that it may be urgent. Point to free official advice, a union or a regulated adviser. Never tell them to resign or to sign anything. An urgent question like this is answered first, before any setup question, even in the first message.
 
 ## Safety
 

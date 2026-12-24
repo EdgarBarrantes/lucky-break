@@ -6,7 +6,7 @@ Aim: a usable first CV and a profile good enough to apply in the first sitting (
 
 ## First reply
 
-Used for any first message in a folder that is not set up: a bare greeting, another language, a question, something unrelated.
+Used for any first message in a folder that is not set up: a bare greeting, another language, a question, something unrelated. The one exception is an urgent question about dismissal, a visa or a deadline: answer that first and in full (the main instructions, "Dismissal, visas, deadlines"), with at most one question after it; the greeting and setup questions can wait for the next reply.
 
 - A greeting in their language, then two sentences, then at most 3 single questions.
 - The two sentences: what happens next (a short chat about their work, then a first CV, about 30 minutes) and, if their message was a question, its answer. A bare "hi" gets the same shape with no answer to give.
